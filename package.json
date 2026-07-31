@@ -1,0 +1,69 @@
+{
+  "name": "apex-formula",
+  "version": "0.44.0",
+  "description": "APEX FORMULA 2026 — application Windows avec mises à jour automatiques",
+  "main": "main.cjs",
+  "author": "William",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "prepare:game": "node scripts/assemble-game.cjs",
+    "start": "npm run prepare:game && electron .",
+    "verify": "node scripts/verify-package.cjs",
+    "configure:publish": "node scripts/configure-github-publish.cjs",
+    "set-version": "node scripts/set-version.cjs",
+    "dist:win": "npm run prepare:game && npm run verify && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "electron-updater": "6.8.9"
+  },
+  "devDependencies": {
+    "electron": "43.2.0",
+    "electron-builder": "26.15.3"
+  },
+  "overrides": {
+    "brace-expansion": "5.0.8"
+  },
+  "build": {
+    "appId": "com.apexformula.game",
+    "productName": "APEX FORMULA 2026",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "package.json",
+      "game/**/*",
+      "!game-parts/**/*",
+      "!scripts/**/*",
+      "!.github/**/*"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "APEX-FORMULA-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "APEX FORMULA 2026",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": true
+    }
+  }
+}

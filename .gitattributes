@@ -1,0 +1,5 @@
+* text=auto
+game-parts/*.part* binary
+*.ico binary
+*.png binary
+*.zip binary

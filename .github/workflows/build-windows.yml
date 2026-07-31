@@ -1,0 +1,80 @@
+name: Construire et publier APEX FORMULA
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Nouvelle version, par exemple 0.45.0"
+        required: true
+        default: "0.44.0"
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    name: Application Windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Récupérer le projet
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Installer les dépendances vérifiées
+        run: npm ci
+
+      - name: Configurer la version et le canal GitHub
+        shell: pwsh
+        run: |
+          $version = "${{ inputs.version }}".Trim().TrimStart("v")
+          if ($version -notmatch '^\d+\.\d+\.\d+$') {
+            throw "Version invalide. Exemple attendu : 0.45.0"
+          }
+          node scripts/set-version.cjs $version
+          node scripts/configure-github-publish.cjs
+
+      - name: Construire l’installateur Windows
+        run: npm run dist:win -- --publish never
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Conserver l’installateur dans Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: APEX-FORMULA-Windows-${{ inputs.version }}
+          path: |
+            dist/*.exe
+            dist/latest.yml
+            dist/*.blockmap
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Créer la version téléchargeable et le canal de mise à jour
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $version = "${{ inputs.version }}".Trim().TrimStart("v")
+          $tag = "v$version"
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            throw "La version $tag existe déjà. Choisis un numéro supérieur."
+          }
+          $files = Get-ChildItem -Path dist -File |
+            Where-Object {
+              $_.Extension -eq ".exe" -or
+              $_.Name -eq "latest.yml" -or
+              $_.Name.EndsWith(".blockmap")
+            } |
+            ForEach-Object { $_.FullName }
+          if (-not $files) { throw "Aucun installateur n’a été généré." }
+          gh release create $tag @files `
+            --title "APEX FORMULA $version" `
+            --notes "Installateur Windows et mise à jour automatique APEX FORMULA $version."
