@@ -1,7 +1,7 @@
 {
   "name": "apex-formula",
-  "version": "0.44.0",
-  "description": "APEX FORMULA 2026 — application Windows avec mises à jour automatiques",
+  "version": "0.45.0",
+  "description": "APEX FORMULA 2026 V45 — application Windows de course complète avec mises à jour automatiques",
   "main": "main.cjs",
   "author": "William",
   "license": "UNLICENSED",

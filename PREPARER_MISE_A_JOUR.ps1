@@ -13,8 +13,8 @@ $packageLockPath = Join-Path $racine "package-lock.json"
 if (-not $FichierHtml) {
   Add-Type -AssemblyName System.Windows.Forms
   $dialogue = New-Object System.Windows.Forms.OpenFileDialog
-  $dialogue.Title = "Choisir la nouvelle version HTML d'APEX FORMULA"
-  $dialogue.Filter = "Jeu APEX FORMULA (*.html)|*.html"
+  $dialogue.Title = "Choisir le moteur interne de la nouvelle version APEX FORMULA"
+  $dialogue.Filter = "Moteur interne APEX FORMULA (*.html)|*.html"
   if ($dialogue.ShowDialog() -ne [System.Windows.Forms.DialogResult]::OK) {
     Write-Host "Mise a jour annulee."
     exit 0
@@ -120,6 +120,6 @@ Write-Host "Version : $Version"
 Write-Host "Parties : $numero"
 Write-Host "Taille  : $($infos.Length) octets"
 Write-Host ""
-Write-Host "Etape suivante : ouvre GitHub Desktop, cree un commit puis clique sur Push origin."
+Write-Host "Etape suivante : ouvre GitKraken, cree un commit puis clique sur Push."
 Write-Host "Ensuite lance l'action GitHub avec exactement la version $Version."
 Read-Host "Appuie sur Entree pour fermer"

@@ -1,5 +1,6 @@
 "use strict";
 
+const fs = require("fs");
 const path = require("path");
 const { fileURLToPath } = require("url");
 const {
@@ -14,6 +15,8 @@ const GAME_FILE = path.join(__dirname, "game", "APEX_FORMULA_CURRENT.html");
 const UPDATE_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 let mainWindow = null;
+let recoveryDialogOpen = false;
+let unresponsiveTimer = null;
 let updateState = {
   state: "idle",
   message: "Mises à jour prêtes.",
@@ -123,7 +126,52 @@ function isAllowedGameNavigation(url) {
   }
 }
 
+function configureSessionSecurity(targetSession) {
+  if (!targetSession || targetSession.__apexSecurityConfigured) return;
+  Object.defineProperty(targetSession, "__apexSecurityConfigured", { value: true });
+  targetSession.setPermissionRequestHandler((_webContents, _permission, callback) => callback(false));
+  targetSession.setPermissionCheckHandler(() => false);
+  targetSession.on("will-download", (event) => event.preventDefault());
+}
+
+async function offerApplicationRecovery(title, detail) {
+  if (recoveryDialogOpen || app.isQuitting) return;
+  recoveryDialogOpen = true;
+  const options = {
+    type: "error",
+    title,
+    message: "APEX FORMULA a rencontré un problème d’affichage.",
+    detail,
+    buttons: ["REDÉMARRER L’APPLICATION", "FERMER"],
+    defaultId: 0,
+    cancelId: 1,
+    noLink: true,
+  };
+  try {
+    const result = mainWindow && !mainWindow.isDestroyed()
+      ? await dialog.showMessageBox(mainWindow, options)
+      : await dialog.showMessageBox(options);
+    if (result.response === 0) {
+      app.relaunch();
+      app.exit(0);
+    } else {
+      app.quit();
+    }
+  } finally {
+    recoveryDialogOpen = false;
+  }
+}
+
 function createMainWindow() {
+  if (!fs.existsSync(GAME_FILE)) {
+    dialog.showErrorBox(
+      "Installation APEX FORMULA incomplète",
+      "Le moteur du jeu est absent. Réinstalle la dernière version de l’application.",
+    );
+    app.quit();
+    return;
+  }
+
   mainWindow = new BrowserWindow({
     width: 1600,
     height: 900,
@@ -143,16 +191,55 @@ function createMainWindow() {
     },
   });
 
+  mainWindow.removeMenu();
+  configureSessionSecurity(mainWindow.webContents.session);
   mainWindow.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+  mainWindow.webContents.on("will-attach-webview", (event) => event.preventDefault());
   mainWindow.webContents.on("will-navigate", (event, url) => {
     if (!isAllowedGameNavigation(url)) event.preventDefault();
   });
 
   mainWindow.webContents.on("did-fail-load", (_event, code, description) => {
+    if (code === -3) return;
     dialog.showErrorBox(
       "APEX FORMULA n’a pas pu démarrer",
       `Le fichier du jeu n’a pas été chargé.\n\nErreur ${code} : ${description}`,
     );
+  });
+
+  mainWindow.webContents.on("render-process-gone", (_event, details) => {
+    const reason = String(details?.reason || "inconnue");
+    if (reason === "clean-exit" || app.isQuitting) return;
+    offerApplicationRecovery(
+      "Récupération APEX FORMULA",
+      `Le moteur graphique s’est arrêté (${reason}). Tes sauvegardes locales sont conservées.`,
+    );
+  });
+
+  mainWindow.on("unresponsive", () => {
+    clearTimeout(unresponsiveTimer);
+    unresponsiveTimer = setTimeout(async () => {
+      if (!mainWindow || mainWindow.isDestroyed() || recoveryDialogOpen) return;
+      const result = await dialog.showMessageBox(mainWindow, {
+        type: "warning",
+        title: "Chargement plus long que prévu",
+        message: "APEX FORMULA ne répond pas encore.",
+        detail: "Tu peux continuer d’attendre le chargement du circuit ou redémarrer proprement l’application.",
+        buttons: ["CONTINUER D’ATTENDRE", "REDÉMARRER"],
+        defaultId: 0,
+        cancelId: 0,
+        noLink: true,
+      });
+      if (result.response === 1) {
+        app.relaunch();
+        app.exit(0);
+      }
+    }, 12000);
+  });
+
+  mainWindow.on("responsive", () => {
+    clearTimeout(unresponsiveTimer);
+    unresponsiveTimer = null;
   });
 
   mainWindow.once("ready-to-show", () => {
@@ -160,8 +247,15 @@ function createMainWindow() {
     mainWindow.show();
   });
 
-  mainWindow.loadFile(GAME_FILE);
+  mainWindow.loadFile(GAME_FILE).catch((error) => {
+    offerApplicationRecovery(
+      "Démarrage APEX FORMULA",
+      `Le moteur du jeu n’a pas pu être ouvert : ${error?.message || error}`,
+    );
+  });
   mainWindow.on("closed", () => {
+    clearTimeout(unresponsiveTimer);
+    unresponsiveTimer = null;
     mainWindow = null;
   });
 }
@@ -208,6 +302,10 @@ if (!singleInstance) {
 
 app.on("window-all-closed", () => {
   if (process.platform !== "darwin") app.quit();
+});
+
+app.on("before-quit", () => {
+  app.isQuitting = true;
 });
 
 app.on("activate", () => {

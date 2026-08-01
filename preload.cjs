@@ -25,6 +25,10 @@ function injectUpdaterInterface() {
       font:900 9px/1 Inter,Arial,sans-serif;letter-spacing:.09em;cursor:pointer;
       box-shadow:0 10px 28px #0009;backdrop-filter:blur(12px)}
     #apex-desktop-update-button:hover,#apex-desktop-update-button:focus-visible{border-color:#25d9ff;color:#25d9ff}
+    #apex-desktop-update-button[data-state="available"],
+    #apex-desktop-update-button[data-state="downloaded"]{border-color:#37ed9a;color:#9effc9;
+      box-shadow:0 0 24px #37ed9a35,0 10px 28px #0009}
+    #apex-desktop-update-button[data-state="error"]{border-color:#ff596b;color:#ff9aa5}
     #apex-desktop-update-panel{position:fixed;z-index:2147483647;right:18px;top:58px;width:310px;
       display:none;padding:16px;border:1px solid #25d9ff80;background:#050a10f4;color:#e7f2f7;
       box-shadow:0 20px 50px #000c;backdrop-filter:blur(18px);font-family:Inter,Arial,sans-serif}
@@ -50,7 +54,7 @@ function injectUpdaterInterface() {
   const openButton = document.createElement("button");
   openButton.id = "apex-desktop-update-button";
   openButton.type = "button";
-  openButton.textContent = "APPLICATION";
+  openButton.textContent = "APPLICATION V45";
   openButton.setAttribute("aria-controls", "apex-desktop-update-panel");
   openButton.setAttribute("aria-expanded", "false");
 
@@ -86,6 +90,12 @@ function injectUpdaterInterface() {
   function render(payload = {}) {
     status.textContent = payload.message || "Mises à jour prêtes.";
     progressBar.style.width = `${Math.max(0, Math.min(100, Number(payload.progress) || 0))}%`;
+    openButton.dataset.state = payload.state || "idle";
+    openButton.textContent = payload.state === "downloaded"
+      ? "MISE À JOUR PRÊTE"
+      : payload.state === "available"
+        ? "MISE À JOUR"
+        : "APPLICATION V45";
     downloadButton.hidden = payload.state !== "available";
     installButton.hidden = payload.state !== "downloaded";
     checkButton.disabled = ["checking", "downloading"].includes(payload.state);
@@ -95,18 +105,42 @@ function injectUpdaterInterface() {
 
   openButton.addEventListener("click", () => setOpen(!panel.classList.contains("visible")));
   panel.querySelector("#apex-desktop-close").addEventListener("click", () => setOpen(false));
-  checkButton.addEventListener("click", () => desktopApi.checkForUpdate());
-  downloadButton.addEventListener("click", () => desktopApi.downloadUpdate());
-  installButton.addEventListener("click", () => desktopApi.installUpdate());
+  async function runAction(action, pendingMessage) {
+    status.textContent = pendingMessage;
+    checkButton.disabled = true;
+    downloadButton.disabled = true;
+    try {
+      await action();
+    } catch (error) {
+      render({
+        state: "error",
+        message: "Action impossible pour le moment. Le jeu reste utilisable hors ligne.",
+        error: String(error?.message || error),
+      });
+    } finally {
+      if (openButton.dataset.state !== "downloading") checkButton.disabled = false;
+    }
+  }
+  checkButton.addEventListener("click", () =>
+    runAction(desktopApi.checkForUpdate, "Recherche de la dernière version…"));
+  downloadButton.addEventListener("click", () =>
+    runAction(desktopApi.downloadUpdate, "Préparation du téléchargement…"));
+  installButton.addEventListener("click", () =>
+    runAction(desktopApi.installUpdate, "Redémarrage et installation…"));
   window.addEventListener("keydown", (event) => {
     if (event.code === "F8") {
       event.preventDefault();
       setOpen(!panel.classList.contains("visible"));
+    } else if (event.code === "Escape" && panel.classList.contains("visible")) {
+      event.preventDefault();
+      setOpen(false);
     }
   });
 
   desktopApi.onUpdateStatus(render);
   desktopApi.getInfo().then((info) => {
+    document.documentElement.classList.add("apex-desktop-application");
+    document.documentElement.dataset.apexApplicationVersion = info.appVersion;
     panel.querySelector("#apex-desktop-version").textContent = `APPLICATION ${info.appVersion}`;
     render(info.updateState);
   }).catch(() => {

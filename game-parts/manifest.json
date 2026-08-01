@@ -1,8 +1,10 @@
 {
-  "gameVersion": "V44",
-  "sourceName": "APEX_FORMULA_V44_WEEKEND_COMPLET.html",
+  "gameVersion": "V45",
+  "applicationVersion": "0.45.0",
+  "sourceName": "APEX_FORMULA_V45_APPLICATION_INTERNAL.html",
   "assembledFile": "APEX_FORMULA_CURRENT.html",
   "parts": 7,
-  "bytes": 138355095,
-  "sha256": "3f811f628044cd45dba22f92fae923210f61a3068b5d3759e69bbba66bce56e5"
+  "partBytes": 20971520,
+  "bytes": 138381726,
+  "sha256": "5cf11e2e7fddca7fb65b594e99de23240987ddfb0340cfad62555280cd5f39b5"
 }
