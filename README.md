@@ -1,11 +1,22 @@
-# APEX FORMULA 2026 V45 — application Windows
+# APEX FORMULA 2026 V46 — application Windows
 
 Ce dépôt contient la véritable application APEX FORMULA. Le jeu n’est pas
 livré comme une page à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur Windows `.exe`, puis l’application installée reçoit les versions
 suivantes sans désinstallation.
 
-## Améliorations V45
+## Nouveautés V46
+
+- menu principal entièrement redessiné dans l’identité bleu/noir APEX ;
+- navigation claire entre Accueil, Grand Prix, Garage et Réglages ;
+- grand panneau Grand Prix avec accès à la carte des quatre circuits ;
+- cartes rapides Spa, Monaco, Monza et Silverstone ;
+- garage 3D accessible dès l’accueil, sans charger un circuit ;
+- bouton de garage réparé avec attente et message d’erreur propres ;
+- interface responsive pour les différentes tailles de fenêtre ;
+- carte du monde, réglages, commandes et chargement différé préservés.
+
+## Améliorations conservées de la V45
 
 - chronométrage S1, S2 et S3 avec delta en direct ;
 - meilleurs secteurs sauvegardés séparément pour les quatre circuits ;
@@ -22,18 +33,19 @@ Les quatre circuits, la physique quatre roues, les IA à hitbox ajustée, les
 dégâts, les cinq types de pneus, les arrêts au stand, le garage, les livrées et
 le week-end FP1–FP3 / Q1–Q3 / course sont conservés.
 
-Commence par lire [MISE_A_JOUR_V45_GITKRAKEN.md](MISE_A_JOUR_V45_GITKRAKEN.md).
+Commence par lire [MISE_A_JOUR_V46_GITKRAKEN.md](MISE_A_JOUR_V46_GITKRAKEN.md).
 
 ## Architecture
 
 ```text
-APEX_FORMULA_APPLICATION_V45/
+APEX_FORMULA_APPLICATION_V46/
 ├── .github/workflows/build-windows.yml
 ├── assets/
 ├── game-parts/
 │   ├── manifest.json
 │   └── APEX_FORMULA_CURRENT.html.part00...
 ├── patches/v45-polish.js
+├── patches/v46-menu.js
 ├── scripts/
 ├── main.cjs
 ├── preload.cjs

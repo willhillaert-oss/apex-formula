@@ -17,7 +17,8 @@ const required = [
   "game-parts/manifest.json",
   ".github/workflows/build-windows.yml",
   "patches/v45-polish.js",
-  "MISE_A_JOUR_V45_GITKRAKEN.md",
+  "patches/v46-menu.js",
+  "MISE_A_JOUR_V46_GITKRAKEN.md",
 ];
 
 const errors = [];
@@ -66,8 +67,11 @@ if (!fs.existsSync(gamePath)) {
   }
   if (!tail.includes('id="apex-v45-polish"') ||
     !tail.includes("__APEX_APPLICATION_V45__") ||
-    !tail.includes("__APEX_V45_REPORT__")) {
-    errors.push("Le module de finition V45 est absent du moteur assemblé.");
+    !tail.includes("__APEX_V45_REPORT__") ||
+    !tail.includes('id="apex-v46-menu"') ||
+    !tail.includes("__APEX_APPLICATION_V46__") ||
+    !tail.includes("__APEX_V46_REPORT__")) {
+    errors.push("Les modules de finition V45/V46 sont absents du moteur assemblé.");
   }
 }
 if (!packageJson.dependencies?.["electron-updater"]) {

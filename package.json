@@ -1,13 +1,14 @@
 {
   "name": "apex-formula",
-  "version": "0.45.0",
-  "description": "APEX FORMULA 2026 V45 — application Windows de course complète avec mises à jour automatiques",
+  "version": "0.46.0",
+  "description": "APEX FORMULA 2026 V46 — application Windows avec nouvelle interface et garage 3D accessible",
   "main": "main.cjs",
   "author": "William",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "prepare:game": "node scripts/assemble-game.cjs",
+    "sync:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs",
     "start": "npm run prepare:game && electron .",
     "verify": "node scripts/verify-package.cjs",
     "configure:publish": "node scripts/configure-github-publish.cjs",

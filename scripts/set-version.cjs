@@ -5,7 +5,7 @@ const path = require("path");
 
 const version = String(process.argv[2] || "").trim().replace(/^v/i, "");
 if (!/^\d+\.\d+\.\d+$/.test(version)) {
-  console.error("Utilise une version au format 0.45.0.");
+  console.error("Utilise une version au format 0.46.0.");
   process.exit(1);
 }
 

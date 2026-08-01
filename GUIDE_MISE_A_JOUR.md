@@ -9,22 +9,22 @@ mise à jour. Les sauvegardes restent dans le profil Windows.
 Le jeu fonctionne hors ligne. Internet sert seulement à vérifier et télécharger
 une nouvelle version.
 
-Pour installer la V45 maintenant, suis
-[MISE_A_JOUR_V45_GITKRAKEN.md](MISE_A_JOUR_V45_GITKRAKEN.md).
+Pour installer la V46 maintenant, suis
+[MISE_A_JOUR_V46_GITKRAKEN.md](MISE_A_JOUR_V46_GITKRAKEN.md).
 
 ## Publier une prochaine version
 
-Exemple : passer de `0.45.0` à `0.46.0`.
+Exemple : passer de `0.46.0` à `0.47.0`.
 
 1. Remplace les fichiers de ton dépôt local par ceux du nouveau paquet.
 2. Dans GitKraken, fais **Stage all changes**.
-3. Crée le commit `Mise à jour APEX FORMULA 0.46.0`.
+3. Crée le commit `Mise à jour APEX FORMULA 0.47.0`.
 4. Fais **Push**.
 5. Sur GitHub, ouvre **Actions**.
-6. Lance **Construire et publier APEX FORMULA** avec `0.46.0`.
+6. Lance **Construire et publier APEX FORMULA** avec `0.47.0`.
 7. Attends que l’action soit verte.
 
-Au démarrage suivant, l’application installée détecte `0.46.0`. Le joueur
+Au démarrage suivant, l’application installée détecte `0.47.0`. Le joueur
 clique sur :
 
 1. **VÉRIFIER LES MISES À JOUR** ;

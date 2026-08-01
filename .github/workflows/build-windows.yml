@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Nouvelle version, par exemple 0.45.0"
+        description: "Nouvelle version, par exemple 0.46.0"
         required: true
-        default: "0.45.0"
+        default: "0.46.0"
 
 permissions:
   contents: write

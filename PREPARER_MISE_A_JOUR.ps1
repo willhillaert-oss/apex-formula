@@ -27,11 +27,11 @@ if (-not (Test-Path -LiteralPath $FichierHtml -PathType Leaf)) {
 }
 
 if (-not $Version) {
-  $Version = Read-Host "Numero de la nouvelle version, par exemple 0.45.0"
+  $Version = Read-Host "Numero de la nouvelle version, par exemple 0.46.0"
 }
 $Version = $Version.Trim().TrimStart("v")
 if ($Version -notmatch '^\d+\.\d+\.\d+$') {
-  throw "La version doit avoir le format 0.45.0."
+  throw "La version doit avoir le format 0.46.0."
 }
 
 $packageAvant = Get-Content -LiteralPath $packagePath -Raw | ConvertFrom-Json
