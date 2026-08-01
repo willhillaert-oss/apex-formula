@@ -1,60 +1,80 @@
-# APEX FORMULA 2026 V46 — application Windows
+# APEX FORMULA 2026 V47 — application Windows
 
-Ce dépôt contient la véritable application APEX FORMULA. Le jeu n’est pas
-livré comme une page à ouvrir dans un navigateur : GitHub Actions fabrique un
-installateur Windows `.exe`, puis l’application installée reçoit les versions
-suivantes sans désinstallation.
+Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
+comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
+installateur `.exe`, puis les versions suivantes peuvent remplacer
+l’application installée sans désinstallation et sans effacer la progression.
 
-## Nouveautés V46
+## Nouveautés V47
 
-- menu principal entièrement redessiné dans l’identité bleu/noir APEX ;
-- navigation claire entre Accueil, Grand Prix, Garage et Réglages ;
-- grand panneau Grand Prix avec accès à la carte des quatre circuits ;
-- cartes rapides Spa, Monaco, Monza et Silverstone ;
-- garage 3D accessible dès l’accueil, sans charger un circuit ;
-- bouton de garage réparé avec attente et message d’erreur propres ;
-- interface responsive pour les différentes tailles de fenêtre ;
-- carte du monde, réglages, commandes et chargement différé préservés.
+- nouvelle icône Windows créée à partir de l’affiche **2026 bleu/noir** fournie ;
+- icône utilisée par l’exécutable, l’installateur, le désinstallateur et les
+  raccourcis Windows ;
+- nouveau hub de week-end permettant de **piloter** ou **simuler** une session ;
+- mode **Authentique 2026** par défaut : Standard sur Spa, Monaco et Monza,
+  Sprint sur Silverstone ;
+- choix manuel entre **week-end Standard**, **week-end Sprint** et course rapide ;
+- week-end Standard : FP1, FP2, FP3, Q1, Q2, Q3, puis Grand Prix ;
+- week-end Sprint : FP1, SQ1, SQ2, SQ3, Sprint, Q1, Q2, Q3, puis Grand Prix ;
+- qualifications adaptées aux huit voitures : 8 pilotes en Q1/SQ1, 6 en
+  Q2/SQ2 et 4 en Q3/SQ3 ;
+- points du Sprint attribués de 8 à 1 aux huit premières places ;
+- journées vendredi/samedi/dimanche, durées réglementaires affichées et séances
+  condensées à cinq minutes pour rester jouables ;
+- programmes d’essais avec objectifs et score, météo dynamique et prévisions
+  propres à chaque session ;
+- allocations FIA 2026 de pneus, réutilisation des jeux rodés et stratégie
+  sèche du Grand Prix ;
+- parc fermé cohérent avec la réglementation : la livrée et les réglages
+  structurels (différentiel et hauteur de caisse) sont verrouillés au bon
+  moment, tandis que l’aileron avant, les freins et les pneus restent
+  ajustables ;
+- sauvegarde séparée pour chaque circuit et reprise sûre après interruption ;
+- grille du Sprint issue du Sprint Shootout et grille du Grand Prix issue des
+  qualifications principales.
 
-## Améliorations conservées de la V45
+Le déroulement est inspiré des flux documentés des jeux F1 et des règles
+sportives officielles. Il s’agit d’une adaptation originale à huit voitures,
+pas d’une copie du code, des ressources ou de l’interface d’EA SPORTS.
 
-- chronométrage S1, S2 et S3 avec delta en direct ;
-- meilleurs secteurs sauvegardés séparément pour les quatre circuits ;
-- messages d’ingénieur pour les pneus, les dégâts, la météo et les freins ;
-- récupération automatique si un état physique devient invalide ;
-- pause sûre lorsque la fenêtre perd le focus ;
-- HUD complet ou essentiel avec la touche `V` ;
-- protection du lanceur contre les permissions, navigations et téléchargements
-  imprévus ;
-- récupération propre si le moteur graphique s’arrête ;
-- mise à jour automatique plus claire et plus robuste.
+Les références officielles et les adaptations réalisées sont détaillées dans
+[SOURCES_WEEKEND_V47.md](SOURCES_WEEKEND_V47.md).
 
-Les quatre circuits, la physique quatre roues, les IA à hitbox ajustée, les
-dégâts, les cinq types de pneus, les arrêts au stand, le garage, les livrées et
-le week-end FP1–FP3 / Q1–Q3 / course sont conservés.
+## Améliorations conservées
 
-Commence par lire [MISE_A_JOUR_V46_GITKRAKEN.md](MISE_A_JOUR_V46_GITKRAKEN.md).
+- nouvelle interface bleu/noir et garage 3D accessible depuis le menu ;
+- Spa, Monaco, Monza et Silverstone chargés uniquement au lancement d’une course ;
+- physique quatre roues, freinage renforcé et récupération des états invalides ;
+- IA et collisions ajustées, dégâts, cinq types de pneus et arrêts au stand ;
+- chronométrage S1, S2 et S3, deltas, records propres à chaque circuit ;
+- messages d’ingénieur, météo, stratégies, livrées et réglages ;
+- pause sûre en cas de perte de focus et HUD complet/essentiel avec `V` ;
+- chargement protégé, diagnostic et mise à jour automatique.
 
-## Architecture
+Pour passer de la V46 à la V47, commence par
+[MISE_A_JOUR_V47_GITKRAKEN.md](MISE_A_JOUR_V47_GITKRAKEN.md).
+
+## Architecture du dépôt
 
 ```text
-APEX_FORMULA_APPLICATION_V46/
+APEX_FORMULA_APPLICATION_V47/
 ├── .github/workflows/build-windows.yml
 ├── assets/
+│   ├── icon.ico
+│   └── icon.png
 ├── game-parts/
 │   ├── manifest.json
 │   └── APEX_FORMULA_CURRENT.html.part00...
-├── patches/v45-polish.js
-├── patches/v46-menu.js
+├── patches/
 ├── scripts/
 ├── main.cjs
 ├── preload.cjs
 └── package.json
 ```
 
-Le gros moteur interne est découpé en parties de moins de 20 Mio pour GitHub.
-L’action le reconstitue automatiquement pendant la compilation. Il ne faut pas
-ouvrir ni manipuler ces parties.
+Le moteur interne est découpé en parties de moins de 20 Mio afin de respecter
+les limites de GitHub. L’action le reconstitue automatiquement pendant la
+compilation. N’ouvre pas, ne renomme pas et ne déplace pas ces parties.
 
 ## Vérification locale facultative
 
@@ -65,4 +85,10 @@ npm run verify
 npm start
 ```
 
-Node.js n’est pas nécessaire pour publier avec GitKraken et GitHub Actions.
+Node.js n’est pas nécessaire pour publier avec GitKraken et GitHub Actions. Il
+sert uniquement aux tests locaux et à la construction manuelle.
+
+Pour que les mises à jour intégrées fonctionnent sans identifiant secret, le
+dépôt GitHub et ses Releases doivent rester publics. L’installateur n’étant pas
+encore signé par certificat, Windows SmartScreen peut aussi afficher « Éditeur
+inconnu » ; les détails sont expliqués dans le guide V47.

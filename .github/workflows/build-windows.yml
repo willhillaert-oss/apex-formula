@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Nouvelle version, par exemple 0.46.0"
+        description: "Nouvelle version, par exemple 0.47.0"
         required: true
-        default: "0.46.0"
+        default: "0.47.0"
 
 permissions:
   contents: write
@@ -30,14 +30,18 @@ jobs:
       - name: Installer les dépendances vérifiées
         run: npm ci
 
-      - name: Configurer la version et le canal GitHub
+      - name: Vérifier la version et configurer le canal GitHub
         shell: pwsh
         run: |
           $version = "${{ inputs.version }}".Trim().TrimStart("v")
           if ($version -notmatch '^\d+\.\d+\.\d+$') {
-            throw "Version invalide. Exemple attendu : 0.45.0"
+            throw "Version invalide. Exemple attendu : 0.47.0"
           }
-          node scripts/set-version.cjs $version
+          $packageVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          $manifestVersion = (Get-Content game-parts/manifest.json -Raw | ConvertFrom-Json).applicationVersion
+          if ($version -ne $packageVersion -or $version -ne $manifestVersion) {
+            throw "La version demandée ($version) doit être identique à package.json ($packageVersion) et au manifeste ($manifestVersion)."
+          }
           node scripts/configure-github-publish.cjs
 
       - name: Construire l’installateur Windows

@@ -1,50 +1,86 @@
 # Guide général — application et futures mises à jour
 
-## Fonctionnement
+## Principe
 
-APEX FORMULA est installé une seule fois. Chaque nouvelle Release GitHub
-contient l’installateur et les fichiers différentiels utilisés par le module de
-mise à jour. Les sauvegardes restent dans le profil Windows.
+APEX FORMULA s’installe une seule fois. Chaque nouvelle Release GitHub contient
+l’installateur complet ainsi que les fichiers différentiels utilisés par le
+module de mise à jour. Une mise à jour remplace l’ancienne version de
+l’application sans supprimer les sauvegardes, les réglages, les records ou les
+livrées.
 
-Le jeu fonctionne hors ligne. Internet sert seulement à vérifier et télécharger
-une nouvelle version.
+L’identifiant doit toujours rester :
 
-Pour installer la V46 maintenant, suis
-[MISE_A_JOUR_V46_GITKRAKEN.md](MISE_A_JOUR_V46_GITKRAKEN.md).
+```text
+com.apexformula.game
+```
 
-## Publier une prochaine version
+Pour installer la V47 maintenant, suis
+[MISE_A_JOUR_V47_GITKRAKEN.md](MISE_A_JOUR_V47_GITKRAKEN.md).
 
-Exemple : passer de `0.46.0` à `0.47.0`.
+## Publier une future version
 
-1. Remplace les fichiers de ton dépôt local par ceux du nouveau paquet.
-2. Dans GitKraken, fais **Stage all changes**.
-3. Crée le commit `Mise à jour APEX FORMULA 0.47.0`.
-4. Fais **Push**.
-5. Sur GitHub, ouvre **Actions**.
-6. Lance **Construire et publier APEX FORMULA** avec `0.47.0`.
-7. Attends que l’action soit verte.
+Exemple : passer de `0.47.0` à `0.48.0`.
 
-Au démarrage suivant, l’application installée détecte `0.47.0`. Le joueur
-clique sur :
+1. Télécharge puis décompresse complètement le nouveau paquet V48.
+2. Dans GitKraken, ouvre le dépôt local `APEX-FORMULA`.
+3. Dans l’Explorateur Windows, ouvre la racine de ce dépôt.
+4. Copie **le contenu** du dossier V48 dans cette racine.
+5. Accepte **Remplacer les fichiers dans la destination**.
+6. Vérifie que `package.json` est directement à la racine du dépôt.
+7. Dans GitKraken, clique sur **Stage all changes**.
+8. Écris le message `Mise à jour APEX FORMULA 0.48.0`.
+9. Clique sur **Commit changes**, puis sur **Push**.
+10. Sur github.com, ouvre le dépôt puis l’onglet **Actions**.
+11. Ouvre **Construire et publier APEX FORMULA**.
+12. Clique sur **Run workflow**, saisis `0.48.0` et confirme.
+13. Attends que l’action soit verte et que la Release `v0.48.0` apparaisse.
+
+Au démarrage suivant, l’application installée peut alors détecter la nouvelle
+version. Le joueur choisit successivement :
 
 1. **VÉRIFIER LES MISES À JOUR** ;
 2. **TÉLÉCHARGER LA VERSION** ;
 3. **REDÉMARRER ET INSTALLER**.
 
+Il ne faut pas désinstaller la version précédente.
+
 ## Règles importantes
 
-- Utilise toujours un numéro supérieur au précédent.
-- Ne republie jamais deux fois le même numéro.
-- Garde l’identifiant `com.apexformula.game`.
-- Ne renomme pas `game-parts`, `manifest.json` ou le workflow GitHub.
-- Ne supprime pas `latest.yml` ni les fichiers `.blockmap` des Releases.
-- Ne place jamais de jeton GitHub dans le projet.
-- Copie le contenu du paquet à la racine du dépôt, jamais dans un sous-dossier.
-- Ne copie jamais un dossier `.git` provenant d’un autre projet.
+- utilise toujours un numéro supérieur au précédent ;
+- garde le dépôt GitHub **Public** pour que l’application puisse lire les
+  Releases sans jeton secret ;
+- ne publie jamais deux fois le même numéro ;
+- garde l’identifiant `com.apexformula.game` ;
+- copie le contenu du paquet à la racine, jamais son dossier parent ;
+- ne renomme pas `game-parts`, `manifest.json` ou le workflow GitHub ;
+- ne supprime pas `latest.yml` ni les fichiers `.blockmap` d’une Release ;
+- ne place jamais de jeton GitHub dans le projet ;
+- ne copie jamais un dossier `.git` provenant d’un autre projet ;
+- n’envoie pas le gros moteur reconstitué si le paquet demande uniquement les
+  parties présentes dans `game-parts`.
+
+Tant qu’aucun certificat de signature Windows n’est configuré, SmartScreen
+peut indiquer « Éditeur inconnu » sur l’installateur généré par ton propre
+dépôt. Une signature de code est l’amélioration à prévoir avant une diffusion
+publique à grande échelle.
+
+## Nouvelle icône et cache Windows
+
+La V47 contient l’affiche 2026 dans l’exécutable, l’installateur et les
+raccourcis. Windows peut toutefois conserver quelques instants l’ancienne
+icône « A » dans son cache. Si cela arrive après la mise à jour :
+
+1. ferme complètement APEX FORMULA ;
+2. supprime uniquement l’ancien raccourci du Bureau ;
+3. ouvre le menu Démarrer et cherche `APEX FORMULA 2026` ;
+4. crée un nouveau raccourci depuis cette application ;
+5. si nécessaire, redémarre l’Explorateur Windows ou le PC.
+
+Ne désinstalle pas le jeu uniquement pour rafraîchir une icône.
 
 ## Si npm est introuvable
 
 GitKraken et GitHub Actions n’ont pas besoin de npm installé sur ton PC.
-`LANCER_EN_LOCAL.bat` est uniquement un outil de test facultatif. Pour ce test
-local, installe Node.js LTS avec npm. Pour fabriquer l’application officielle,
-utilise GitHub Actions.
+`LANCER_EN_LOCAL.bat` est seulement un outil de test facultatif. Pour ce test,
+installe Node.js LTS avec npm. Pour produire l’application officielle, utilise
+GitHub Actions.

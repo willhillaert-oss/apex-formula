@@ -9,16 +9,23 @@ const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), 
 const packageLock = JSON.parse(fs.readFileSync(path.join(root, "package-lock.json"), "utf8"));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "game-parts", "manifest.json"), "utf8"));
 const gamePath = path.join(root, "game", manifest.assembledFile);
+const iconPngPath = path.join(root, "assets", "icon.png");
+const iconIcoPath = path.join(root, "assets", "icon.ico");
+const expectedIconPngSha256 = "1b43249b3d5b5db0e5f521603e14e9cdf02b6a54c8d4b6f4a809dda62feea73a";
 const required = [
   "main.cjs",
   "preload.cjs",
   "package.json",
   "assets/icon.ico",
+  "assets/icon.png",
   "game-parts/manifest.json",
   ".github/workflows/build-windows.yml",
   "patches/v45-polish.js",
   "patches/v46-menu.js",
-  "MISE_A_JOUR_V46_GITKRAKEN.md",
+  "patches/v47-weekend.js",
+  "scripts/inject-v47.cjs",
+  "MISE_A_JOUR_V47_GITKRAKEN.md",
+  "SOURCES_WEEKEND_V47.md",
 ];
 
 const errors = [];
@@ -27,6 +34,17 @@ for (const relative of required) {
 }
 if (packageJson.build?.appId !== "com.apexformula.game") {
   errors.push("L’appId stable a été modifié.");
+}
+if (packageJson.build?.win?.icon !== "assets/icon.ico") {
+  errors.push("L’icône Windows V47 n’est pas configurée.");
+}
+for (const key of ["installerIcon", "uninstallerIcon", "installerHeaderIcon"]) {
+  if (packageJson.build?.nsis?.[key] !== "assets/icon.ico") {
+    errors.push(`L’icône NSIS ${key} n’est pas configurée.`);
+  }
+}
+if (!packageJson.build?.files?.includes("assets/icon.ico")) {
+  errors.push("L’icône d’exécution n’est pas incluse dans l’application.");
 }
 if (!/^\d+\.\d+\.\d+$/.test(packageJson.version)) {
   errors.push(`Version invalide : ${packageJson.version}`);
@@ -37,6 +55,44 @@ if (packageLock.version !== packageJson.version || packageLock.packages?.[""]?.v
 const expectedGameVersion = `V${packageJson.version.split(".")[1]}`;
 if (manifest.gameVersion !== expectedGameVersion) {
   errors.push(`Manifest moteur incorrect : ${manifest.gameVersion || "version absente"}.`);
+}
+if (manifest.applicationVersion !== packageJson.version) {
+  errors.push(`Version d’application du manifeste incorrecte : ${manifest.applicationVersion || "absente"}.`);
+}
+
+if (fs.existsSync(iconPngPath)) {
+  const png = fs.readFileSync(iconPngPath);
+  const signature = png.subarray(0, 8).toString("hex");
+  if (signature !== "89504e470d0a1a0a" || png.length < 24) {
+    errors.push("assets/icon.png n’est pas un PNG valide.");
+  } else {
+    const width = png.readUInt32BE(16);
+    const height = png.readUInt32BE(20);
+    if (width !== 1254 || height !== 1254) {
+      errors.push(`L’affiche V47 doit mesurer 1254 × 1254 px, taille trouvée : ${width} × ${height}.`);
+    }
+    const hash = crypto.createHash("sha256").update(png).digest("hex");
+    if (hash !== expectedIconPngSha256) {
+      errors.push("L’affiche 2026 intégrée ne correspond pas à la ressource V47 validée.");
+    }
+  }
+}
+
+if (fs.existsSync(iconIcoPath)) {
+  const ico = fs.readFileSync(iconIcoPath);
+  if (ico.length < 6 || ico.readUInt16LE(0) !== 0 || ico.readUInt16LE(2) !== 1) {
+    errors.push("assets/icon.ico n’est pas une icône Windows valide.");
+  } else {
+    const count = ico.readUInt16LE(4);
+    const sizes = new Set();
+    for (let index = 0; index < count && 6 + ((index + 1) * 16) <= ico.length; index += 1) {
+      const offset = 6 + (index * 16);
+      sizes.add(ico[offset] || 256);
+    }
+    for (const size of [16, 24, 32, 48, 64, 128, 256]) {
+      if (!sizes.has(size)) errors.push(`Taille ${size} × ${size} absente de l’icône Windows.`);
+    }
+  }
 }
 
 const partNames = fs.readdirSync(path.join(root, "game-parts"))
@@ -58,7 +114,7 @@ if (!fs.existsSync(gamePath)) {
   const gameBuffer = fs.readFileSync(gamePath);
   const hash = crypto.createHash("sha256").update(gameBuffer).digest("hex");
   const head = gameBuffer.subarray(0, 200000).toString("utf8");
-  const tail = gameBuffer.subarray(Math.max(0, gameBuffer.length - 220000)).toString("utf8");
+  const tail = gameBuffer.subarray(Math.max(0, gameBuffer.length - 500000)).toString("utf8");
   if (bytes !== manifest.bytes) errors.push(`Taille du jeu incorrecte : ${bytes}.`);
   if (hash !== manifest.sha256) errors.push("Empreinte SHA-256 du jeu incorrecte.");
   if (bytes < 100 * 1024 * 1024) errors.push("Le moteur assemblé semble incomplet.");
@@ -70,8 +126,22 @@ if (!fs.existsSync(gamePath)) {
     !tail.includes("__APEX_V45_REPORT__") ||
     !tail.includes('id="apex-v46-menu"') ||
     !tail.includes("__APEX_APPLICATION_V46__") ||
-    !tail.includes("__APEX_V46_REPORT__")) {
-    errors.push("Les modules de finition V45/V46 sont absents du moteur assemblé.");
+    !tail.includes("__APEX_V46_REPORT__") ||
+    !tail.includes('id="apex-v47-weekend"') ||
+    !tail.includes("__APEX_APPLICATION_V47__") ||
+    !tail.includes("__APEX_V47_REPORT__")) {
+    errors.push("Les modules de finition V45/V46/V47 sont absents du moteur assemblé.");
+  }
+  for (const [id, relative] of [
+    ["apex-v45-polish", "patches/v45-polish.js"],
+    ["apex-v46-menu", "patches/v46-menu.js"],
+    ["apex-v47-weekend", "patches/v47-weekend.js"],
+  ]) {
+    const source = fs.readFileSync(path.join(root, relative), "utf8").trim();
+    const expectedBlock = `<script id="${id}">\n${source}\n</script>`;
+    if (!tail.includes(expectedBlock)) {
+      errors.push(`${relative} n’est pas synchronisé exactement dans le moteur assemblé.`);
+    }
   }
 }
 if (!packageJson.dependencies?.["electron-updater"]) {

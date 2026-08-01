@@ -5,7 +5,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.46.0";
+  const VERSION = "0.47.0";
   const STORAGE_KEY = "apex-formula-v45-polish-v1";
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
   const TRACK_NAMES = Object.freeze({
@@ -117,11 +117,11 @@
 
   function refreshApplicationIdentity(currentGame = state.game) {
     const track = getTrackId(currentGame);
-    document.title = `APEX FORMULA 2026 — ${TRACK_NAMES[track]} • V46 APPLICATION`;
+    document.title = `APEX FORMULA 2026 — ${TRACK_NAMES[track]} • V47 APPLICATION`;
     const label = document.querySelector(".runtime-build-label");
     if (label) {
       label.hidden = false;
-      label.textContent = `APEX V46 • APPLICATION WINDOWS • ${TRACK_NAMES[track]} • 4 CIRCUITS`;
+      label.textContent = `APEX V47 • APPLICATION WINDOWS • ${TRACK_NAMES[track]} • 4 CIRCUITS`;
     }
   }
 
@@ -223,8 +223,8 @@
       controlsGrid.append(row);
     }
     applyHudMode(state.hudMode, false);
-    if (!document.title.includes("V46 APPLICATION") ||
-      !document.querySelector(".runtime-build-label")?.textContent?.includes("APEX V46")) {
+    if (!document.title.includes("V47 APPLICATION") ||
+      !document.querySelector(".runtime-build-label")?.textContent?.includes("APEX V47")) {
       refreshApplicationIdentity(state.game);
     }
   }
@@ -382,7 +382,7 @@
     if (!force && now - state.lastHudAt < 90) return;
     state.lastHudAt = now;
     ensureInterface();
-    if (!document.title.includes("V46 APPLICATION")) refreshApplicationIdentity(currentGame);
+    if (!document.title.includes("V47 APPLICATION")) refreshApplicationIdentity(currentGame);
     const best = state.bestSectors[state.track] || [null, null, null];
     document.querySelectorAll("[data-v45-sector]").forEach((node, index) => {
       node.textContent = formatTime(state.sectors[index] ?? state.lastSectors[index] ?? best[index]);
@@ -574,7 +574,7 @@
     return {
       loaded: true,
       version: VERSION,
-      name: "APEX FORMULA V46 APPLICATION POLISH",
+      name: "APEX FORMULA V47 APPLICATION POLISH",
       application: true,
       offline: true,
       installed: state.installed,

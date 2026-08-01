@@ -181,6 +181,7 @@ function createMainWindow() {
     show: false,
     autoHideMenuBar: true,
     title: "APEX FORMULA 2026",
+    icon: path.join(__dirname, "assets", "icon.ico"),
     webPreferences: {
       preload: path.join(__dirname, "preload.cjs"),
       contextIsolation: true,
