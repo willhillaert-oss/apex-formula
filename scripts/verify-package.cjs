@@ -4,6 +4,8 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
+const normalizeText = (value) => String(value).replace(/\r\n?/g, "\n");
+
 const root = path.resolve(__dirname, "..");
 const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 const packageLock = JSON.parse(fs.readFileSync(path.join(root, "package-lock.json"), "utf8"));
@@ -114,7 +116,7 @@ if (!fs.existsSync(gamePath)) {
   const gameBuffer = fs.readFileSync(gamePath);
   const hash = crypto.createHash("sha256").update(gameBuffer).digest("hex");
   const head = gameBuffer.subarray(0, 200000).toString("utf8");
-  const tail = gameBuffer.subarray(Math.max(0, gameBuffer.length - 500000)).toString("utf8");
+  const tail = normalizeText(gameBuffer.subarray(Math.max(0, gameBuffer.length - 500000)).toString("utf8"));
   if (bytes !== manifest.bytes) errors.push(`Taille du jeu incorrecte : ${bytes}.`);
   if (hash !== manifest.sha256) errors.push("Empreinte SHA-256 du jeu incorrecte.");
   if (bytes < 100 * 1024 * 1024) errors.push("Le moteur assemblé semble incomplet.");
@@ -137,7 +139,7 @@ if (!fs.existsSync(gamePath)) {
     ["apex-v46-menu", "patches/v46-menu.js"],
     ["apex-v47-weekend", "patches/v47-weekend.js"],
   ]) {
-    const source = fs.readFileSync(path.join(root, relative), "utf8").trim();
+    const source = normalizeText(fs.readFileSync(path.join(root, relative), "utf8")).trim();
     const expectedBlock = `<script id="${id}">\n${source}\n</script>`;
     if (!tail.includes(expectedBlock)) {
       errors.push(`${relative} n’est pas synchronisé exactement dans le moteur assemblé.`);

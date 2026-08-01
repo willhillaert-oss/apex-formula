@@ -1,4 +1,8 @@
 * text=auto
+*.js text eol=lf
+*.cjs text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
 game-parts/*.part* binary
 *.ico binary
 *.png binary
