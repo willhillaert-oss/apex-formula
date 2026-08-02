@@ -200,7 +200,7 @@
       panel.id = "apex-v48-hub";
       panel.className = "apex-v47-panel apex-v47-info";
       panel.innerHTML = `
-        <div class="v48-title"><span>INGÉNIEUR DE COURSE V48</span><b id="apex-v48-knowledge">0%</b></div>
+        <div class="v48-title"><span>INGÉNIEUR DE COURSE V49</span><b id="apex-v48-knowledge">0%</b></div>
         <div id="apex-v48-objective" class="v48-objective">BRIEFING</div>
         <div id="apex-v48-objective-copy" class="v48-copy"></div>
         <div class="v48-strategy"><span id="apex-v48-strategy-tyre" class="v48-tyre">M</span><div><strong id="apex-v48-strategy-title">PLAN DE SESSION</strong><small id="apex-v48-strategy-copy"></small></div><b id="apex-v48-pit-lap"></b></div>
@@ -221,7 +221,7 @@
     panel.setAttribute("role", "status");
     panel.setAttribute("aria-live", "polite");
     panel.innerHTML = `
-      <header><span>RACE ENGINEER</span><b id="apex-v48-live-session">V48</b></header>
+      <header><span>RACE ENGINEER</span><b id="apex-v48-live-session">V49</b></header>
       <div id="apex-v48-live-main" class="v48-live-main">PRÉPARATION</div>
       <div id="apex-v48-live-detail" class="v48-live-detail">Les données de session apparaîtront au départ.</div>
       <div class="v48-live-grid"><span>RYTHME<b id="apex-v48-live-pace">—</b></span><span>PNEUS<b id="apex-v48-live-tyre">—</b></span><span>FREINS<b id="apex-v48-live-brakes">—</b></span></div>
@@ -326,7 +326,9 @@
   function tuneCollisionModel(currentGame) {
     const player = currentGame?.player;
     if (!player) return;
-    player._v17CollisionModel = { type: "oriented-body-v48", halfLength: 3.28, halfWidth: 1.38 };
+    if (!player._v34CollisionModel) {
+      player._v17CollisionModel = { type: "body-fitted-fallback-v49", halfLength: 2.92, halfWidth: 0.98 };
+    }
   }
 
   function tuneAiForSession(currentGame, session, report) {
@@ -336,7 +338,9 @@
       if (!Number.isFinite(ai.__apexV48BaseSkill)) ai.__apexV48BaseSkill = clamp(ai.skill, 0.82, 1.12);
       const variation = wet ? 0.992 + ((String(ai.id).charCodeAt(String(ai.id).length - 1) || 1) % 7) * 0.003 : 1;
       ai.skill = clamp(ai.__apexV48BaseSkill * pace * variation, 0.84, 1.15);
-      if (ai._v17CollisionModel) Object.assign(ai._v17CollisionModel, { halfLength: 3.28, halfWidth: 1.38 });
+      if (!ai._v34CollisionModel && ai._v17CollisionModel) {
+        Object.assign(ai._v17CollisionModel, { type: "body-fitted-fallback-v49", halfLength: 2.92, halfWidth: 0.98 });
+      }
     }
   }
 
@@ -520,11 +524,11 @@
   }
 
   function refreshIdentity() {
-    document.title = document.title.replace(/V47/g, "V48");
+    document.title = document.title.replace(/V47|V48/g, "V49");
     const label = document.querySelector(".runtime-build-label");
-    if (label) label.textContent = String(label.textContent || "").replace(/V47/g, "V48").replace("WEEK-END OFFICIEL", "GAMEPLAY & WEEK-END PRO");
+    if (label) label.textContent = String(label.textContent || "").replace(/V47|V48/g, "V49").replace("WEEK-END OFFICIEL", "GAMEPLAY & WEEK-END PRO");
     const kicker = byId("apex-v47-hub-kicker");
-    if (kicker) kicker.textContent = kicker.textContent.replace(/V47/g, "V48");
+    if (kicker) kicker.textContent = kicker.textContent.replace(/V47|V48/g, "V49");
   }
 
   function report() {
@@ -539,7 +543,7 @@
       gameplay: {
         preservesV23Physics: true,
         brakeConfidenceAssist: "assisted/sport only",
-        collisionModel: { type: "oriented-body-v48", halfLength: 3.28, halfWidth: 1.38 },
+        collisionModel: { type: "eleven-part-body-fitted", parts: 11, paddingMeters: 0 },
         sessionAwareAi: true,
         liveQualifyingCutoff: true,
         tyreBrakeDamageEngineer: true,

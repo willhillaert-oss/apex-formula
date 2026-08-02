@@ -1,0 +1,128 @@
+{
+  "format": 1,
+  "transport": "external-binary-on-demand-v49",
+  "generatedAt": "2026-08-02T06:04:15.063Z",
+  "assets": {
+    "apex-formula-2026-model": {
+      "id": "apex-formula-2026-model",
+      "file": "apex-formula-2026-model.bin",
+      "relativeFile": "assets-runtime/apex-formula-2026-model.bin",
+      "bytes": 34539384,
+      "sha256": "5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd",
+      "track": null,
+      "load": "always",
+      "label": "MONOPLACE 2026"
+    },
+    "spa-francorchamps-model": {
+      "id": "spa-francorchamps-model",
+      "file": "spa-francorchamps-model.bin",
+      "relativeFile": "assets-runtime/spa-francorchamps-model.bin",
+      "bytes": 49041700,
+      "sha256": "9376602e584e6886f3ebbd2c369822f12b93660c9b18bc3b98f651260d8bdf87",
+      "track": "spa",
+      "load": "on-demand",
+      "label": "SPA"
+    },
+    "spa-francorchamps-centerline": {
+      "id": "spa-francorchamps-centerline",
+      "file": "spa-francorchamps-centerline.bin",
+      "relativeFile": "assets-runtime/spa-francorchamps-centerline.bin",
+      "bytes": 140080,
+      "sha256": "7b09f54211aa4e617055a31ade0772d16aaeab2a7d5741095130c8688baf0686",
+      "track": "spa",
+      "load": "on-demand",
+      "label": "SPA"
+    },
+    "monaco-circuit-model": {
+      "id": "monaco-circuit-model",
+      "file": "monaco-circuit-model.bin",
+      "relativeFile": "assets-runtime/monaco-circuit-model.bin",
+      "bytes": 16892900,
+      "sha256": "0bc3ab3e1aa085efa202b05396d272f8a776ffc5bfad6fe9fe73c71593699371",
+      "track": "monaco",
+      "load": "on-demand",
+      "label": "MONACO"
+    },
+    "monaco-centerline": {
+      "id": "monaco-centerline",
+      "file": "monaco-centerline.bin",
+      "relativeFile": "assets-runtime/monaco-centerline.bin",
+      "bytes": 66740,
+      "sha256": "7ab675987b9446fb8b11f00579ee09f8d7bc8f39fbba4382175bef35ba730643",
+      "track": "monaco",
+      "load": "on-demand",
+      "label": "MONACO"
+    },
+    "monaco-pitline": {
+      "id": "monaco-pitline",
+      "file": "monaco-pitline.bin",
+      "relativeFile": "assets-runtime/monaco-pitline.bin",
+      "bytes": 3996,
+      "sha256": "556367cf2ceadf0bcb3ee6692c9543789ee0ffa0404cf6f80f122b028d4ab692",
+      "track": "monaco",
+      "load": "on-demand",
+      "label": "MONACO"
+    },
+    "monza-circuit-model": {
+      "id": "monza-circuit-model",
+      "file": "monza-circuit-model.bin",
+      "relativeFile": "assets-runtime/monza-circuit-model.bin",
+      "bytes": 20386292,
+      "sha256": "f4f4289acbaf2afd9c500aeec8d1bf10f293e169a2deddc8b8af9ab22957f823",
+      "track": "monza",
+      "load": "on-demand",
+      "label": "MONZA"
+    },
+    "monza-centerline": {
+      "id": "monza-centerline",
+      "file": "monza-centerline.bin",
+      "relativeFile": "assets-runtime/monza-centerline.bin",
+      "bytes": 115860,
+      "sha256": "9939b16ca64f59be20331f6473c5bd3247f62f2cb6afb4f795c3e5c8d5b149c9",
+      "track": "monza",
+      "load": "on-demand",
+      "label": "MONZA"
+    },
+    "monza-pitline": {
+      "id": "monza-pitline",
+      "file": "monza-pitline.bin",
+      "relativeFile": "assets-runtime/monza-pitline.bin",
+      "bytes": 8916,
+      "sha256": "8cc608b9815a0cb409481ed51fe14e5ee3e4f5f0a2877f561c8ff346cbc122dd",
+      "track": "monza",
+      "load": "on-demand",
+      "label": "MONZA"
+    },
+    "silverstone-circuit-model-gzip": {
+      "id": "silverstone-circuit-model-gzip",
+      "file": "silverstone-circuit-model-gzip.bin",
+      "relativeFile": "assets-runtime/silverstone-circuit-model-gzip.bin",
+      "bytes": 23703157,
+      "sha256": "ce7da86dbbc6649960aa4d465eef3bb71b4a08e6f21511d1407ec374c449c2ea",
+      "track": "silverstone",
+      "load": "on-demand",
+      "label": "SILVERSTONE"
+    },
+    "silverstone-centerline": {
+      "id": "silverstone-centerline",
+      "file": "silverstone-centerline.bin",
+      "relativeFile": "assets-runtime/silverstone-centerline.bin",
+      "bytes": 117820,
+      "sha256": "06d94c3607660b39b4347aa3815a14dbef89d2e65df4ee9f227d9a5f05fabdbb",
+      "track": "silverstone",
+      "load": "on-demand",
+      "label": "SILVERSTONE"
+    },
+    "silverstone-pitline": {
+      "id": "silverstone-pitline",
+      "file": "silverstone-pitline.bin",
+      "relativeFile": "assets-runtime/silverstone-pitline.bin",
+      "bytes": 13572,
+      "sha256": "b16bf788b22dbcd9635ebf896ea8e5d29549e089ea72d661db06dc8a53e25146",
+      "track": "silverstone",
+      "load": "on-demand",
+      "label": "SILVERSTONE"
+    }
+  },
+  "totalBytes": 145030417
+}

@@ -4,6 +4,7 @@
 *.json text eol=lf
 *.yml text eol=lf
 game-parts/*.part* binary
+game/assets-runtime/*.bin binary
 *.ico binary
 *.png binary
 *.zip binary

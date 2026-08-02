@@ -1,21 +1,26 @@
 {
   "name": "apex-formula",
-  "version": "0.48.0",
-  "description": "APEX FORMULA 2026 V48 — gameplay renforcé, ingénieur de course et week-end professionnel",
+  "version": "0.49.3",
+  "description": "APEX FORMULA 2026 V49 — graphismes PBR allégés, visibilité stable et week-end professionnel",
   "main": "main.cjs",
   "author": "William",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "prepare:game": "node scripts/assemble-game.cjs",
-    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs",
-    "sync:patches": "npm run prepare:game && npm run inject:patches && node scripts/split-game.cjs",
+    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs && node scripts/inject-v49.cjs && node scripts/inject-v49-graphics.cjs",
+    "externalize:assets": "node scripts/externalize-assets.cjs",
+    "sync:patches": "npm run prepare:game && npm run inject:patches && npm run externalize:assets && node scripts/split-game.cjs",
     "start": "npm run prepare:game && electron .",
     "verify": "node scripts/verify-package.cjs",
     "test:v48": "node scripts/test-v48.cjs",
+    "test:v49": "node scripts/test-v49.cjs",
+    "test:v49:main": "node scripts/test-v49-main.cjs",
+    "test:v49:graphics": "node scripts/test-v49-graphics.cjs",
+    "test:v49:electron": "electron scripts/smoke-v49-electron.cjs",
     "configure:publish": "node scripts/configure-github-publish.cjs",
     "set-version": "node scripts/set-version.cjs",
-    "dist:win": "npm run prepare:game && npm run verify && electron-builder --win nsis"
+    "dist:win": "npm run prepare:game && npm run verify && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && electron-builder --win nsis"
   },
   "dependencies": {
     "electron-updater": "6.8.9"

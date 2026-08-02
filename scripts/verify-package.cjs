@@ -11,6 +11,8 @@ const packageJson = JSON.parse(fs.readFileSync(path.join(root, "package.json"), 
 const packageLock = JSON.parse(fs.readFileSync(path.join(root, "package-lock.json"), "utf8"));
 const manifest = JSON.parse(fs.readFileSync(path.join(root, "game-parts", "manifest.json"), "utf8"));
 const gamePath = path.join(root, "game", manifest.assembledFile);
+const assetDirectory = path.join(root, "game", "assets-runtime");
+const assetManifestPath = path.join(assetDirectory, "manifest.json");
 const iconPngPath = path.join(root, "assets", "icon.png");
 const iconIcoPath = path.join(root, "assets", "icon.ico");
 const expectedIconPngSha256 = "1b43249b3d5b5db0e5f521603e14e9cdf02b6a54c8d4b6f4a809dda62feea73a";
@@ -26,10 +28,20 @@ const required = [
   "patches/v46-menu.js",
   "patches/v47-weekend.js",
   "patches/v48-gameplay-weekend.js",
+  "patches/v49-fast-loading.js",
+  "patches/v49-graphics-ultra.js",
   "scripts/inject-v47.cjs",
   "scripts/inject-v48.cjs",
   "scripts/test-v48.cjs",
-  "MISE_A_JOUR_V48_GITKRAKEN.md",
+  "scripts/inject-v49.cjs",
+  "scripts/inject-v49-graphics.cjs",
+  "scripts/externalize-assets.cjs",
+  "scripts/test-v49.cjs",
+  "scripts/test-v49-main.cjs",
+  "scripts/test-v49-graphics.cjs",
+  "scripts/smoke-v49-electron.cjs",
+  "game/assets-runtime/manifest.json",
+  "MISE_A_JOUR_V49_GITKRAKEN.md",
   "SOURCES_WEEKEND_V48.md",
 ];
 
@@ -41,7 +53,7 @@ if (packageJson.build?.appId !== "com.apexformula.game") {
   errors.push("L’appId stable a été modifié.");
 }
 if (packageJson.build?.win?.icon !== "assets/icon.ico") {
-  errors.push("L’icône Windows V48 n’est pas configurée.");
+    errors.push("L’icône Windows V49 n’est pas configurée.");
 }
 for (const key of ["installerIcon", "uninstallerIcon", "installerHeaderIcon"]) {
   if (packageJson.build?.nsis?.[key] !== "assets/icon.ico") {
@@ -53,6 +65,9 @@ if (!packageJson.build?.files?.includes("assets/icon.ico")) {
 }
 if (!/^\d+\.\d+\.\d+$/.test(packageJson.version)) {
   errors.push(`Version invalide : ${packageJson.version}`);
+}
+if (!/^0\.49\.\d+$/.test(packageJson.version)) {
+  errors.push(`Cette branche doit rester en V49 (0.49.x), version trouvée : ${packageJson.version}.`);
 }
 if (packageLock.version !== packageJson.version || packageLock.packages?.[""]?.version !== packageJson.version) {
   errors.push("package-lock.json n’utilise pas le même numéro de version.");
@@ -74,11 +89,11 @@ if (fs.existsSync(iconPngPath)) {
     const width = png.readUInt32BE(16);
     const height = png.readUInt32BE(20);
     if (width !== 1254 || height !== 1254) {
-      errors.push(`L’affiche V48 doit mesurer 1254 × 1254 px, taille trouvée : ${width} × ${height}.`);
+      errors.push(`L’affiche V49 doit mesurer 1254 × 1254 px, taille trouvée : ${width} × ${height}.`);
     }
     const hash = crypto.createHash("sha256").update(png).digest("hex");
     if (hash !== expectedIconPngSha256) {
-      errors.push("L’affiche 2026 intégrée ne correspond pas à la ressource V48 validée.");
+      errors.push("L’affiche 2026 intégrée ne correspond pas à la ressource V49 validée.");
     }
   }
 }
@@ -112,6 +127,42 @@ for (const name of partNames) {
   if (bytes < 1) errors.push(`${name} est vide.`);
 }
 
+if (fs.existsSync(assetManifestPath)) {
+  const assetManifest = JSON.parse(fs.readFileSync(assetManifestPath, "utf8"));
+  const requiredAssetIds = [
+    "apex-formula-2026-model",
+    "spa-francorchamps-model",
+    "monaco-circuit-model",
+    "monza-circuit-model",
+    "silverstone-circuit-model-gzip",
+  ];
+  if (assetManifest.transport !== "external-binary-on-demand-v49") {
+    errors.push("Le transport local V49 des circuits n’est pas configuré.");
+  }
+  if (Number(assetManifest.totalBytes) < 100 * 1024 * 1024) {
+    errors.push("Les ressources externes V49 semblent incomplètes.");
+  }
+  for (const id of requiredAssetIds) {
+    if (!assetManifest.assets?.[id]) errors.push(`Ressource V49 absente : ${id}.`);
+  }
+  for (const [id, entry] of Object.entries(assetManifest.assets || {})) {
+    if (!entry.file || !/^[a-z0-9._-]+$/i.test(entry.file)) {
+      errors.push(`${id} possède un nom de fichier non sécurisé.`);
+      continue;
+    }
+    const assetPath = path.join(assetDirectory, entry.file);
+    if (!fs.existsSync(assetPath)) {
+      errors.push(`Fichier de circuit absent : ${entry.file}.`);
+      continue;
+    }
+    const data = fs.readFileSync(assetPath);
+    const digest = crypto.createHash("sha256").update(data).digest("hex");
+    if (data.length !== Number(entry.bytes)) errors.push(`Taille incorrecte : ${entry.file}.`);
+    if (digest !== entry.sha256) errors.push(`Empreinte incorrecte : ${entry.file}.`);
+    if (data.length > 100 * 1024 * 1024) errors.push(`${entry.file} dépasse la limite GitHub de 100 Mio.`);
+  }
+}
+
 if (!fs.existsSync(gamePath)) {
   errors.push(`Jeu non assemblé : ${manifest.assembledFile}`);
 } else {
@@ -122,7 +173,9 @@ if (!fs.existsSync(gamePath)) {
   const tail = normalizeText(gameBuffer.subarray(Math.max(0, gameBuffer.length - 500000)).toString("utf8"));
   if (bytes !== manifest.bytes) errors.push(`Taille du jeu incorrecte : ${bytes}.`);
   if (hash !== manifest.sha256) errors.push("Empreinte SHA-256 du jeu incorrecte.");
-  if (bytes < 100 * 1024 * 1024) errors.push("Le moteur assemblé semble incomplet.");
+  if (bytes > 20 * 1024 * 1024 || bytes < 1024 * 1024) {
+    errors.push(`Le moteur V49 doit être léger et complet, taille trouvée : ${bytes} octets.`);
+  }
   if (!head.includes("<!doctype html") && !head.includes("<!DOCTYPE html")) {
     errors.push("Le jeu assemblé n’est pas un document HTML reconnu.");
   }
@@ -137,20 +190,40 @@ if (!fs.existsSync(gamePath)) {
     !tail.includes("__APEX_V47_REPORT__") ||
     !tail.includes('id="apex-v48-gameplay-weekend"') ||
     !tail.includes("__APEX_APPLICATION_V48__") ||
-    !tail.includes("__APEX_V48_REPORT__")) {
-    errors.push("Les modules de finition V45/V46/V47/V48 sont absents du moteur assemblé.");
+    !tail.includes("__APEX_V48_REPORT__") ||
+    !tail.includes('id="apex-v49-fast-loading"') ||
+    !tail.includes("__APEX_APPLICATION_V49__") ||
+    !tail.includes("__APEX_V49_REPORT__") ||
+    !tail.includes('id="apex-v49-graphics"') ||
+    !tail.includes("__APEX_GRAPHICS_V49__") ||
+    !tail.includes("__APEX_V49_GRAPHICS_REPORT__")) {
+    errors.push("Les modules de finition V45/V46/V47/V48/V49 sont absents du moteur assemblé.");
   }
   for (const [id, relative] of [
     ["apex-v45-polish", "patches/v45-polish.js"],
     ["apex-v46-menu", "patches/v46-menu.js"],
     ["apex-v47-weekend", "patches/v47-weekend.js"],
     ["apex-v48-gameplay-weekend", "patches/v48-gameplay-weekend.js"],
+    ["apex-v49-fast-loading", "patches/v49-fast-loading.js"],
+    ["apex-v49-graphics", "patches/v49-graphics-ultra.js"],
   ]) {
     const source = normalizeText(fs.readFileSync(path.join(root, relative), "utf8")).trim();
     const expectedBlock = `<script id="${id}">\n${source}\n</script>`;
     if (!tail.includes(expectedBlock)) {
       errors.push(`${relative} n’est pas synchronisé exactement dans le moteur assemblé.`);
     }
+  }
+}
+if (fs.existsSync(gamePath)) {
+  const html = fs.readFileSync(gamePath, "utf8");
+  if (!html.includes("const APEX_V49_EXTERNAL_ASSET_TRANSPORT = true;")) {
+    errors.push("Le lecteur local accéléré V49 est absent du moteur.");
+  }
+  if (!html.includes("const APEX_V49_PARALLEL_ASSET_LOADING = true;")) {
+    errors.push("La préparation parallèle des ressources V49 est absente.");
+  }
+  if (!html.includes('data-external-asset="apex-formula-2026-model"')) {
+    errors.push("La voiture n’utilise pas le chargement local V49.");
   }
 }
 if (!packageJson.dependencies?.["electron-updater"]) {
@@ -160,4 +233,4 @@ if (errors.length) {
   console.error(errors.map((error) => `ERREUR : ${error}`).join("\n"));
   process.exit(1);
 }
-console.log(`Projet valide : APEX FORMULA ${packageJson.version}, mise à jour automatique active.`);
+console.log(`Projet valide : APEX FORMULA ${packageJson.version}, chargement V49 et mise à jour automatique actifs.`);

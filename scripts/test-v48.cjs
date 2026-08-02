@@ -159,7 +159,8 @@ assert.ok(registry.has("apex-v48-engineer"), "HUD ingénieur absent");
 
 reportState = { ...reportState, stage: "active", session: "fp1", nextSession: "fp1", weather: { ...reportState.weather, current: "dry" } };
 game.fixedUpdate(1 / 60);
-assert.equal(player._v17CollisionModel.type, "oriented-body-v48", "Collision V48 non appliquée");
+assert.equal(player._v17CollisionModel.type, "body-fitted-fallback-v49", "Collision de secours V49 non appliquée");
+assert.equal(player._v17CollisionModel.halfWidth, 0.98, "Hitbox de secours trop large");
 assert.ok(messages.length >= 1, "Briefing ingénieur non déclenché");
 assert.equal(window.__APEX_V48_REPORT__().lastError, null, "Erreur runtime V48");
 
@@ -170,5 +171,8 @@ assert.equal(appliedTyre, "medium", "Stratégie pneus non appliquée");
 
 const result = window.__APEX_V48_REPORT__();
 assert.equal(result.gameplay.preservesV23Physics, true);
+assert.equal(result.gameplay.collisionModel.type, "eleven-part-body-fitted");
+assert.equal(result.gameplay.collisionModel.paddingMeters, 0);
 assert.equal(result.architecture.externalRequests, false);
 console.log("V48 runtime : briefing, HUD, stratégie, collisions et directeur validés.");
+process.exit(0);

@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const crypto = require("crypto");
 const { fileURLToPath } = require("url");
 const {
   app,
@@ -12,11 +13,18 @@ const {
 const { autoUpdater } = require("electron-updater");
 
 const GAME_FILE = path.join(__dirname, "game", "APEX_FORMULA_CURRENT.html");
+const GAME_ASSET_DIRECTORY = path.join(__dirname, "game", "assets-runtime");
+const GAME_ASSET_MANIFEST_FILE = path.join(GAME_ASSET_DIRECTORY, "manifest.json");
 const UPDATE_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 let mainWindow = null;
 let recoveryDialogOpen = false;
 let unresponsiveTimer = null;
+let gameAssetManifest = null;
+const gameAssetCache = new Map();
+const gameAssetInflight = new Map();
+let gameAssetCacheBytes = 0;
+const GAME_ASSET_CACHE_LIMIT = 96 * 1024 * 1024;
 let updateState = {
   state: "idle",
   message: "Mises à jour prêtes.",
@@ -134,6 +142,95 @@ function configureSessionSecurity(targetSession) {
   targetSession.on("will-download", (event) => event.preventDefault());
 }
 
+function readGameAssetManifest() {
+  if (gameAssetManifest) return gameAssetManifest;
+  const parsed = JSON.parse(fs.readFileSync(GAME_ASSET_MANIFEST_FILE, "utf8"));
+  if (parsed?.transport !== "external-binary-on-demand-v49" || !parsed.assets) {
+    throw new Error("Le manifeste des circuits V49 est invalide.");
+  }
+  gameAssetManifest = parsed;
+  return parsed;
+}
+
+function gameAssetEntry(assetId) {
+  const id = String(assetId || "");
+  const entry = readGameAssetManifest().assets[id];
+  if (!entry || typeof entry.file !== "string" || !/^[a-z0-9._-]+$/i.test(entry.file)) {
+    throw new Error(`Ressource de jeu inconnue : ${id || "identifiant vide"}.`);
+  }
+  const target = path.resolve(GAME_ASSET_DIRECTORY, entry.file);
+  if (path.dirname(target) !== path.resolve(GAME_ASSET_DIRECTORY)) {
+    throw new Error("Chemin de ressource refusé.");
+  }
+  return { id, entry, target };
+}
+
+function cacheGameAsset(id, data) {
+  if (gameAssetCache.has(id)) return;
+  const protectedId = "apex-formula-2026-model";
+  for (const [cachedId, cachedData] of gameAssetCache) {
+    if (gameAssetCacheBytes + data.byteLength <= GAME_ASSET_CACHE_LIMIT) break;
+    if (cachedId === protectedId) continue;
+    gameAssetCache.delete(cachedId);
+    gameAssetCacheBytes -= cachedData.byteLength;
+  }
+  gameAssetCache.set(id, data);
+  gameAssetCacheBytes += data.byteLength;
+}
+
+async function loadGameAssetBuffer(assetId) {
+  const { id, entry, target } = gameAssetEntry(assetId);
+  const cached = gameAssetCache.get(id);
+  if (cached) {
+    gameAssetCache.delete(id);
+    gameAssetCache.set(id, cached);
+    return cached;
+  }
+  if (gameAssetInflight.has(id)) return gameAssetInflight.get(id);
+
+  const operation = (async () => {
+    const data = await fs.promises.readFile(target);
+    if (Number(entry.bytes) > 0 && data.byteLength !== Number(entry.bytes)) {
+      throw new Error(`${id} : fichier local incomplet.`);
+    }
+    if (entry.sha256) {
+      const digest = crypto.createHash("sha256").update(data).digest("hex");
+      if (digest !== String(entry.sha256).toLowerCase()) {
+        throw new Error(`${id} : contrôle d’intégrité local incorrect.`);
+      }
+    }
+    cacheGameAsset(id, data);
+    return data;
+  })();
+  gameAssetInflight.set(id, operation);
+  try {
+    return await operation;
+  } finally {
+    gameAssetInflight.delete(id);
+  }
+}
+
+async function readGameAsset(assetId) {
+  const data = await loadGameAssetBuffer(assetId);
+  return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+}
+
+async function preloadGameAssets(trackId = null) {
+  const track = trackId == null ? null : String(trackId).toLowerCase();
+  const allowed = new Set(["spa", "monaco", "monza", "silverstone"]);
+  if (track && !allowed.has(track)) throw new Error(`Circuit inconnu : ${track}.`);
+  const entries = Object.values(readGameAssetManifest().assets)
+    .filter((entry) => entry.load === "always" ||
+      (track && (entry.track === track || entry.id === "spa-francorchamps-centerline")));
+  await Promise.all(entries.map((entry) => loadGameAssetBuffer(entry.id)));
+  return {
+    track,
+    assets: entries.map((entry) => entry.id),
+    bytes: entries.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0),
+    cacheBytes: gameAssetCacheBytes,
+  };
+}
+
 async function offerApplicationRecovery(title, detail) {
   if (recoveryDialogOpen || app.isQuitting) return;
   recoveryDialogOpen = true;
@@ -248,6 +345,7 @@ function createMainWindow() {
     mainWindow.show();
   });
 
+  void preloadGameAssets(null).catch((error) => console.error("APEX asset prewarm:", error));
   mainWindow.loadFile(GAME_FILE).catch((error) => {
     offerApplicationRecovery(
       "Démarrage APEX FORMULA",
@@ -267,6 +365,9 @@ ipcMain.handle("apex:app-info", () => ({
   platform: process.platform,
   updateState,
 }));
+
+ipcMain.handle("apex:read-game-asset", (_event, assetId) => readGameAsset(assetId));
+ipcMain.handle("apex:preload-track-assets", (_event, trackId) => preloadGameAssets(trackId));
 
 ipcMain.handle("apex:check-update", () => checkForUpdates({ silent: false }));
 

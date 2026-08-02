@@ -1,11 +1,68 @@
-# APEX FORMULA 2026 V48 — application Windows
+# APEX FORMULA 2026 V49 — application Windows
+
+Révision actuelle : **0.49.3**. Le nom public reste V49 ; les futures
+améliorations utiliseront `0.49.4`, `0.49.5`, etc., sans passer à V50.
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
 
-## Nouveautés V48
+## Nouveauté V49.3 : graphismes allégés sans disparition des voitures
+
+- conflit corrigé entre les deux anciens systèmes de niveau de détail des IA ;
+- la carrosserie essentielle reste toujours visible : elle ne peut plus être
+  remplacée à tort par les quatre roues seules ;
+- les micro-détails invisibles de loin restent désactivés afin de réduire le
+  nombre d’objets 3D et les appels de rendu ;
+- les bâtiments, tribunes, garages, barrières et tunnels essentiels restent
+  visibles lorsque la qualité automatique passe en mode allégé ;
+- le mode allégé coupe d’abord le post-traitement et les ombres coûteuses au
+  lieu d’effacer tout le décor ;
+- les messages de performance indiquent désormais clairement que le contenu
+  essentiel est conservé ;
+- le retour en qualité Automatique ou Ultra restaure les effets normalement.
+
+## Améliorations V49.2 conservées : finition PBR adaptative
+
+- matériaux PBR recalibrés selon leur nature : peinture, satin, carbone,
+  pneus, freins, verre, asphalte, vibreurs, pelouse, béton, métal, bâtiments
+  et tribunes ;
+- peinture de la monoplace plus profonde, reflets mieux contrôlés et vernis
+  physique activé lorsque le matériau le permet ;
+- asphalte sec et mouillé synchronisé avec les systèmes météo existants ;
+- clarté, bloom, saturation, grain et vignettage affinés dans le post-traitement
+  cinématique déjà présent ;
+- filtrage anisotrope jusqu’à 16× en Ultra et 12× en Automatique ;
+- réception d’ombres généralisée aux surfaces opaques et ombres structurelles
+  supplémentaires en Ultra pour les bâtiments et tribunes raisonnablement
+  détaillés ;
+- relecture automatique des matériaux après l’ouverture du garage, un
+  changement de circuit ou de qualité ;
+- modes Fluide, Automatique et Ultra conservés : les budgets de pixels, les
+  baisses adaptatives de résolution et les sécurités anti-chute de FPS restent
+  actifs ;
+- aucun second renderer, canvas, moteur physique ou mur de collision n’est
+  ajouté.
+
+## Nouveauté principale V49 : lancement des week-ends accéléré
+
+- le moteur principal passe d’environ 138,5 Mo à environ 3,2 Mo ;
+- les modèles ne sont plus encodés en Base64 dans la page du jeu ;
+- seuls la monoplace et le circuit sélectionné sont lus depuis le disque ;
+- les trois autres circuits ne sont ni lus ni préparés ;
+- le circuit est anticipé dès le survol, le focus ou la sélection sur la carte ;
+- les ressources nécessaires sont préparées en parallèle avec déduplication
+  des lectures disque ;
+- la taille et l’empreinte SHA-256 sont contrôlées au premier chargement ;
+- la monoplace et le dernier circuit utilisé restent dans un cache mémoire
+  limité, pour accélérer encore un second lancement sans gonfler la mémoire ;
+- les modèles 3D, les graphismes, la physique, les IA, les stands et la
+  progression du week-end restent strictement identiques ;
+- toutes les ressources sont contrôlées par taille et SHA-256 pendant la
+  construction afin d’éviter un circuit incomplet.
+
+## Améliorations V48 conservées
 
 - ingénieur de course en temps réel avec objectifs, rythme, pneus et freins ;
 - véritable briefing pour chaque séance et débriefing sauvegardé ;
@@ -67,20 +124,23 @@ Les références officielles et les adaptations réalisées sont détaillées da
 - pause sûre en cas de perte de focus et HUD complet/essentiel avec `V` ;
 - chargement protégé, diagnostic et mise à jour automatique.
 
-Pour passer de la V46 à la V48, commence par
-[MISE_A_JOUR_V48_GITKRAKEN.md](MISE_A_JOUR_V48_GITKRAKEN.md).
+Pour passer à la V49, commence par
+[MISE_A_JOUR_V49_GITKRAKEN.md](MISE_A_JOUR_V49_GITKRAKEN.md).
 
 ## Architecture du dépôt
 
 ```text
-APEX_FORMULA_APPLICATION_V48/
+APEX_FORMULA_APPLICATION_V49/
 ├── .github/workflows/build-windows.yml
 ├── assets/
 │   ├── icon.ico
 │   └── icon.png
 ├── game-parts/
 │   ├── manifest.json
-│   └── APEX_FORMULA_CURRENT.html.part00...
+│   └── APEX_FORMULA_CURRENT.html.part00
+├── game/assets-runtime/
+│   ├── manifest.json
+│   └── modèles et tracés chargés à la demande
 ├── patches/
 ├── scripts/
 ├── main.cjs
@@ -88,9 +148,10 @@ APEX_FORMULA_APPLICATION_V48/
 └── package.json
 ```
 
-Le moteur interne est découpé en parties de moins de 20 Mio afin de respecter
-les limites de GitHub. L’action le reconstitue automatiquement pendant la
-compilation. N’ouvre pas, ne renomme pas et ne déplace pas ces parties.
+Le moteur interne et chaque ressource 3D restent sous la limite GitHub de
+100 Mio. L’action reconstitue automatiquement le moteur pendant la compilation.
+N’ouvre pas, ne renomme pas et ne déplace pas les fichiers de `game-parts` ou
+de `game/assets-runtime`.
 
 ## Vérification locale facultative
 
@@ -107,4 +168,4 @@ sert uniquement aux tests locaux et à la construction manuelle.
 Pour que les mises à jour intégrées fonctionnent sans identifiant secret, le
 dépôt GitHub et ses Releases doivent rester publics. L’installateur n’étant pas
 encore signé par certificat, Windows SmartScreen peut aussi afficher « Éditeur
-inconnu » ; les détails sont expliqués dans le guide V48.
+inconnu » ; les détails sont expliqués dans le guide V49.

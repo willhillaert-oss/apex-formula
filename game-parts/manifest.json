@@ -1,10 +1,10 @@
 {
-  "gameVersion": "V48",
-  "applicationVersion": "0.48.0",
-  "sourceName": "APEX_FORMULA_V48_APPLICATION_INTERNAL.html",
+  "gameVersion": "V49",
+  "applicationVersion": "0.49.3",
+  "sourceName": "APEX_FORMULA_V49_APPLICATION_INTERNAL.html",
   "assembledFile": "APEX_FORMULA_CURRENT.html",
-  "parts": 7,
+  "parts": 1,
   "partBytes": 20971520,
-  "bytes": 138546269,
-  "sha256": "001ed87012e55f1ce91c990635006adbb8397de87826183dd7b9ea5d182d945f"
+  "bytes": 3236951,
+  "sha256": "3e9ed48a00c495468cbf85c1da507d4797509e191151f054f21daf0509c2cd7d"
 }
