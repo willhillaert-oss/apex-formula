@@ -596,7 +596,7 @@
         desktopApplicationIdentity: true,
       },
       preservation: {
-        circuits: 4,
+        circuits: 5,
         renderer: true,
         physics: true,
         aiBodyFittedHitboxes: true,

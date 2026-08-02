@@ -83,7 +83,7 @@ if (!preload.includes('readGameAsset: (assetId) => ipcRenderer.invoke("apex:read
 if (!preload.includes('preloadTrackAssets: (trackId) => ipcRenderer.invoke("apex:preload-track-assets"')) {
   failures.push("Le préchargement sécurisé des circuits V49 est absent.");
 }
-if (!/^0\.(?:49|50|51)\.\d+$/.test(packageJson.version)) {
+if (!/^0\.(?:49|50|51|52)\.\d+$/.test(packageJson.version)) {
   failures.push(`La version ${packageJson.version} n’est pas compatible avec la base V49.`);
 }
 
@@ -102,8 +102,8 @@ for (const track of ["spa", "monaco", "monza", "silverstone", "zandvoort"]) {
 if (!html.includes('id="apex-v49-fast-loading"') || !html.includes("__APEX_APPLICATION_V49__")) {
   failures.push("Le module V49 est absent du moteur assemblé.");
 }
-if (!html.includes("ERREUR DE DÉMARRAGE V51")) {
-  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V51.");
+if (!html.includes("ERREUR DE DÉMARRAGE V52")) {
+  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V52.");
 }
 if (!html.includes('id="apex-v49-graphics"') ||
     !html.includes("__APEX_GRAPHICS_V49__") ||

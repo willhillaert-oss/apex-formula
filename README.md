@@ -1,12 +1,40 @@
-# APEX FORMULA 2026 V51 — application Windows
+# APEX FORMULA 2026 V52 — application Windows
 
-Révision actuelle : **0.51.0**. Cette V51 ajoute Zandvoort sans écraser la V50,
-qui reste conservée séparément et peut toujours être réinstallée.
+Révision actuelle : **0.52.0**. Cette V52 améliore profondément le menu et le
+garage sans alourdir le moteur de course. La V51 reste conservée séparément et
+peut toujours être réinstallée.
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
+
+## Nouveauté V52 : menu premium et garage performance
+
+- nouvelle interface d’accueil bleu/noir avec hiérarchie plus claire, effets
+  vitrés sobres, état des systèmes et navigation Accueil / Grand Prix / Garage /
+  Réglages ;
+- accès direct et fiabilisé au garage depuis la navigation, la carte principale
+  et le raccourci clavier `G` ;
+- cinq cartes de circuit cohérentes avec Spa, Monaco, Monza, Silverstone et
+  Zandvoort, leurs pays, longueurs et nombres de virages ;
+- sélection rapide d’un circuit, puis ouverture de la carte uniquement lorsque
+  le joueur choisit Grand Prix ;
+- chronologie lisible du week-end complet : FP1, FP2, FP3, Q1, Q2, Q3 et
+  course ;
+- garage transformé en atelier performance : scène 3D agrandie, quatre angles
+  de caméra, informations techniques et panneau de personnalisation clarifié ;
+- accès immédiat aux quatre livrées officielles et conservation de l’import
+  PNG, JPG ou WEBP personnalisé ;
+- bouton **Perfect Fit** qui remet l’échelle à 100 %, la rotation à 0°, les
+  décalages à 0/0, le miroir désactivé et la finition brillante ;
+- validation explicite avec retour au menu, interface responsive et navigation
+  clavier améliorée ;
+- aucun second renderer, canvas, moteur physique, circuit préchargé, appel
+  réseau ou boucle d’image supplémentaire : la V52 réutilise le garage 3D et
+  le renderer partagé déjà validés ;
+- inventaires internes corrigés : cinq circuits uniques et compteur toujours
+  affiché à 5.
 
 ## Nouveauté V51 : Zandvoort complet
 
@@ -188,13 +216,13 @@ Les références officielles et les adaptations réalisées sont détaillées da
 - pause sûre en cas de perte de focus et HUD complet/essentiel avec `V` ;
 - chargement protégé, diagnostic et mise à jour automatique.
 
-Pour passer à la V50, commence par
-[MISE_A_JOUR_V50_GITKRAKEN.md](MISE_A_JOUR_V50_GITKRAKEN.md).
+Pour passer à la V52, commence par
+[MISE_A_JOUR_V52_GITKRAKEN.md](MISE_A_JOUR_V52_GITKRAKEN.md).
 
 ## Architecture du dépôt
 
 ```text
-APEX_FORMULA_APPLICATION_V50/
+APEX_FORMULA_APPLICATION_V52/
 ├── .github/workflows/build-windows.yml
 ├── assets/
 │   ├── icon.ico

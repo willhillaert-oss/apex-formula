@@ -13,7 +13,7 @@ const failures = [];
 const sha256 = (data) => crypto.createHash("sha256").update(data).digest("hex");
 const expect = (condition, message) => { if (!condition) failures.push(message); };
 
-expect(pkg.version === "0.51.0", `Version attendue 0.51.0, trouvée ${pkg.version}.`);
+expect(/^0\.(?:51|52)\.\d+$/.test(pkg.version), `Version V51/V52 attendue, trouvée ${pkg.version}.`);
 expect(html.includes("zandvoort:Object.freeze({id:`zandvoort`"), "Configuration moteur Zandvoort absente.");
 expect(html.includes("assetId:`zandvoort-circuit-model`"), "Modèle virtuel Zandvoort non relié.");
 expect(html.includes("centerlineId:`zandvoort-centerline`"), "Trajectoire IA Zandvoort absente.");

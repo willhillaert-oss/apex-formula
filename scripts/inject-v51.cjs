@@ -49,11 +49,12 @@ html = html
   .replaceAll("ERREUR DE DÉMARRAGE V50", "ERREUR DE DÉMARRAGE V51");
 
 // The injector is deliberately rerunnable after game-parts already contain a
-// V51 build. Collapse the only possible duplicate caused by prefix matching.
+// V51/V52 build. Normalize one or many inherited Zandvoort suffixes so every
+// inventory contains each of the five circuits exactly once.
 html = html
-  .replaceAll("`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`,`zandvoort`", "`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`")
-  .replaceAll('"spa", "monaco", "monza", "silverstone", "zandvoort", "zandvoort"', '"spa", "monaco", "monza", "silverstone", "zandvoort"')
-  .replaceAll('"spa","monaco","monza","silverstone","zandvoort","zandvoort"', '"spa","monaco","monza","silverstone","zandvoort"');
+  .replace(/`spa`,`monaco`,`monza`,`silverstone`(?:,`zandvoort`)+/g, "`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`")
+  .replace(/"spa", "monaco", "monza", "silverstone"(?:, "zandvoort")+/g, '"spa", "monaco", "monza", "silverstone", "zandvoort"')
+  .replace(/"spa","monaco","monza","silverstone"(?:,"zandvoort")+/g, '"spa","monaco","monza","silverstone","zandvoort"');
 
 html = html.replace(
   "    silverstone:Object.freeze({\n      id:`silverstone`,\n      name:`SILVERSTONE`,\n      short:`SIL`,\n      country:`ROYAUME-UNI`,\n      countryCode:`GB`,\n      latitude:52.0786,\n      longitude:-1.0169,\n      length:`5,891 KM`,\n      turns:`18 VIRAGES`,\n      color:`#a397ff`\n    })",

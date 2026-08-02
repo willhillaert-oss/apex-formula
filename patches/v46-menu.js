@@ -261,7 +261,7 @@
         <p>Prépare ta monoplace, choisis une destination et construis ton week-end de course.</p>
       </div>
       <div class="v46-season-chip" aria-label="Contenu de la saison">
-        <strong>04</strong><span>CIRCUITS EUROPÉENS<br>FP1–FP3 · Q1–Q3 · COURSE</span>
+        <strong>05</strong><span>CIRCUITS EUROPÉENS<br>FP1–FP3 · Q1–Q3 · COURSE</span>
       </div>
     `;
 
@@ -291,7 +291,7 @@
     seasonCard.innerHTML = `
       <div class="v46-season-head"><b>CONTENU DISPONIBLE</b><span>● HORS LIGNE</span></div>
       <div class="v46-metrics">
-        <div class="v46-metric"><strong>04</strong><span>CIRCUITS</span></div>
+        <div class="v46-metric"><strong>05</strong><span>CIRCUITS</span></div>
         <div class="v46-metric"><strong>08</strong><span>PILOTES</span></div>
         <div class="v46-metric"><strong>07</strong><span>SESSIONS</span></div>
       </div>
@@ -532,7 +532,7 @@
       interface: {
         newDashboard: !!document.querySelector(".v46-dashboard"),
         primaryNavigation: document.querySelectorAll("[data-v46-nav]").length === 4,
-        quickTrackCards: document.querySelectorAll("[data-v46-track]").length === 4,
+        quickTrackCards: document.querySelectorAll("[data-v46-track]").length === 5,
         worldMapPreserved: !!document.querySelector(".v30-world-map"),
         settingsPreserved: !!byId("v29-settings-button"),
         controlsPreserved: !!byId("controls-button"),
@@ -547,7 +547,7 @@
         successfulOpens: state.garageOpens,
       },
       preservation: {
-        circuits: 4,
+        circuits: 5,
         canonicalControls: true,
         lazyCircuitLoading: true,
         raceWeekend: true,
