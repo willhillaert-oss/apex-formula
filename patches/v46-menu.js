@@ -6,7 +6,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.47.0";
+  const VERSION = "0.48.0";
   const TRACKS = Object.freeze({
     spa: Object.freeze({
       name: "SPA-FRANCORCHAMPS",
@@ -463,11 +463,11 @@
   }
 
   function refreshIdentity() {
-    document.title = "APEX FORMULA 2026 — V47 APPLICATION";
+    document.title = "APEX FORMULA 2026 — V48 APPLICATION";
     const label = document.querySelector(".runtime-build-label");
-    if (label) label.textContent = "APEX V47 • APPLICATION WINDOWS • NOUVELLE INTERFACE • 4 CIRCUITS";
+    if (label) label.textContent = "APEX V48 • APPLICATION WINDOWS • NOUVELLE INTERFACE • 4 CIRCUITS";
     const footer = document.querySelector("#v30-footer .v30-footer-build");
-    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v46-footer-version">APP V47</span> · APPLICATION HORS LIGNE`;
+    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v46-footer-version">APP V48</span> · APPLICATION HORS LIGNE`;
   }
 
   function install() {
@@ -515,7 +515,7 @@
     return {
       loaded: true,
       version: VERSION,
-      name: "APEX FORMULA V47 APPLICATION MENU",
+      name: "APEX FORMULA V48 APPLICATION MENU",
       installed: state.installed,
       application: true,
       offline: true,
@@ -570,7 +570,7 @@
     sync: syncNavigation,
     report,
   });
-  window.__APEX_BUILD__ = "2026-08-01-app-v47";
+  window.__APEX_BUILD__ = "2026-08-01-app-v48";
   window.__APEX_APPLICATION_V46__ = Object.freeze({
     version: VERSION,
     application: true,

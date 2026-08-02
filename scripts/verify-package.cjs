@@ -25,9 +25,12 @@ const required = [
   "patches/v45-polish.js",
   "patches/v46-menu.js",
   "patches/v47-weekend.js",
+  "patches/v48-gameplay-weekend.js",
   "scripts/inject-v47.cjs",
-  "MISE_A_JOUR_V47_GITKRAKEN.md",
-  "SOURCES_WEEKEND_V47.md",
+  "scripts/inject-v48.cjs",
+  "scripts/test-v48.cjs",
+  "MISE_A_JOUR_V48_GITKRAKEN.md",
+  "SOURCES_WEEKEND_V48.md",
 ];
 
 const errors = [];
@@ -38,7 +41,7 @@ if (packageJson.build?.appId !== "com.apexformula.game") {
   errors.push("L’appId stable a été modifié.");
 }
 if (packageJson.build?.win?.icon !== "assets/icon.ico") {
-  errors.push("L’icône Windows V47 n’est pas configurée.");
+  errors.push("L’icône Windows V48 n’est pas configurée.");
 }
 for (const key of ["installerIcon", "uninstallerIcon", "installerHeaderIcon"]) {
   if (packageJson.build?.nsis?.[key] !== "assets/icon.ico") {
@@ -71,11 +74,11 @@ if (fs.existsSync(iconPngPath)) {
     const width = png.readUInt32BE(16);
     const height = png.readUInt32BE(20);
     if (width !== 1254 || height !== 1254) {
-      errors.push(`L’affiche V47 doit mesurer 1254 × 1254 px, taille trouvée : ${width} × ${height}.`);
+      errors.push(`L’affiche V48 doit mesurer 1254 × 1254 px, taille trouvée : ${width} × ${height}.`);
     }
     const hash = crypto.createHash("sha256").update(png).digest("hex");
     if (hash !== expectedIconPngSha256) {
-      errors.push("L’affiche 2026 intégrée ne correspond pas à la ressource V47 validée.");
+      errors.push("L’affiche 2026 intégrée ne correspond pas à la ressource V48 validée.");
     }
   }
 }
@@ -131,13 +134,17 @@ if (!fs.existsSync(gamePath)) {
     !tail.includes("__APEX_V46_REPORT__") ||
     !tail.includes('id="apex-v47-weekend"') ||
     !tail.includes("__APEX_APPLICATION_V47__") ||
-    !tail.includes("__APEX_V47_REPORT__")) {
-    errors.push("Les modules de finition V45/V46/V47 sont absents du moteur assemblé.");
+    !tail.includes("__APEX_V47_REPORT__") ||
+    !tail.includes('id="apex-v48-gameplay-weekend"') ||
+    !tail.includes("__APEX_APPLICATION_V48__") ||
+    !tail.includes("__APEX_V48_REPORT__")) {
+    errors.push("Les modules de finition V45/V46/V47/V48 sont absents du moteur assemblé.");
   }
   for (const [id, relative] of [
     ["apex-v45-polish", "patches/v45-polish.js"],
     ["apex-v46-menu", "patches/v46-menu.js"],
     ["apex-v47-weekend", "patches/v47-weekend.js"],
+    ["apex-v48-gameplay-weekend", "patches/v48-gameplay-weekend.js"],
   ]) {
     const source = normalizeText(fs.readFileSync(path.join(root, relative), "utf8")).trim();
     const expectedBlock = `<script id="${id}">\n${source}\n</script>`;

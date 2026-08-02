@@ -5,7 +5,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.47.0";
+  const VERSION = "0.48.0";
   const SCHEMA_VERSION = 2;
   const STORE_KEY = "apex-formula-v47-weekends-v2";
   const BACKUP_KEY = "apex-formula-v47-weekends-v2-backup";
@@ -70,6 +70,7 @@
     damp: Object.freeze({ label: "HUMIDE", wetness: 0.28, factor: 1.035 }),
     rain: Object.freeze({ label: "PLUIE", wetness: 0.78, factor: 1.095 }),
   });
+  const LOAD_TIMEOUT_MS = 45000;
 
   const runtime = {
     installed: false,
@@ -104,6 +105,16 @@
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
+
+  function withTimeout(promise, message, milliseconds = LOAD_TIMEOUT_MS) {
+    let timer = null;
+    return Promise.race([
+      Promise.resolve(promise),
+      new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(message)), milliseconds);
+      }),
+    ]).finally(() => clearTimeout(timer));
+  }
 
   function sessionsFor(format) {
     return format === "sprint" ? SPRINT : STANDARD;
@@ -312,6 +323,8 @@
       status: String(row.status || ""),
       simulated: !!row.simulated,
       points: Math.max(0, finite(row.points, 0)),
+      cleanLaps: Math.max(0, Math.round(finite(row.cleanLaps, 0))),
+      consistency: Number.isFinite(Number(row.consistency)) ? clamp(Number(row.consistency), 0, 1) : null,
     };
   }
 
@@ -803,7 +816,7 @@
     return WEATHER[forecast.start].factor * changeAt + WEATHER[forecast.end].factor * (1 - changeAt);
   }
 
-  function simulatedLap(weekend, session, driver) {
+  function simulatedLap(weekend, session, driver, attempt = 0) {
     const length = TRACK_LENGTHS[weekend.trackId] || 5800;
     const sessionFactor = {
       fp1: 1.045, fp2: 1.030, fp3: 1.018,
@@ -813,8 +826,14 @@
     const difficulty = driver.id === PLAYER_ID
       ? 1
       : ({ rookie: 1.045, pro: 1, legend: 0.972 }[weekend.settings.difficulty] || 1);
-    const jitter = 0.987 + stableNoise(`${weekend.id}:${session.id}:${driver.id}:lap`) * 0.026;
-    return Math.max(30000, Math.round(length / 69.5 * 1000 * sessionFactor * simulatedWeatherFactor(weekend, session) * difficulty * jitter / clamp(driver.skill, 0.82, 1.12)));
+    const trackEvolution = Math.max(0.982, 1 - attempt * (session.kind === "qualifying" ? 0.0045 : 0.0025));
+    const jitter = 0.987 + stableNoise(`${weekend.id}:${session.id}:${driver.id}:lap:${attempt}`) * 0.026;
+    return Math.max(30000, Math.round(length / 69.5 * 1000 * sessionFactor * simulatedWeatherFactor(weekend, session) * difficulty * jitter * trackEvolution / clamp(driver.skill, 0.82, 1.12)));
+  }
+
+  function simulatedBestLap(weekend, session, driver) {
+    const attempts = session.kind === "qualifying" ? 4 : 3;
+    return Math.min(...Array.from({ length: attempts }, (_, attempt) => simulatedLap(weekend, session, driver, attempt)));
   }
 
   function previousRank(weekend, driverId) {
@@ -833,13 +852,22 @@
       const entrant = entrants.get(id);
       const actual = explicitSimulation ? 0 : finite(entrant?.bestLapMs, 0);
       const maySimulate = explicitSimulation || id !== PLAYER_ID;
-      const timeMs = actual > 1000 ? Math.round(actual) : maySimulate ? simulatedLap(weekend, session, driver) : null;
+      const lapTimes = Array.isArray(entrant?.lapTimes)
+        ? entrant.lapTimes.filter((time) => Number.isFinite(time) && time > 1000)
+        : [];
+      const average = lapTimes.length ? lapTimes.reduce((sum, time) => sum + time, 0) / lapTimes.length : 0;
+      const spread = average && lapTimes.length > 1
+        ? Math.max(...lapTimes.map((time) => Math.abs(time - average))) / average
+        : null;
+      const timeMs = actual > 1000 ? Math.round(actual) : maySimulate ? simulatedBestLap(weekend, session, driver) : null;
       return {
         id,
         name: driver.name,
         timeMs,
         bestLapMs: timeMs,
-        laps: explicitSimulation ? 0 : Math.max(0, Math.round(finite(entrant?.completedLaps, 0))),
+        laps: explicitSimulation ? (session.kind === "qualifying" ? 4 : 3) : Math.max(0, Math.round(finite(entrant?.completedLaps, 0))),
+        cleanLaps: explicitSimulation ? (session.kind === "qualifying" ? 3 : 2) : lapTimes.length,
+        consistency: explicitSimulation ? 0.018 + stableNoise(`${weekend.id}:${session.id}:${id}:consistency`) * 0.024 : spread,
         simulated: explicitSimulation || !(actual > 1000) && id !== PLAYER_ID,
         previousRank: previousRank(weekend, id),
         seed: driver.seed,
@@ -873,7 +901,7 @@
       const driver = drivers.get(id) || { id, name: id, skill: 0.96, seed: 99 };
       const gridIndex = Math.max(0, grid.indexOf(id));
       const noise = stableNoise(`${weekend.id}:${session.id}:${id}:race`);
-      const lap = simulatedLap(weekend, session, driver);
+      const lap = simulatedBestLap(weekend, session, driver);
       return {
         id,
         name: driver.name,
@@ -921,9 +949,11 @@
       ? requiredLaps
       : Math.max(0, Math.round(finite(player?.laps, 0)));
     const pitCompleted = player?.simulated || finite(runtime.session?.lastPitStops) > finite(runtime.session?.initialPitStops);
-    let score = validLap ? 54 : 18;
+    let score = validLap ? 48 : 12;
     score += Math.min(24, completedLaps * 8);
     score += Math.max(0, 9 - finite(player?.rank, 8)) * 2;
+    if (Number.isFinite(player?.consistency)) score += player.consistency <= 0.025 ? 14 : player.consistency <= 0.045 ? 8 : 2;
+    if (finite(player?.cleanLaps) >= Math.min(requiredLaps, 2)) score += 6;
     if (program.id === "race-strategy" || program.id === "sprint-preparation") score += pitCompleted ? 10 : 0;
     if (player?.simulated) score = 74 + Math.round(stableNoise(`${weekend.id}:${session.id}:program`) * 20);
     score = clamp(Math.round(score), 0, 100);
@@ -1058,6 +1088,16 @@
     saveStore();
     syncFormatSelector();
     return safe;
+  }
+
+  function setStartingTyre(compound) {
+    const safe = String(compound || "").toLowerCase();
+    if (!runtime.weekend || !TYRES.includes(safe) || runtime.weekend.stage === "active") return false;
+    runtime.weekend.settings.startingTyre = safe;
+    applyGroup("tyre-options", safe);
+    saveStore();
+    showHub(runtime.weekend);
+    return true;
   }
 
   function syncFormatSelector() {
@@ -1289,15 +1329,15 @@
     const weekend = runtime.weekend;
     const session = currentSession();
     document.title = weekend
-      ? `APEX FORMULA 2026 — ${TRACK_NAMES[weekend.trackId]} · ${session?.short || FORMATS[weekend.format].label} · V47`
-      : "APEX FORMULA 2026 — V47 APPLICATION";
+      ? `APEX FORMULA 2026 — ${TRACK_NAMES[weekend.trackId]} · ${session?.short || FORMATS[weekend.format].label} · V48`
+      : "APEX FORMULA 2026 — V48 APPLICATION";
     const label = document.querySelector(".runtime-build-label");
     if (label) {
       label.hidden = false;
-      label.textContent = `APEX V47 · APPLICATION WINDOWS · ${weekend ? FORMATS[weekend.format].label : "WEEK-END OFFICIEL"} · 4 CIRCUITS`;
+      label.textContent = `APEX V48 · APPLICATION WINDOWS · ${weekend ? FORMATS[weekend.format].label : "WEEK-END PRO"} · 4 CIRCUITS`;
     }
     const footer = document.querySelector("#v30-footer .v30-footer-build");
-    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v46-footer-version">WEEK-END V47</span> · APPLICATION HORS LIGNE`;
+    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v46-footer-version">WEEK-END V48</span> · APPLICATION HORS LIGNE`;
   }
 
   function configureTimedSession(currentGame, session, participants) {
@@ -1390,7 +1430,10 @@
   async function preloadWeekendHub(currentGame, weekend, args = []) {
     neutralizeLegacy();
     applyWeekendSettings(weekend);
-    const value = await runtime.originals.startNewRace(...args);
+    const value = await withTimeout(
+      runtime.originals.startNewRace(...args),
+      "Le chargement du circuit a depasse 45 secondes.",
+    );
     captureDrivers(currentGame, weekend);
     if (currentGame.race) currentGame.race.phase = "finished";
     currentGame.input?.clear?.();
@@ -1419,7 +1462,12 @@
         && currentGame.state === "race"
         && !!currentGame.race;
       runtime.preloadedSessionId = null;
-      if (!canReusePreload) await runtime.originals.startNewRace(...(options.args || []));
+      if (!canReusePreload) {
+        await withTimeout(
+          runtime.originals.startNewRace(...(options.args || [])),
+          "Le chargement de la session a depasse 45 secondes.",
+        );
+      }
       configureLiveSession(currentGame, weekend, session);
       return true;
     }).catch((error) => {
@@ -1784,7 +1832,7 @@
     return {
       loaded: true,
       version: VERSION,
-      name: "APEX FORMULA V47 WEEK-END OFFICIEL",
+      name: "APEX FORMULA V48 WEEK-END PRO",
       installed: runtime.installed,
       offline: true,
       format: weekend?.format || selectedFormat(),
@@ -1891,7 +1939,7 @@
       patchGame(currentGame);
       adoptAlreadyRunning(currentGame);
     }
-    window.__APEX_BUILD__ = "2026-08-01-app-v47";
+    window.__APEX_BUILD__ = "2026-08-01-app-v48";
     window.__APEX_APPLICATION_V47__ = Object.freeze({
       version: VERSION,
       application: true,
@@ -1906,6 +1954,7 @@
       standardSessions: STANDARD.map((session) => ({ ...session })),
       sprintSessions: SPRINT.map((session) => ({ ...session })),
       setFormat,
+      setStartingTyre,
       participate,
       simulate: simulateNext,
       abandon: abandonWeekend,

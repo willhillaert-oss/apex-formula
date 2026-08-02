@@ -1,17 +1,18 @@
 {
   "name": "apex-formula",
-  "version": "0.47.0",
-  "description": "APEX FORMULA 2026 V47 — week-end de course enrichi et nouvelle identité Windows 2026",
+  "version": "0.48.0",
+  "description": "APEX FORMULA 2026 V48 — gameplay renforcé, ingénieur de course et week-end professionnel",
   "main": "main.cjs",
   "author": "William",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "prepare:game": "node scripts/assemble-game.cjs",
-    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs",
+    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs",
     "sync:patches": "npm run prepare:game && npm run inject:patches && node scripts/split-game.cjs",
     "start": "npm run prepare:game && electron .",
     "verify": "node scripts/verify-package.cjs",
+    "test:v48": "node scripts/test-v48.cjs",
     "configure:publish": "node scripts/configure-github-publish.cjs",
     "set-version": "node scripts/set-version.cjs",
     "dist:win": "npm run prepare:game && npm run verify && electron-builder --win nsis"

@@ -14,12 +14,12 @@ L’identifiant doit toujours rester :
 com.apexformula.game
 ```
 
-Pour installer la V47 maintenant, suis
-[MISE_A_JOUR_V47_GITKRAKEN.md](MISE_A_JOUR_V47_GITKRAKEN.md).
+Pour installer la V48 maintenant, suis
+[MISE_A_JOUR_V48_GITKRAKEN.md](MISE_A_JOUR_V48_GITKRAKEN.md).
 
 ## Publier une future version
 
-Exemple : passer de `0.47.0` à `0.48.0`.
+Exemple : passer de `0.48.0` à `0.49.0`.
 
 1. Télécharge puis décompresse complètement le nouveau paquet V48.
 2. Dans GitKraken, ouvre le dépôt local `APEX-FORMULA`.
@@ -66,7 +66,7 @@ publique à grande échelle.
 
 ## Nouvelle icône et cache Windows
 
-La V47 contient l’affiche 2026 dans l’exécutable, l’installateur et les
+La V48 contient l’affiche 2026 dans l’exécutable, l’installateur et les
 raccourcis. Windows peut toutefois conserver quelques instants l’ancienne
 icône « A » dans son cache. Si cela arrive après la mise à jour :
 

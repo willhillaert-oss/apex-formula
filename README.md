@@ -1,11 +1,27 @@
-# APEX FORMULA 2026 V47 — application Windows
+# APEX FORMULA 2026 V48 — application Windows
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
 
-## Nouveautés V47
+## Nouveautés V48
+
+- ingénieur de course en temps réel avec objectifs, rythme, pneus et freins ;
+- véritable briefing pour chaque séance et débriefing sauvegardé ;
+- zone d’élimination en qualifications et suivi du rythme face au cutoff ;
+- stratégie de pneus calculée selon la distance et la météo, applicable avant
+  la session, avec fenêtre d’arrêt annoncée pendant la course ;
+- programmes d’essais plus précis : tours valides, régularité, rythme et stand ;
+- IA adaptée au type de séance et aux conditions de piste ;
+- collisions resserrées autour de la carrosserie et assistance de freinage
+  légère uniquement dans les modes Assisté et Sport ;
+- simulations de séances fondées sur plusieurs tentatives et une évolution de
+  piste progressive ;
+- chargement d’un circuit limité à 45 secondes : en cas d’échec, retour propre
+  au centre de course au lieu d’un écran bloqué ;
+- progression de la connaissance de Spa, Monaco, Monza et Silverstone ;
+- construction GitHub compatible avec les fins de ligne Windows CRLF/LF.
 
 - nouvelle icône Windows créée à partir de l’affiche **2026 bleu/noir** fournie ;
 - icône utilisée par l’exécutable, l’installateur, le désinstallateur et les
@@ -20,7 +36,7 @@ l’application installée sans désinstallation et sans effacer la progression.
   Q2/SQ2 et 4 en Q3/SQ3 ;
 - points du Sprint attribués de 8 à 1 aux huit premières places ;
 - journées vendredi/samedi/dimanche, durées réglementaires affichées et séances
-  condensées à cinq minutes pour rester jouables ;
+  condensées à quelques minutes pour rester jouables ;
 - programmes d’essais avec objectifs et score, météo dynamique et prévisions
   propres à chaque session ;
 - allocations FIA 2026 de pneus, réutilisation des jeux rodés et stratégie
@@ -38,7 +54,7 @@ sportives officielles. Il s’agit d’une adaptation originale à huit voitures
 pas d’une copie du code, des ressources ou de l’interface d’EA SPORTS.
 
 Les références officielles et les adaptations réalisées sont détaillées dans
-[SOURCES_WEEKEND_V47.md](SOURCES_WEEKEND_V47.md).
+[SOURCES_WEEKEND_V48.md](SOURCES_WEEKEND_V48.md).
 
 ## Améliorations conservées
 
@@ -51,13 +67,13 @@ Les références officielles et les adaptations réalisées sont détaillées da
 - pause sûre en cas de perte de focus et HUD complet/essentiel avec `V` ;
 - chargement protégé, diagnostic et mise à jour automatique.
 
-Pour passer de la V46 à la V47, commence par
-[MISE_A_JOUR_V47_GITKRAKEN.md](MISE_A_JOUR_V47_GITKRAKEN.md).
+Pour passer de la V46 à la V48, commence par
+[MISE_A_JOUR_V48_GITKRAKEN.md](MISE_A_JOUR_V48_GITKRAKEN.md).
 
 ## Architecture du dépôt
 
 ```text
-APEX_FORMULA_APPLICATION_V47/
+APEX_FORMULA_APPLICATION_V48/
 ├── .github/workflows/build-windows.yml
 ├── assets/
 │   ├── icon.ico
@@ -91,4 +107,4 @@ sert uniquement aux tests locaux et à la construction manuelle.
 Pour que les mises à jour intégrées fonctionnent sans identifiant secret, le
 dépôt GitHub et ses Releases doivent rester publics. L’installateur n’étant pas
 encore signé par certificat, Windows SmartScreen peut aussi afficher « Éditeur
-inconnu » ; les détails sont expliqués dans le guide V47.
+inconnu » ; les détails sont expliqués dans le guide V48.
