@@ -7,12 +7,13 @@
 
   const VERSION = "0.48.0";
   const STORAGE_KEY = "apex-formula-v45-polish-v1";
-  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const TRACK_NAMES = Object.freeze({
     spa: "SPA-FRANCORCHAMPS",
     monaco: "MONACO",
     monza: "MONZA",
     silverstone: "SILVERSTONE",
+    zandvoort: "ZANDVOORT",
   });
   const SECTOR_MARKS = Object.freeze([1 / 3, 2 / 3]);
   const state = {
@@ -121,7 +122,7 @@
     const label = document.querySelector(".runtime-build-label");
     if (label) {
       label.hidden = false;
-      label.textContent = `APEX V48 • APPLICATION WINDOWS • ${TRACK_NAMES[track]} • 4 CIRCUITS`;
+      label.textContent = `APEX V48 • APPLICATION WINDOWS • ${TRACK_NAMES[track]} • 5 CIRCUITS`;
     }
   }
 

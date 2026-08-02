@@ -6,7 +6,7 @@
 
   const VERSION = "0.48.0";
   const STORE_KEY = "apex-formula-v48-engineer-v1";
-  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const TYRES = Object.freeze(["soft", "medium", "hard", "inter", "wet"]);
   const TYRE_LABELS = Object.freeze({ soft: "SOFT", medium: "MEDIUM", hard: "HARD", inter: "INTER", wet: "WET" });
   const SESSION_LABELS = Object.freeze({
@@ -19,6 +19,7 @@
     monaco: Object.freeze({ braking: 86, tyreStress: 48, overtaking: 24, note: "Appui maximal · précision et traction prioritaires." }),
     monza: Object.freeze({ braking: 94, tyreStress: 56, overtaking: 88, note: "Faible appui · gros freinages et vitesse de pointe." }),
     silverstone: Object.freeze({ braking: 68, tyreStress: 91, overtaking: 72, note: "Virages rapides · protège surtout le pneu avant." }),
+    zandvoort: Object.freeze({ braking: 82, tyreStress: 84, overtaking: 58, note: "Fort banking · stabilité et usure de l’avant prioritaires." }),
   });
 
   const runtime = {

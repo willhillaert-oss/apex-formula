@@ -9,12 +9,13 @@
   const VERSION = "0.50.0";
   const STORE_KEY = "apex-formula-v50-system-v1";
   const BACKUP_KEY = `${STORE_KEY}-backup`;
-  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const TRACK_NAMES = Object.freeze({
     spa: "SPA-FRANCORCHAMPS",
     monaco: "MONACO",
     monza: "MONZA",
     silverstone: "SILVERSTONE",
+    zandvoort: "ZANDVOORT",
   });
   const TYRE_LABELS = Object.freeze({ soft: "SOFT", medium: "MEDIUM", hard: "HARD", inter: "INTER", wet: "WET" });
   const SESSION_LABELS = Object.freeze({
@@ -679,7 +680,7 @@
       node.textContent = String(node.textContent || "").replace(/V4[5-9]/g, "V50");
     });
     const errorLabel = [...document.querySelectorAll("#fatal-error .micro-label")][0];
-    if (errorLabel) errorLabel.textContent = "ERREUR DE DÉMARRAGE V50";
+    if (errorLabel) errorLabel.textContent = "ERREUR DE DÉMARRAGE V51";
   }
 
   function report() {

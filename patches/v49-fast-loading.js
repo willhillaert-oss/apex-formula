@@ -6,7 +6,7 @@
 
   const VERSION = "0.49.4";
   const MAX_WEEKEND_LAUNCH_MS = 10000;
-  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const runtime = {
     installedAt: performance.now(),
     readyAt: 0,

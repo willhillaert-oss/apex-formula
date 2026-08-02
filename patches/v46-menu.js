@@ -1,6 +1,6 @@
 /* APEX FORMULA V46 — nouvelle interface d'application et accès garage fiable.
    Cette couche réorganise uniquement l'interface existante. Elle conserve les
-   contrôles canoniques, la carte V30, le garage V20/V32, les quatre circuits,
+   contrôles canoniques, la carte V30, le garage V20/V32, les cinq circuits,
    le week-end V44 et le moteur de course. Aucun canvas, renderer, asset externe
    ou chargement réseau supplémentaire n'est créé. */
 (() => {
@@ -39,6 +39,14 @@
       length: "5,891 KM",
       turns: "18 VIRAGES",
       accent: "#a9cfff",
+    }),
+    zandvoort: Object.freeze({
+      name: "ZANDVOORT",
+      country: "PAYS-BAS",
+      code: "NL",
+      length: "4,259 KM",
+      turns: "14 VIRAGES",
+      accent: "#ff9a38",
     }),
   });
 
@@ -208,7 +216,7 @@
     return `
       <nav class="v46-nav" aria-label="Navigation principale">
         <button class="v46-nav-button is-active" type="button" data-v46-nav="home">ACCUEIL<span>TABLEAU DE BORD</span></button>
-        <button class="v46-nav-button" type="button" data-v46-nav="grand-prix">GRAND PRIX<span>4 CIRCUITS</span></button>
+        <button class="v46-nav-button" type="button" data-v46-nav="grand-prix">GRAND PRIX<span>5 CIRCUITS</span></button>
         <button class="v46-nav-button" type="button" data-v46-nav="garage">GARAGE<span>MONOPLACE 3D</span></button>
         <button class="v46-nav-button" type="button" data-v46-nav="settings">RÉGLAGES<span>JEU ET GRAPHISMES</span></button>
       </nav>
@@ -465,7 +473,7 @@
   function refreshIdentity() {
     document.title = "APEX FORMULA 2026 — V48 APPLICATION";
     const label = document.querySelector(".runtime-build-label");
-    if (label) label.textContent = "APEX V48 • APPLICATION WINDOWS • NOUVELLE INTERFACE • 4 CIRCUITS";
+    if (label) label.textContent = "APEX V48 • APPLICATION WINDOWS • NOUVELLE INTERFACE • 5 CIRCUITS";
     const footer = document.querySelector("#v30-footer .v30-footer-build");
     if (footer) footer.innerHTML = `APEX FORMULA · <span class="v46-footer-version">APP V48</span> · APPLICATION HORS LIGNE`;
   }

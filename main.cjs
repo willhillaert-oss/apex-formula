@@ -24,7 +24,9 @@ let gameAssetManifest = null;
 const gameAssetCache = new Map();
 const gameAssetInflight = new Map();
 let gameAssetCacheBytes = 0;
-const GAME_ASSET_CACHE_LIMIT = 96 * 1024 * 1024;
+// Keeps the shared car plus Zandvoort's compressed model hot during the first
+// launch while the renderer releases the decompressed GLB after construction.
+const GAME_ASSET_CACHE_LIMIT = 128 * 1024 * 1024;
 let updateState = {
   state: "idle",
   message: "Mises à jour prêtes.",
@@ -217,7 +219,7 @@ async function readGameAsset(assetId) {
 
 async function preloadGameAssets(trackId = null) {
   const track = trackId == null ? null : String(trackId).toLowerCase();
-  const allowed = new Set(["spa", "monaco", "monza", "silverstone"]);
+  const allowed = new Set(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   if (track && !allowed.has(track)) throw new Error(`Circuit inconnu : ${track}.`);
   const entries = Object.values(readGameAssetManifest().assets)
     .filter((entry) => entry.load === "always" ||

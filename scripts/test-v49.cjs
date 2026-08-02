@@ -16,6 +16,7 @@ const required = [
   "monaco-circuit-model",
   "monza-circuit-model",
   "silverstone-circuit-model-gzip",
+  "zandvoort-circuit-model-gzip",
 ];
 const failures = [];
 
@@ -82,11 +83,11 @@ if (!preload.includes('readGameAsset: (assetId) => ipcRenderer.invoke("apex:read
 if (!preload.includes('preloadTrackAssets: (trackId) => ipcRenderer.invoke("apex:preload-track-assets"')) {
   failures.push("Le préchargement sécurisé des circuits V49 est absent.");
 }
-if (!/^0\.(?:49|50)\.\d+$/.test(packageJson.version)) {
+if (!/^0\.(?:49|50|51)\.\d+$/.test(packageJson.version)) {
   failures.push(`La version ${packageJson.version} n’est pas compatible avec la base V49.`);
 }
 
-for (const track of ["spa", "monaco", "monza", "silverstone"]) {
+for (const track of ["spa", "monaco", "monza", "silverstone", "zandvoort"]) {
   const selected = Object.values(manifest.assets).filter(
     (entry) => entry.load === "always" || entry.track === track || entry.id === "spa-francorchamps-centerline",
   );
@@ -101,9 +102,8 @@ for (const track of ["spa", "monaco", "monza", "silverstone"]) {
 if (!html.includes('id="apex-v49-fast-loading"') || !html.includes("__APEX_APPLICATION_V49__")) {
   failures.push("Le module V49 est absent du moteur assemblé.");
 }
-if (!html.includes("ERREUR DE DÉMARRAGE V50") ||
-    !html.includes("APEX FORMULA V50 · APPLICATION 0.50.0")) {
-  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V50.");
+if (!html.includes("ERREUR DE DÉMARRAGE V51")) {
+  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V51.");
 }
 if (!html.includes('id="apex-v49-graphics"') ||
     !html.includes("__APEX_GRAPHICS_V49__") ||

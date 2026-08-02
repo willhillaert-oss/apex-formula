@@ -9,7 +9,7 @@ const gameFile = path.join(root, "game", "APEX_FORMULA_CURRENT.html");
 const assetDirectory = path.join(root, "game", "assets-runtime");
 const manifest = JSON.parse(fs.readFileSync(path.join(assetDirectory, "manifest.json"), "utf8"));
 const track = String(process.env.APEX_SMOKE_TRACK || "monaco").toLowerCase();
-const allowedTracks = new Set(["spa", "monaco", "monza", "silverstone"]);
+const allowedTracks = new Set(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
 
 if (!allowedTracks.has(track)) throw new Error(`Circuit de test invalide : ${track}`);
 app.setPath("userData", path.join(require("os").tmpdir(), "apex-formula-v50-smoke"));
@@ -68,7 +68,7 @@ app.whenReady().then(async () => {
       for (const id of required) {
         if (!report.loaded.includes(id)) return finish(1, `Ressource attendue non chargée : ${id}`);
       }
-      const foreign = ["spa", "monaco", "monza", "silverstone"]
+      const foreign = ["spa", "monaco", "monza", "silverstone", "zandvoort"]
         .filter((id) => id !== track)
         .some((id) => report.loaded.some((asset) => asset.startsWith(`${id}-circuit-model`)));
       if (foreign) return finish(1, "Un circuit non sélectionné a été chargé.");

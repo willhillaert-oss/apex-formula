@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "source": {
+    "file": "APEX_ZANDVOORT.glb",
+    "bytes": 143317556,
+    "sha256": "3110c6f2d3e98b4bd19b8222e96e8d871bdf7678d31be6af86a92c133a624c50",
+    "generator": "APEX Zandvoort V6 Track-Clear PBR Builder / glTF-Transform 4.4.2"
+  },
+  "model": {
+    "file": "zandvoort-circuit-model-gzip.bin",
+    "bytes": 82706525,
+    "sha256": "e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4",
+    "originalBytes": 143317556
+  },
+  "centerline": {
+    "file": "zandvoort-centerline.bin",
+    "samples": 4259,
+    "stride": 5,
+    "bytes": 85180,
+    "sha256": "a1601cb21aa145e1847c7b988918e0ac311dcafc3ec19d4dbbc915813b78809b"
+  },
+  "pitline": {
+    "file": "zandvoort-pitline.bin",
+    "samples": 759,
+    "stride": 3,
+    "bytes": 9108,
+    "sha256": "d2348940fc1ffa1232be61a4a571ee9a86faece1617b04a72ac933e7e465ad1c"
+  },
+  "circuit": {
+    "officialLengthMeters": 4259,
+    "turns": 14,
+    "direction": "clockwise",
+    "widthMeters": {
+      "minimum": 10.199944297821396,
+      "average": 11.036015921824422,
+      "maximum": 17.999997291949693
+    },
+    "pitLengthMeters": 757.7213623147541,
+    "pitHalfWidthMeters": 3.49999989876398,
+    "pitBoxes": 34,
+    "playerBox": 15,
+    "entryMain": 0.9429443531345386,
+    "exitMain": 1.1286687015731391,
+    "serviceNormalized": 0.4264705882352941,
+    "serviceLateral": 10.584767865550225,
+    "pitSide": 1,
+    "pitWallSide": -1
+  },
+  "scene": {
+    "nodes": 242,
+    "meshes": 191,
+    "materials": 62,
+    "textures": 46
+  }
+}

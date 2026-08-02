@@ -9,7 +9,7 @@ const handlers = new Map();
 const app = new EventEmitter();
 Object.assign(app, {
   isPackaged: false,
-  getVersion: () => "0.50.0",
+  getVersion: () => "0.51.0",
   requestSingleInstanceLock: () => false,
   quit() {},
   exit() {},
@@ -50,6 +50,7 @@ async function run() {
     monaco: "monaco-circuit-model",
     monza: "monza-circuit-model",
     silverstone: "silverstone-circuit-model-gzip",
+    zandvoort: "zandvoort-circuit-model-gzip",
   };
   let result = null;
   for (const [track, model] of Object.entries(models)) {
@@ -68,7 +69,7 @@ async function run() {
   assert.ok(car instanceof ArrayBuffer, "La lecture IPC ne renvoie pas un ArrayBuffer");
   assert.equal(car.byteLength, 34539384, "Taille de la monoplace incorrecte");
   await assert.rejects(() => read(null, "../fichier-interdit"), /inconnue/);
-  console.log(`Processus principal V49 validé : 4 circuits isolés, cache final ${result.cacheBytes} octets.`);
+  console.log(`Processus principal validé : 5 circuits isolés, cache final ${result.cacheBytes} octets.`);
 }
 
 run().catch((error) => {

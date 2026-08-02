@@ -31,21 +31,27 @@ const required = [
   "patches/v49-fast-loading.js",
   "patches/v49-graphics-ultra.js",
   "patches/v50-exceptional.js",
+  "patches/v51-zandvoort-core.js",
+  "patches/v51-polish.js",
   "scripts/inject-v47.cjs",
   "scripts/inject-v48.cjs",
   "scripts/test-v48.cjs",
   "scripts/inject-v49.cjs",
   "scripts/inject-v49-graphics.cjs",
   "scripts/inject-v50.cjs",
+  "scripts/inject-v51.cjs",
+  "scripts/import-zandvoort.cjs",
   "scripts/externalize-assets.cjs",
   "scripts/test-v49.cjs",
   "scripts/test-v49-main.cjs",
   "scripts/test-v49-graphics.cjs",
   "scripts/test-v50.cjs",
+  "scripts/test-v51.cjs",
   "scripts/smoke-v49-electron.cjs",
   "game/assets-runtime/manifest.json",
   "MISE_A_JOUR_V49_GITKRAKEN.md",
   "MISE_A_JOUR_V50_GITKRAKEN.md",
+  "MISE_A_JOUR_V51_GITKRAKEN.md",
   "SOURCES_WEEKEND_V48.md",
 ];
 
@@ -70,8 +76,8 @@ if (!packageJson.build?.files?.includes("assets/icon.ico")) {
 if (!/^\d+\.\d+\.\d+$/.test(packageJson.version)) {
   errors.push(`Version invalide : ${packageJson.version}`);
 }
-if (!/^0\.50\.\d+$/.test(packageJson.version)) {
-  errors.push(`Cette branche doit rester en V50 (0.50.x), version trouvée : ${packageJson.version}.`);
+if (!/^0\.51\.\d+$/.test(packageJson.version)) {
+  errors.push(`Cette branche doit rester en V51 (0.51.x), version trouvée : ${packageJson.version}.`);
 }
 if (packageLock.version !== packageJson.version || packageLock.packages?.[""]?.version !== packageJson.version) {
   errors.push("package-lock.json n’utilise pas le même numéro de version.");
@@ -139,11 +145,14 @@ if (fs.existsSync(assetManifestPath)) {
     "monaco-circuit-model",
     "monza-circuit-model",
     "silverstone-circuit-model-gzip",
+    "zandvoort-circuit-model-gzip",
+    "zandvoort-centerline",
+    "zandvoort-pitline",
   ];
   if (assetManifest.transport !== "external-binary-on-demand-v49") {
     errors.push("Le transport local V49 des circuits n’est pas configuré.");
   }
-  if (Number(assetManifest.totalBytes) < 100 * 1024 * 1024) {
+  if (Number(assetManifest.totalBytes) < 180 * 1024 * 1024) {
     errors.push("Les ressources externes V49 semblent incomplètes.");
   }
   for (const id of requiredAssetIds) {
@@ -178,7 +187,7 @@ if (!fs.existsSync(gamePath)) {
   if (bytes !== manifest.bytes) errors.push(`Taille du jeu incorrecte : ${bytes}.`);
   if (hash !== manifest.sha256) errors.push("Empreinte SHA-256 du jeu incorrecte.");
   if (bytes > 20 * 1024 * 1024 || bytes < 1024 * 1024) {
-    errors.push(`Le moteur V50 doit être léger et complet, taille trouvée : ${bytes} octets.`);
+    errors.push(`Le moteur V51 doit être léger et complet, taille trouvée : ${bytes} octets.`);
   }
   if (!head.includes("<!doctype html") && !head.includes("<!DOCTYPE html")) {
     errors.push("Le jeu assemblé n’est pas un document HTML reconnu.");
@@ -203,8 +212,10 @@ if (!fs.existsSync(gamePath)) {
     !tail.includes("__APEX_V49_GRAPHICS_REPORT__") ||
     !tail.includes('id="apex-v50-exceptional"') ||
     !tail.includes("__APEX_APPLICATION_V50__") ||
-    !tail.includes("__APEX_V50_REPORT__")) {
-    errors.push("Les modules de finition V45 à V50 sont absents du moteur assemblé.");
+    !tail.includes("__APEX_V50_REPORT__") ||
+    !tail.includes('id="apex-v51-polish"') ||
+    !tail.includes("__APEX_V51_REPORT__")) {
+    errors.push("Les modules de finition V45 à V51 sont absents du moteur assemblé.");
   }
   for (const [id, relative] of [
     ["apex-v45-polish", "patches/v45-polish.js"],
@@ -214,6 +225,7 @@ if (!fs.existsSync(gamePath)) {
     ["apex-v49-fast-loading", "patches/v49-fast-loading.js"],
     ["apex-v49-graphics", "patches/v49-graphics-ultra.js"],
     ["apex-v50-exceptional", "patches/v50-exceptional.js"],
+    ["apex-v51-polish", "patches/v51-polish.js"],
   ]) {
     const source = normalizeText(fs.readFileSync(path.join(root, relative), "utf8")).trim();
     const expectedBlock = `<script id="${id}">\n${source}\n</script>`;
@@ -253,4 +265,4 @@ if (errors.length) {
   console.error(errors.map((error) => `ERREUR : ${error}`).join("\n"));
   process.exit(1);
 }
-console.log(`Projet valide : APEX FORMULA ${packageJson.version}, expérience V50 et mise à jour automatique actives.`);
+console.log(`Projet valide : APEX FORMULA ${packageJson.version}, cinq circuits et mise à jour automatique actifs.`);

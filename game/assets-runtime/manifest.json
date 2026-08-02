@@ -1,7 +1,7 @@
 {
   "format": 1,
   "transport": "external-binary-on-demand-v49",
-  "generatedAt": "2026-08-02T07:20:58.697Z",
+  "generatedAt": "2026-08-02T09:34:01.381Z",
   "assets": {
     "apex-formula-2026-model": {
       "id": "apex-formula-2026-model",
@@ -122,7 +122,37 @@
       "track": "silverstone",
       "load": "on-demand",
       "label": "SILVERSTONE"
+    },
+    "zandvoort-circuit-model-gzip": {
+      "id": "zandvoort-circuit-model-gzip",
+      "file": "zandvoort-circuit-model-gzip.bin",
+      "relativeFile": "assets-runtime/zandvoort-circuit-model-gzip.bin",
+      "bytes": 82706525,
+      "sha256": "e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4",
+      "track": "zandvoort",
+      "load": "on-demand",
+      "label": "ZANDVOORT 3D"
+    },
+    "zandvoort-centerline": {
+      "id": "zandvoort-centerline",
+      "file": "zandvoort-centerline.bin",
+      "relativeFile": "assets-runtime/zandvoort-centerline.bin",
+      "bytes": 85180,
+      "sha256": "a1601cb21aa145e1847c7b988918e0ac311dcafc3ec19d4dbbc915813b78809b",
+      "track": "zandvoort",
+      "load": "on-demand",
+      "label": "TRAJECTOIRE ZANDVOORT"
+    },
+    "zandvoort-pitline": {
+      "id": "zandvoort-pitline",
+      "file": "zandvoort-pitline.bin",
+      "relativeFile": "assets-runtime/zandvoort-pitline.bin",
+      "bytes": 9108,
+      "sha256": "d2348940fc1ffa1232be61a4a571ee9a86faece1617b04a72ac933e7e465ad1c",
+      "track": "zandvoort",
+      "load": "on-demand",
+      "label": "PIT-LANE ZANDVOORT"
     }
   },
-  "totalBytes": 145030417
+  "totalBytes": 227831230
 }

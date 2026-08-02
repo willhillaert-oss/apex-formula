@@ -12,18 +12,20 @@
   const LEGACY_KEY = "apex-formula-v44-weekend-v1";
   const LEGACY_MODE_KEY = "apex-formula-v44-race-format";
   const PLAYER_ID = "player";
-  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const TRACK_NAMES = Object.freeze({
     spa: "SPA-FRANCORCHAMPS",
     monaco: "MONACO",
     monza: "MONZA",
     silverstone: "SILVERSTONE",
+    zandvoort: "ZANDVOORT",
   });
   const TRACK_LENGTHS = Object.freeze({
     spa: 7004,
     monaco: 3337,
     monza: 5793,
     silverstone: 5891,
+    zandvoort: 4259,
   });
   const FORMATS = Object.freeze({
     authentic: Object.freeze({ id: "authentic", label: "FORMAT AUTHENTIQUE", sessions: null }),
@@ -1334,7 +1336,7 @@
     const label = document.querySelector(".runtime-build-label");
     if (label) {
       label.hidden = false;
-      label.textContent = `APEX V48 · APPLICATION WINDOWS · ${weekend ? FORMATS[weekend.format].label : "WEEK-END PRO"} · 4 CIRCUITS`;
+      label.textContent = `APEX V48 · APPLICATION WINDOWS · ${weekend ? FORMATS[weekend.format].label : "WEEK-END PRO"} · 5 CIRCUITS`;
     }
     const footer = document.querySelector("#v30-footer .v30-footer-build");
     if (footer) footer.innerHTML = `APEX FORMULA · <span class="v46-footer-version">WEEK-END V48</span> · APPLICATION HORS LIGNE`;

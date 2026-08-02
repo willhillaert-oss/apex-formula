@@ -1,12 +1,31 @@
-# APEX FORMULA 2026 V50 — application Windows
+# APEX FORMULA 2026 V51 — application Windows
 
-Révision actuelle : **0.50.0**. Cette V50 est une nouvelle branche propre ;
-la V49 reste conservée séparément et peut toujours être réinstallée.
+Révision actuelle : **0.51.0**. Cette V51 ajoute Zandvoort sans écraser la V50,
+qui reste conservée séparément et peut toujours être réinstallée.
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
+
+## Nouveauté V51 : Zandvoort complet
+
+- cinquième circuit sélectionnable sur la carte aux Pays-Bas ;
+- modèle GLB 2.0 détaillé avec dunes, banking, bâtiments, tribunes, barrières,
+  paddock, 34 garages et grille de 22 emplacements ;
+- trajectoire IA dédiée de 4 259 points et largeur réelle contrôlée entre
+  10,20 m et 18 m ;
+- pit-lane dédiée de 758 m, demande d’arrêt, flèche vers le box 15, cinq
+  gommes, stratégie et réparations ;
+- week-end complet : EL1, EL2, EL3, Q1, Q2, Q3 et Grand Prix ;
+- chargement à la demande : aucun octet de Zandvoort n’est lu tant qu’il n’est
+  pas choisi sur la carte ;
+- modèle compressé sous la limite GitHub de 100 Mio, contrôle SHA-256 avant
+  utilisation et libération de la mémoire source après construction ;
+- niveau de détail adaptatif qui conserve piste, carrosseries, bâtiments,
+  tribunes et sécurité, même en mode Fluide.
+
+La V51 conserve Spa, Monaco, Monza et Silverstone avec toutes leurs fonctions.
 
 ## V50 exceptionnelle : une course plus claire, cohérente et fiable
 
@@ -34,7 +53,7 @@ l’application installée sans désinstallation et sans effacer la progression.
 - chaîne de livraison renforcée : la construction refuse la V50 si un module,
   un circuit, une empreinte ou une version n’est pas exactement synchronisé.
 
-La V50 conserve les quatre circuits — Spa, Monaco, Monza et Silverstone — ainsi
+La base V50 conserve Spa, Monaco, Monza et Silverstone, ainsi
 que les graphismes PBR adaptatifs, le garage 3D, les week-ends Standard/Sprint,
 les stands, les dégâts, les cinq gommes et les mises à jour automatiques.
 

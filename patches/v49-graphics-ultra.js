@@ -5,7 +5,7 @@
   "use strict";
 
   const VERSION = "0.49.4";
-  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const MODES = Object.freeze(["fluid", "auto", "ultra"]);
   const MATERIALS = new WeakSet();
   const TEXTURES = new WeakSet();

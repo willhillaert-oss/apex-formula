@@ -1,14 +1,14 @@
 {
   "name": "apex-formula",
-  "version": "0.50.0",
-  "description": "APEX FORMULA 2026 V50 — pilotage cohérent, IA adaptative, stratégie dynamique et week-end professionnel",
+  "version": "0.51.0",
+  "description": "APEX FORMULA 2026 V51 — Zandvoort, cinq circuits, IA adaptative et week-end professionnel",
   "main": "main.cjs",
   "author": "William",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "prepare:game": "node scripts/assemble-game.cjs",
-    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs && node scripts/inject-v49.cjs && node scripts/inject-v49-graphics.cjs && node scripts/inject-v50.cjs",
+    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs && node scripts/inject-v49.cjs && node scripts/inject-v49-graphics.cjs && node scripts/inject-v50.cjs && node scripts/inject-v51.cjs",
     "externalize:assets": "node scripts/externalize-assets.cjs",
     "sync:patches": "npm run prepare:game && npm run inject:patches && npm run externalize:assets && node scripts/split-game.cjs",
     "start": "npm run prepare:game && electron .",
@@ -20,9 +20,10 @@
     "test:v49:electron": "electron scripts/smoke-v49-electron.cjs",
     "test:v50": "node scripts/test-v50.cjs",
     "test:v50:electron": "electron scripts/smoke-v49-electron.cjs",
+    "test:v51": "node scripts/test-v51.cjs",
     "configure:publish": "node scripts/configure-github-publish.cjs",
     "set-version": "node scripts/set-version.cjs",
-    "dist:win": "npm run prepare:game && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && electron-builder --win nsis"
+    "dist:win": "npm run prepare:game && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && electron-builder --win nsis"
   },
   "dependencies": {
     "electron-updater": "6.8.9"
