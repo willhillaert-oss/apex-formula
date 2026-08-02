@@ -75,7 +75,7 @@ ancienne ou contradictoire.
 - connaissance de chaque circuit qui progresse avec les séances terminées ;
 - simulation en plusieurs tentatives avec évolution de piste, au lieu d’un
   unique temps artificiel ;
-- délai maximal de chargement de 45 secondes avec retour propre au hub en cas
+- délai maximal de chargement de 10 secondes avec retour propre au hub en cas
   de blocage ;
 - modèle de collision resserré autour de la carrosserie.
 

@@ -13,11 +13,11 @@ Le lancement d’un week-end est accéléré grâce au chargement local à la de
 4. Dans GitKraken, ouvre le même dépôt puis choisis **Stage all changes**.
 5. Vérifie que `game/assets-runtime` contient bien les fichiers `.bin`. Ne les
    ouvre pas et ne les renomme pas.
-6. Écris `APEX FORMULA V49.3 - graphismes allégés et visibilité stable`, puis clique sur
+6. Écris `APEX FORMULA V49.4 - premier week-end corrigé et chargement 10 s`, puis clique sur
    **Commit changes** et **Push**.
 7. Sur GitHub, ouvre **Actions**, sélectionne **Construire et publier APEX
-   FORMULA**, clique sur **Run workflow**, saisis `0.49.3`, puis confirme.
-8. Quand l’action est verte, ouvre la Release `v0.49.3` ou attends que
+   FORMULA**, clique sur **Run workflow**, saisis `0.49.4`, puis confirme.
+8. Quand l’action est verte, ouvre la Release `v0.49.4` ou attends que
    l’application V48 propose automatiquement la mise à jour.
 
 ## Si GitKraken affiche une erreur de fichiers
@@ -34,6 +34,6 @@ douze ressources locales contrôlées. L’installateur conserve le même `appId
 donc il met l’application existante à jour sans supprimer la progression.
 
 Le jeu garde toujours le nom **V49**. Pour chaque amélioration future, augmente
-uniquement le dernier nombre : `0.49.4`, `0.49.5`, etc. Ne republie jamais deux
+uniquement le dernier nombre : `0.49.5`, `0.49.6`, etc. Ne republie jamais deux
 fois exactement le même numéro, car l’auto-mise à-jour ne pourrait pas les
 distinguer.

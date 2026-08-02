@@ -45,6 +45,27 @@ if (!html.includes("const APEX_V49_PARALLEL_ASSET_LOADING = true;") ||
     !html.includes("await Promise.all(selected.map((node, index)")) {
   failures.push("La préparation parallèle V49 n’est pas intégrée au moteur.");
 }
+const progressiveShaderMarker = html.indexOf("const APEX_V49_PROGRESSIVE_SHADER_WARMUP = true;");
+const unsafeCompileCall = html.indexOf("renderer.compileAsync(world.scene,world.camera)");
+if (progressiveShaderMarker < 0 || unsafeCompileCall < 0 || progressiveShaderMarker > unsafeCompileCall) {
+  failures.push("La compilation progressive V49 ne neutralise pas le préchauffage instable.");
+}
+if (!html.includes("this.APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD=!0,") ||
+    html.includes("currentProgram.isReady()&&r.delete(e)")) {
+  failures.push("La protection directe de Three.js contre currentProgram indéfini est absente.");
+}
+if (!html.includes("const APEX_V49_AI_MATERIALS_ON_DEMAND = true;")) {
+  failures.push("L’optimisation des matériaux des IA est absente.");
+}
+if (!html.includes("const APEX_V49_LAUNCH_DEADLINE_MS = 9800;") ||
+    (html.match(/apexV49RemainingLaunchMs\(\)/g) || []).length < 2) {
+  failures.push("La limite globale de 10 secondes n’est pas appliquée au circuit et à la grille.");
+}
+const weekendSource = fs.readFileSync(path.join(root, "patches", "v47-weekend.js"), "utf8");
+if (!weekendSource.includes("const LOAD_TIMEOUT_MS = 10000;") ||
+    weekendSource.includes("depasse 45 secondes")) {
+  failures.push("Le délai des sessions de week-end n’est pas limité à 10 secondes.");
+}
 const main = fs.readFileSync(path.join(root, "main.cjs"), "utf8");
 const preload = fs.readFileSync(path.join(root, "preload.cjs"), "utf8");
 if (!main.includes('ipcMain.handle("apex:read-game-asset"') ||
@@ -61,8 +82,8 @@ if (!preload.includes('readGameAsset: (assetId) => ipcRenderer.invoke("apex:read
 if (!preload.includes('preloadTrackAssets: (trackId) => ipcRenderer.invoke("apex:preload-track-assets"')) {
   failures.push("Le préchargement sécurisé des circuits V49 est absent.");
 }
-if (!/^0\.49\.\d+$/.test(packageJson.version)) {
-  failures.push(`La version ${packageJson.version} ne respecte pas la branche V49 (0.49.x).`);
+if (!/^0\.(?:49|50)\.\d+$/.test(packageJson.version)) {
+  failures.push(`La version ${packageJson.version} n’est pas compatible avec la base V49.`);
 }
 
 for (const track of ["spa", "monaco", "monza", "silverstone"]) {
@@ -79,6 +100,10 @@ for (const track of ["spa", "monaco", "monza", "silverstone"]) {
 }
 if (!html.includes('id="apex-v49-fast-loading"') || !html.includes("__APEX_APPLICATION_V49__")) {
   failures.push("Le module V49 est absent du moteur assemblé.");
+}
+if (!html.includes("ERREUR DE DÉMARRAGE V50") ||
+    !html.includes("APEX FORMULA V50 · APPLICATION 0.50.0")) {
+  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V50.");
 }
 if (!html.includes('id="apex-v49-graphics"') ||
     !html.includes("__APEX_GRAPHICS_V49__") ||

@@ -9,6 +9,11 @@ const sourceFile = path.join(root, "patches", "v49-fast-loading.js");
 const marker = '<script id="apex-v49-fast-loading">';
 const transportMarker = "const APEX_V49_EXTERNAL_ASSET_TRANSPORT = true;";
 const parallelMarker = "const APEX_V49_PARALLEL_ASSET_LOADING = true;";
+const progressiveShaderMarker = "const APEX_V49_PROGRESSIVE_SHADER_WARMUP = true;";
+const aiMaterialMarker = "const APEX_V49_AI_MATERIALS_ON_DEMAND = true;";
+const launchDeadlineMarker = "const APEX_V49_LAUNCH_DEADLINE_MS = 9800;";
+const threeReadyMarker = "this.APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD=!0,";
+const brokenThreeReadyMarker = "const APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD = true;";
 
 const source = fs.readFileSync(sourceFile, "utf8").trim();
 if (source.toLowerCase().includes("</script")) {
@@ -132,10 +137,101 @@ if (!html.includes(parallelMarker)) {
   );
 }
 
+/* Defensive fix for the exact Three.js stack reported as game.js:4108. */
+if (html.includes(brokenThreeReadyMarker)) {
+  html = html.replace(brokenThreeReadyMarker, threeReadyMarker);
+}
+if (!html.includes(threeReadyMarker)) {
+  const compileAsyncNeedle = `this.compileAsync=function(e,t,n=null){let r=this.compile(e,t,n);return new Promise(t=>{function n(){if(r.forEach(function(e){R.get(e).currentProgram.isReady()&&r.delete(e)}),`;
+  const compileAsyncReplacement = `${threeReadyMarker}this.compileAsync=function(e,t,n=null){let r=this.compile(e,t,n);return new Promise(t=>{function n(){if(r.forEach(function(e){(R.get(e).currentProgram?.isReady?.()??true)&&r.delete(e)}),`;
+  if (!html.includes(compileAsyncNeedle)) throw new Error("Boucle Three.js compileAsync/isReady introuvable.");
+  html = html.replace(compileAsyncNeedle, compileAsyncReplacement);
+}
+
+/*
+ * Three.js compileAsync polls every compiled material until its WebGL program
+ * is ready. On the first complete grid, a disposed/changed material can leave
+ * currentProgram undefined and crash in program.isReady(). Normal rendering
+ * already compiles visible shaders, so V49 deliberately avoids this unsafe
+ * full-scene background pass.
+ */
+if (!html.includes(progressiveShaderMarker)) {
+  const attemptedNeedle = `    state.precompile.attempted=true;
+    if(typeof renderer?.compileAsync!==\`function\`){`;
+  const progressiveReplacement = `    state.precompile.attempted=true;
+    ${progressiveShaderMarker}
+    if(APEX_V49_PROGRESSIVE_SHADER_WARMUP){
+      state.precompile.pending=false;
+      state.precompile.completed=true;
+      state.precompile.failed=false;
+      state.precompile.durationMs=0;
+      state.precompile.error=null;
+      refreshReport(world);
+      return state.precompile
+    }
+    if(typeof renderer?.compileAsync!==\`function\`){`;
+  if (!html.includes(attemptedNeedle)) throw new Error("Préchauffage V34 introuvable.");
+  html = html.replace(attemptedNeedle, progressiveReplacement);
+}
+
+/* Do not clone hundreds of materials which are immediately hidden on AI cars. */
+if (!html.includes(aiMaterialMarker)) {
+  const aiNeedle = `    let visibleMeshes=0,hiddenMicroDetails=0;
+    model.traverse(object=>{
+      if(!object?.isMesh)return;
+      object.material=Array.isArray(object.material)?object.material.map(cloneMaterial):cloneMaterial(object.material);
+      if(!detailed&&AI_MICRO_DETAIL.test(object.name)){
+        object.visible=false;
+        object.userData={...(object.userData||{}),apexV33AiLodHidden:true};
+        hiddenMicroDetails+=1;
+        return
+      }
+      visibleMeshes+=1;`;
+  const aiReplacement = `    let visibleMeshes=0,hiddenMicroDetails=0;
+    ${aiMaterialMarker}
+    model.traverse(object=>{
+      if(!object?.isMesh)return;
+      if(!detailed&&AI_MICRO_DETAIL.test(object.name)){
+        object.visible=false;
+        object.userData={...(object.userData||{}),apexV33AiLodHidden:true};
+        hiddenMicroDetails+=1;
+        return
+      }
+      object.material=Array.isArray(object.material)?object.material.map(cloneMaterial):cloneMaterial(object.material);
+      visibleMeshes+=1;`;
+  if (!html.includes(aiNeedle)) throw new Error("Création visuelle des IA V33 introuvable.");
+  html = html.replace(aiNeedle, aiReplacement);
+}
+
+/* One shared deadline covers circuit construction and grid creation. */
+if (!html.includes(launchDeadlineMarker)) {
+  const launchStartNeedle = `    const restoreLoading=keepLoadingOpaque(game);
+    try{
+      state.bootCalls+=1;`;
+  const launchStartReplacement = `    const restoreLoading=keepLoadingOpaque(game);
+    ${launchDeadlineMarker}
+    const apexV49LaunchStartedAt=performance.now();
+    const apexV49RemainingLaunchMs=()=>Math.max(100,APEX_V49_LAUNCH_DEADLINE_MS-(performance.now()-apexV49LaunchStartedAt));
+    try{
+      state.bootCalls+=1;`;
+  if (!html.includes(launchStartNeedle)) throw new Error("Démarrage paresseux V30 introuvable.");
+  html = html.replace(launchStartNeedle, launchStartReplacement);
+  const bootTimeoutNeedle = "requestedTrack===`silverstone`?120000:60000,";
+  if (!html.includes(bootTimeoutNeedle)) throw new Error("Délai de construction V30 introuvable.");
+  html = html.replace(bootTimeoutNeedle, "apexV49RemainingLaunchMs(),");
+  const gridTimeoutNeedle = `        game.startNewRace(),
+        12000,`;
+  if (!html.includes(gridTimeoutNeedle)) throw new Error("Délai de grille V30 introuvable.");
+  html = html.replace(gridTimeoutNeedle, `        game.startNewRace(),
+        apexV49RemainingLaunchMs(),`);
+}
+
 for (const [before, after] of [
   ["APEX FORMULA 2026 — V48 APPLICATION", "APEX FORMULA 2026 — V49 APPLICATION"],
   ["APEX V48 · GAMEPLAY & WEEK-END PRO · 4 CIRCUITS", "APEX V49 · CHARGEMENT RAPIDE · WEEK-END PRO"],
   ["DÉMARRAGE DE L’APPLICATION — APEX V48", "DÉMARRAGE DE L’APPLICATION — APEX V49"],
+  ["ERREUR DE DÉMARRAGE V45", "ERREUR DE DÉMARRAGE V49"],
+  ["`APEX FORMULA V42 HTML`", "`APEX FORMULA V49 · APPLICATION 0.49.4`"],
 ]) {
   const patchBoundary = html.indexOf('<script id="apex-v45-polish">');
   const safeBoundary = patchBoundary >= 0 ? patchBoundary : html.length;

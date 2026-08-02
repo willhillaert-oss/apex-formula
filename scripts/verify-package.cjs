@@ -30,18 +30,22 @@ const required = [
   "patches/v48-gameplay-weekend.js",
   "patches/v49-fast-loading.js",
   "patches/v49-graphics-ultra.js",
+  "patches/v50-exceptional.js",
   "scripts/inject-v47.cjs",
   "scripts/inject-v48.cjs",
   "scripts/test-v48.cjs",
   "scripts/inject-v49.cjs",
   "scripts/inject-v49-graphics.cjs",
+  "scripts/inject-v50.cjs",
   "scripts/externalize-assets.cjs",
   "scripts/test-v49.cjs",
   "scripts/test-v49-main.cjs",
   "scripts/test-v49-graphics.cjs",
+  "scripts/test-v50.cjs",
   "scripts/smoke-v49-electron.cjs",
   "game/assets-runtime/manifest.json",
   "MISE_A_JOUR_V49_GITKRAKEN.md",
+  "MISE_A_JOUR_V50_GITKRAKEN.md",
   "SOURCES_WEEKEND_V48.md",
 ];
 
@@ -66,8 +70,8 @@ if (!packageJson.build?.files?.includes("assets/icon.ico")) {
 if (!/^\d+\.\d+\.\d+$/.test(packageJson.version)) {
   errors.push(`Version invalide : ${packageJson.version}`);
 }
-if (!/^0\.49\.\d+$/.test(packageJson.version)) {
-  errors.push(`Cette branche doit rester en V49 (0.49.x), version trouvée : ${packageJson.version}.`);
+if (!/^0\.50\.\d+$/.test(packageJson.version)) {
+  errors.push(`Cette branche doit rester en V50 (0.50.x), version trouvée : ${packageJson.version}.`);
 }
 if (packageLock.version !== packageJson.version || packageLock.packages?.[""]?.version !== packageJson.version) {
   errors.push("package-lock.json n’utilise pas le même numéro de version.");
@@ -89,11 +93,11 @@ if (fs.existsSync(iconPngPath)) {
     const width = png.readUInt32BE(16);
     const height = png.readUInt32BE(20);
     if (width !== 1254 || height !== 1254) {
-      errors.push(`L’affiche V49 doit mesurer 1254 × 1254 px, taille trouvée : ${width} × ${height}.`);
+      errors.push(`L’affiche V50 doit mesurer 1254 × 1254 px, taille trouvée : ${width} × ${height}.`);
     }
     const hash = crypto.createHash("sha256").update(png).digest("hex");
     if (hash !== expectedIconPngSha256) {
-      errors.push("L’affiche 2026 intégrée ne correspond pas à la ressource V49 validée.");
+      errors.push("L’affiche 2026 intégrée ne correspond pas à la ressource V50 validée.");
     }
   }
 }
@@ -174,7 +178,7 @@ if (!fs.existsSync(gamePath)) {
   if (bytes !== manifest.bytes) errors.push(`Taille du jeu incorrecte : ${bytes}.`);
   if (hash !== manifest.sha256) errors.push("Empreinte SHA-256 du jeu incorrecte.");
   if (bytes > 20 * 1024 * 1024 || bytes < 1024 * 1024) {
-    errors.push(`Le moteur V49 doit être léger et complet, taille trouvée : ${bytes} octets.`);
+    errors.push(`Le moteur V50 doit être léger et complet, taille trouvée : ${bytes} octets.`);
   }
   if (!head.includes("<!doctype html") && !head.includes("<!DOCTYPE html")) {
     errors.push("Le jeu assemblé n’est pas un document HTML reconnu.");
@@ -196,8 +200,11 @@ if (!fs.existsSync(gamePath)) {
     !tail.includes("__APEX_V49_REPORT__") ||
     !tail.includes('id="apex-v49-graphics"') ||
     !tail.includes("__APEX_GRAPHICS_V49__") ||
-    !tail.includes("__APEX_V49_GRAPHICS_REPORT__")) {
-    errors.push("Les modules de finition V45/V46/V47/V48/V49 sont absents du moteur assemblé.");
+    !tail.includes("__APEX_V49_GRAPHICS_REPORT__") ||
+    !tail.includes('id="apex-v50-exceptional"') ||
+    !tail.includes("__APEX_APPLICATION_V50__") ||
+    !tail.includes("__APEX_V50_REPORT__")) {
+    errors.push("Les modules de finition V45 à V50 sont absents du moteur assemblé.");
   }
   for (const [id, relative] of [
     ["apex-v45-polish", "patches/v45-polish.js"],
@@ -206,6 +213,7 @@ if (!fs.existsSync(gamePath)) {
     ["apex-v48-gameplay-weekend", "patches/v48-gameplay-weekend.js"],
     ["apex-v49-fast-loading", "patches/v49-fast-loading.js"],
     ["apex-v49-graphics", "patches/v49-graphics-ultra.js"],
+    ["apex-v50-exceptional", "patches/v50-exceptional.js"],
   ]) {
     const source = normalizeText(fs.readFileSync(path.join(root, relative), "utf8")).trim();
     const expectedBlock = `<script id="${id}">\n${source}\n</script>`;
@@ -222,6 +230,18 @@ if (fs.existsSync(gamePath)) {
   if (!html.includes("const APEX_V49_PARALLEL_ASSET_LOADING = true;")) {
     errors.push("La préparation parallèle des ressources V49 est absente.");
   }
+  if (!html.includes("const APEX_V49_PROGRESSIVE_SHADER_WARMUP = true;")) {
+    errors.push("La protection contre l’erreur Three.js isReady est absente.");
+  }
+  if (!html.includes("this.APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD=!0,")) {
+    errors.push("La garde directe Three.js currentProgram/isReady est absente.");
+  }
+  if (!html.includes("const APEX_V49_AI_MATERIALS_ON_DEMAND = true;")) {
+    errors.push("L’allègement de préparation des voitures IA est absent.");
+  }
+  if (!html.includes("const APEX_V49_LAUNCH_DEADLINE_MS = 9800;")) {
+    errors.push("La limite de lancement inférieure à 10 secondes est absente.");
+  }
   if (!html.includes('data-external-asset="apex-formula-2026-model"')) {
     errors.push("La voiture n’utilise pas le chargement local V49.");
   }
@@ -233,4 +253,4 @@ if (errors.length) {
   console.error(errors.map((error) => `ERREUR : ${error}`).join("\n"));
   process.exit(1);
 }
-console.log(`Projet valide : APEX FORMULA ${packageJson.version}, chargement V49 et mise à jour automatique actifs.`);
+console.log(`Projet valide : APEX FORMULA ${packageJson.version}, expérience V50 et mise à jour automatique actives.`);

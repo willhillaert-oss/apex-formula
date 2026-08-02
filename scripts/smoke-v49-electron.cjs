@@ -12,13 +12,13 @@ const track = String(process.env.APEX_SMOKE_TRACK || "monaco").toLowerCase();
 const allowedTracks = new Set(["spa", "monaco", "monza", "silverstone"]);
 
 if (!allowedTracks.has(track)) throw new Error(`Circuit de test invalide : ${track}`);
-app.setPath("userData", path.join(require("os").tmpdir(), "apex-formula-v49-smoke"));
+app.setPath("userData", path.join(require("os").tmpdir(), "apex-formula-v50-smoke"));
 
 ipcMain.handle("apex:app-info", () => ({
-  appVersion: "0.49.3",
+  appVersion: "0.50.0",
   packaged: false,
   platform: process.platform,
-  updateState: { state: "development", message: "Test V49", progress: 0 },
+  updateState: { state: "development", message: "Test V50", progress: 0 },
 }));
 ipcMain.handle("apex:read-game-asset", async (_event, id) => {
   const entry = manifest.assets?.[String(id || "")];
@@ -52,7 +52,7 @@ app.whenReady().then(async () => {
   });
   await window.loadFile(gameFile, { hash: `race=1&track=${track}` });
 
-  const deadline = Date.now() + 60000;
+  const deadline = Date.now() + 10000;
   const timer = setInterval(async () => {
     try {
       const report = await window.webContents.executeJavaScript(
@@ -61,7 +61,7 @@ app.whenReady().then(async () => {
       );
       if (!report?.durationMs && Date.now() < deadline) return;
       clearInterval(timer);
-      if (!report?.durationMs) return finish(1, "Le démarrage V49 a dépassé 60 secondes.");
+      if (!report?.durationMs) return finish(1, "Le démarrage V50 a dépassé 10 secondes.");
       const required = ["apex-formula-2026-model", "spa-francorchamps-centerline"];
       if (track === "spa") required.push("spa-francorchamps-model");
       else required.push(`${track}-circuit-model${track === "silverstone" ? "-gzip" : ""}`);
@@ -77,7 +77,7 @@ app.whenReady().then(async () => {
       }
       finish(
         0,
-        `Test Electron V49 réussi : ${track}, ${report.loaded.length} ressources, ${report.bytes} octets, ${report.durationMs} ms.`,
+        `Test Electron V50 réussi : ${track}, ${report.loaded.length} ressources, ${report.bytes} octets, ${report.durationMs} ms.`,
       );
     } catch (error) {
       clearInterval(timer);
@@ -86,4 +86,4 @@ app.whenReady().then(async () => {
   }, 250);
 });
 
-setTimeout(() => finish(1, "Le test Electron V49 n’a pas terminé."), 65000);
+setTimeout(() => finish(1, "Le test Electron V50 n’a pas terminé en 10 secondes."), 10500);

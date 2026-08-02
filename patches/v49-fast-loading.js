@@ -4,7 +4,8 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.49.3";
+  const VERSION = "0.49.4";
+  const MAX_WEEKEND_LAUNCH_MS = 10000;
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
   const runtime = {
     installedAt: performance.now(),
@@ -99,6 +100,10 @@
         boundedDesktopCache: true,
         parallelAssetPreparation: true,
         hoverAndFocusPreload: true,
+        maximumWeekendLaunchMs: MAX_WEEKEND_LAUNCH_MS,
+        progressiveShaderWarmup: true,
+        unsafeFullSceneCompileDisabled: true,
+        hiddenAiMaterialClonesAvoided: true,
         externalReads: runtime.externalReads,
         externalBytes: runtime.externalBytes,
         stage: runtime.lastStage,
@@ -126,11 +131,11 @@
   const requested = new URLSearchParams(String(location.hash || "").replace(/^#/, "")).get("track");
   if (TRACKS.includes(requested)) void preloadTrack(requested);
   const timer = setInterval(refresh, 120);
-  setTimeout(() => clearInterval(timer), 45000);
+  setTimeout(() => clearInterval(timer), MAX_WEEKEND_LAUNCH_MS);
   window.addEventListener("apex:v49-assets-ready", refresh, { passive: true });
   refresh();
 
-  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading";
+  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading-0.49.4";
   window.__APEX_APPLICATION_V49__ = Object.freeze({
     version: VERSION,
     application: true,

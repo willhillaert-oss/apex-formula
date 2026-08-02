@@ -4,7 +4,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.49.3";
+  const VERSION = "0.49.4";
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
   const MODES = Object.freeze(["fluid", "auto", "ultra"]);
   const MATERIALS = new WeakSet();
@@ -527,5 +527,5 @@
     }),
   });
   window.__APEX_V49_GRAPHICS_REPORT__ = report;
-  window.__APEX_BUILD__ = "2026-08-02-app-v49-graphics-0.49.3";
+  window.__APEX_BUILD__ = "2026-08-02-app-v49-graphics-0.49.4";
 })();

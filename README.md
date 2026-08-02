@@ -1,14 +1,59 @@
-# APEX FORMULA 2026 V49 — application Windows
+# APEX FORMULA 2026 V50 — application Windows
 
-Révision actuelle : **0.49.3**. Le nom public reste V49 ; les futures
-améliorations utiliseront `0.49.4`, `0.49.5`, etc., sans passer à V50.
+Révision actuelle : **0.50.0**. Cette V50 est une nouvelle branche propre ;
+la V49 reste conservée séparément et peut toujours être réinstallée.
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
 
-## Nouveauté V49.3 : graphismes allégés sans disparition des voitures
+## V50 exceptionnelle : une course plus claire, cohérente et fiable
+
+- pilotage clavier affiné avec une pression de frein progressive, plus facile à
+  doser sans retirer la pleine puissance de freinage ;
+- télémétrie unifiée des pneus, freins, dégâts, adhérence, météo et vitesse ;
+- stratégie dynamique recalculée en course : type de pneu recommandé, urgence
+  de l’arrêt, usure, météo, dégâts et nombre de tours restants ;
+- application directe de la recommandation au prochain arrêt et demande de
+  pit-stop automatique lorsque la situation devient critique ;
+- IA adaptative entre les tours uniquement, limitée à ±3,5 %, sans accélération
+  artificielle en direct ni « rubber banding » pendant un duel ;
+- nouveau HUD de course affichant position, tour, écarts, secteurs, gomme,
+  freins, dégâts et recommandation stratégique ;
+- nouveau centre de commande accessible avec `F10` : qualité graphique,
+  activation de l’IA adaptative, HUD complet/compact et sauvegarde manuelle ;
+- nouveau suivi visuel du week-end indiquant les séances terminées, la séance
+  actuelle et la prochaine étape ;
+- sauvegardes de session contrôlées par empreinte, copie de secours roulante et
+  récupération automatique si la sauvegarde principale est endommagée ;
+- lancement atomique : un double clic ne peut plus lancer deux constructions de
+  circuit concurrentes ; la limite globale de 10 secondes est conservée ;
+- aucun second moteur 3D, renderer, canvas, système physique ou boucle d’image
+  n’est ajouté, afin de préserver les performances de la V49 optimisée ;
+- chaîne de livraison renforcée : la construction refuse la V50 si un module,
+  un circuit, une empreinte ou une version n’est pas exactement synchronisé.
+
+La V50 conserve les quatre circuits — Spa, Monaco, Monza et Silverstone — ainsi
+que les graphismes PBR adaptatifs, le garage 3D, les week-ends Standard/Sprint,
+les stands, les dégâts, les cinq gommes et les mises à jour automatiques.
+
+## Nouveauté V49.4 : premier week-end corrigé et lancement en moins de 10 secondes
+
+- suppression de la compilation complète et concurrente des shaders qui
+  provoquait l’erreur `Cannot read properties of undefined (reading 'isReady')` ;
+- les shaders visibles sont désormais préparés progressivement par le rendu
+  normal, sans tâche graphique concurrente instable ;
+- un délai global de 9,8 secondes couvre la construction du circuit et de la
+  grille, avec retour d’erreur propre au lieu d’un chargement interminable ;
+- chaque nouvelle séance d’un week-end est elle aussi limitée à 10 secondes ;
+- les matériaux des centaines de micro-détails masqués sur les voitures IA ne
+  sont plus clonés inutilement, ce qui réduit le temps et la mémoire du premier
+  départ ;
+- la lecture parallèle, le cache local et le préchargement au survol restent
+  actifs pour Spa, Monaco, Monza et Silverstone.
+
+## Améliorations V49.3 conservées : graphismes allégés sans disparition des voitures
 
 - conflit corrigé entre les deux anciens systèmes de niveau de détail des IA ;
 - la carrosserie essentielle reste toujours visible : elle ne peut plus être
@@ -75,7 +120,7 @@ l’application installée sans désinstallation et sans effacer la progression.
   légère uniquement dans les modes Assisté et Sport ;
 - simulations de séances fondées sur plusieurs tentatives et une évolution de
   piste progressive ;
-- chargement d’un circuit limité à 45 secondes : en cas d’échec, retour propre
+- chargement d’un circuit limité à 10 secondes : en cas d’échec, retour propre
   au centre de course au lieu d’un écran bloqué ;
 - progression de la connaissance de Spa, Monaco, Monza et Silverstone ;
 - construction GitHub compatible avec les fins de ligne Windows CRLF/LF.
@@ -124,13 +169,13 @@ Les références officielles et les adaptations réalisées sont détaillées da
 - pause sûre en cas de perte de focus et HUD complet/essentiel avec `V` ;
 - chargement protégé, diagnostic et mise à jour automatique.
 
-Pour passer à la V49, commence par
-[MISE_A_JOUR_V49_GITKRAKEN.md](MISE_A_JOUR_V49_GITKRAKEN.md).
+Pour passer à la V50, commence par
+[MISE_A_JOUR_V50_GITKRAKEN.md](MISE_A_JOUR_V50_GITKRAKEN.md).
 
 ## Architecture du dépôt
 
 ```text
-APEX_FORMULA_APPLICATION_V49/
+APEX_FORMULA_APPLICATION_V50/
 ├── .github/workflows/build-windows.yml
 ├── assets/
 │   ├── icon.ico
@@ -168,4 +213,4 @@ sert uniquement aux tests locaux et à la construction manuelle.
 Pour que les mises à jour intégrées fonctionnent sans identifiant secret, le
 dépôt GitHub et ses Releases doivent rester publics. L’installateur n’étant pas
 encore signé par certificat, Windows SmartScreen peut aussi afficher « Éditeur
-inconnu » ; les détails sont expliqués dans le guide V49.
+inconnu » ; les détails sont expliqués dans le guide V50.

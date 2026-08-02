@@ -166,7 +166,7 @@ context.addEventListener = (name, callback) => listeners.set(name, callback);
 
 vm.runInNewContext(source, context, { filename: "v49-graphics-ultra.js" });
 assert.equal(typeof context.__APEX_GRAPHICS_V49__?.install, "function", "API graphique V49 absente");
-assert.equal(context.__APEX_GRAPHICS_V49__.version, "0.49.3");
+assert.equal(context.__APEX_GRAPHICS_V49__.version, "0.49.4");
 assert.equal(context.__APEX_GRAPHICS_V49__.install(), true, "Installation graphique impossible");
 assert.ok(qualityDelegations >= 1, "Le superviseur V34 n’est pas préservé");
 
@@ -210,7 +210,7 @@ Promise.resolve().then(() => {
   assert.equal(report.visibility.wheelsOnlyRegressionFixed, true);
   assert.ok(report.visibility.restores >= 2, "La restauration de visibilité n’a pas été mesurée");
   assert.equal(report.errors.length, 0);
-  console.log(`Graphismes V49.3 validés : carrosseries et décor essentiels visibles, qualité ${report.quality}.`);
+  console.log(`Graphismes V49.4 validés : carrosseries et décor essentiels visibles, qualité ${report.quality}.`);
 }).catch((error) => {
   console.error(error?.stack || error);
   process.exit(1);

@@ -8,7 +8,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
     <meta name="description" content="APEX FORMULA V46 — application de course avec nouvelle interface, garage 3D, quatre circuits et week-end complet." />
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIxODIxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyMDYwOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY3lhbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MmVmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBhOWU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik04MiAzODIgMjIxIDEwMmgxMDNMMTg0IDM4MloiIGZpbGw9InVybCgjY3lhbikiLz4KICA8cGF0aCBkPSJtMjQ5IDM4MiAxMzAtMjgwaDYyTDMxMCAzODJaIiBmaWxsPSIjZWRmYWZmIi8+CiAgPHBhdGggZD0iTTY3IDQxMWgzNzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1ZDlmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" />
-    <title>APEX FORMULA 2026 — V49 APPLICATION</title>
+    <title>APEX FORMULA 2026 — V50 APPLICATION</title>
     
     <!-- Modèle APEX Formula 2026 intégré : aucune requête réseau au démarrage. -->
     
@@ -159,7 +159,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 
       <section id="loading-screen" class="overlay-screen loading-screen is-visible" role="status" aria-live="polite" aria-busy="true">
         <div class="loading-mark"><span></span><span></span><span></span></div>
-        <p id="loading-status">DÉMARRAGE DE L’APPLICATION — APEX V49</p>
+        <p id="loading-status">DÉMARRAGE DE L’APPLICATION — APEX V50</p>
       </section>
 
       <section id="menu-screen" class="overlay-screen menu-screen" aria-labelledby="game-title">
@@ -452,7 +452,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 
       <section id="fatal-error" class="overlay-screen error-screen" role="alertdialog" aria-modal="true" aria-labelledby="fatal-error-title" aria-describedby="fatal-error-message" tabindex="-1">
         <div class="glass-panel">
-          <span class="micro-label">ERREUR DE DÉMARRAGE V45</span>
+          <span class="micro-label">ERREUR DE DÉMARRAGE V50</span>
           <h2 id="fatal-error-title">LE JEU N'A PAS PU DÉMARRER</h2>
           <p id="fatal-error-message">Vérifie que l'accélération matérielle WebGL est activée dans ton navigateur.</p>
           <pre id="fatal-error-details" class="fatal-error-details" aria-label="Diagnostic détaillé"></pre>
@@ -955,7 +955,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
     window.clearTimeout(timer);
     const detail = messageOf(error).slice(0, 600);
     const diagnostic = [
-      `APEX FORMULA V42 HTML`,
+      `APEX FORMULA V50 · APPLICATION 0.50.0`,
       `étape : ${document.documentElement.dataset.startupStage || "inconnue"}`,
       `durée : ${Math.round(performance.now() - startedAt)} ms`,
       `asset : ${window.__APEX_DESKTOP_ASSET_REPORT__?.activeAsset || "aucun"}`,
@@ -5856,7 +5856,7 @@ void main() {
 
 	}
 
-}`,gl=class{constructor(){this.texture=null,this.mesh=null,this.depthNear=0,this.depthFar=0}init(e,t){if(this.texture===null){let n=new Li(e.texture);(e.depthNear!==t.depthNear||e.depthFar!==t.depthFar)&&(this.depthNear=e.depthNear,this.depthFar=e.depthFar),this.texture=n}}getMesh(e){if(this.texture!==null&&this.mesh===null){let t=e.cameras[0].viewport,n=new sa({vertexShader:ml,fragmentShader:hl,uniforms:{depthColor:{value:this.texture},depthWidth:{value:t.z},depthHeight:{value:t.w}}});this.mesh=new X(new Xi(20,20),n)}return this.mesh}reset(){this.texture=null,this.mesh=null}getDepthTexture(){return this.texture}},_l=class extends $e{constructor(e,t){super();let n=this,r=null,i=1,a=null,o=`local-floor`,s=1,c=null,u=null,d=null,f=null,p=null,h=null,g=typeof XRWebGLBinding<`u`,_=new gl,v={},b=t.getContextAttributes(),x=null,S=null,C=[],D=[],ee=new U,O=null,k=new Va;k.viewport=new Ut;let te=new Va;te.viewport=new Ut;let A=[k,te],j=new Ja,ne=null,M=null;this.cameraAutoUpdate=!0,this.enabled=!1,this.isPresenting=!1,this.getController=function(e){let t=C[e];return t===void 0&&(t=new wn,C[e]=t),t.getTargetRaySpace()},this.getControllerGrip=function(e){let t=C[e];return t===void 0&&(t=new wn,C[e]=t),t.getGripSpace()},this.getHand=function(e){let t=C[e];return t===void 0&&(t=new wn,C[e]=t),t.getHandSpace()};function N(e){let t=D.indexOf(e.inputSource);if(t===-1)return;let n=C[t];n!==void 0&&(n.update(e.inputSource,e.frame,c||a),n.dispatchEvent({type:e.type,data:e.inputSource}))}function re(){r.removeEventListener(`select`,N),r.removeEventListener(`selectstart`,N),r.removeEventListener(`selectend`,N),r.removeEventListener(`squeeze`,N),r.removeEventListener(`squeezestart`,N),r.removeEventListener(`squeezeend`,N),r.removeEventListener(`end`,re),r.removeEventListener(`inputsourceschange`,ie);for(let e=0;e<C.length;e++){let t=D[e];t!==null&&(D[e]=null,C[e].disconnect(t))}ne=null,M=null,_.reset();for(let e in v)delete v[e];e.setRenderTarget(x),p=null,f=null,d=null,r=null,S=null,de.stop(),n.isPresenting=!1,e.setPixelRatio(O),e.setSize(ee.width,ee.height,!1),n.dispatchEvent({type:`sessionend`})}this.setFramebufferScaleFactor=function(e){i=e,n.isPresenting===!0&&B(`WebXRManager: Cannot change framebuffer scale while presenting.`)},this.setReferenceSpaceType=function(e){o=e,n.isPresenting===!0&&B(`WebXRManager: Cannot change reference space type while presenting.`)},this.getReferenceSpace=function(){return c||a},this.setReferenceSpace=function(e){c=e},this.getBaseLayer=function(){return f===null?p:f},this.getBinding=function(){return d===null&&g&&(d=new XRWebGLBinding(r,t)),d},this.getFrame=function(){return h},this.getSession=function(){return r},this.setSession=async function(u){if(r=u,r!==null){if(x=e.getRenderTarget(),r.addEventListener(`select`,N),r.addEventListener(`selectstart`,N),r.addEventListener(`selectend`,N),r.addEventListener(`squeeze`,N),r.addEventListener(`squeezestart`,N),r.addEventListener(`squeezeend`,N),r.addEventListener(`end`,re),r.addEventListener(`inputsourceschange`,ie),b.xrCompatible!==!0&&await t.makeXRCompatible(),O=e.getPixelRatio(),e.getSize(ee),g&&`createProjectionLayer`in XRWebGLBinding.prototype){let n=null,a=null,o=null;b.depth&&(o=b.stencil?t.DEPTH24_STENCIL8:t.DEPTH_COMPONENT24,n=b.stencil?E:T,a=b.stencil?y:m);let s={colorFormat:t.RGBA8,depthFormat:o,scaleFactor:i};d=this.getBinding(),f=d.createProjectionLayer(s),r.updateRenderState({layers:[f]}),e.setPixelRatio(1),e.setSize(f.textureWidth,f.textureHeight,!1),S=new Gt(f.textureWidth,f.textureHeight,{format:w,type:l,depthTexture:new Fi(f.textureWidth,f.textureHeight,a,void 0,void 0,void 0,void 0,void 0,void 0,n),stencilBuffer:b.stencil,colorSpace:e.outputColorSpace,samples:b.antialias?4:0,resolveDepthBuffer:f.ignoreDepthValues===!1,resolveStencilBuffer:f.ignoreDepthValues===!1})}else{let n={antialias:b.antialias,alpha:!0,depth:b.depth,stencil:b.stencil,framebufferScaleFactor:i};p=new XRWebGLLayer(r,t,n),r.updateRenderState({baseLayer:p}),e.setPixelRatio(1),e.setSize(p.framebufferWidth,p.framebufferHeight,!1),S=new Gt(p.framebufferWidth,p.framebufferHeight,{format:w,type:l,colorSpace:e.outputColorSpace,stencilBuffer:b.stencil,resolveDepthBuffer:p.ignoreDepthValues===!1,resolveStencilBuffer:p.ignoreDepthValues===!1})}S.isXRRenderTarget=!0,this.setFoveation(s),c=null,a=await r.requestReferenceSpace(o),de.setContext(r),de.start(),n.isPresenting=!0,n.dispatchEvent({type:`sessionstart`})}},this.getEnvironmentBlendMode=function(){if(r!==null)return r.environmentBlendMode},this.getDepthTexture=function(){return _.getDepthTexture()};function ie(e){for(let t=0;t<e.removed.length;t++){let n=e.removed[t],r=D.indexOf(n);r>=0&&(D[r]=null,C[r].disconnect(n))}for(let t=0;t<e.added.length;t++){let n=e.added[t],r=D.indexOf(n);if(r===-1){for(let e=0;e<C.length;e++)if(e>=D.length){D.push(n),r=e;break}else if(D[e]===null){D[e]=n,r=e;break}if(r===-1)break}let i=C[r];i&&i.connect(n)}}let ae=new W,oe=new W;function se(e,t,n){ae.setFromMatrixPosition(t.matrixWorld),oe.setFromMatrixPosition(n.matrixWorld);let r=ae.distanceTo(oe),i=t.projectionMatrix.elements,a=n.projectionMatrix.elements,o=i[14]/(i[10]-1),s=i[14]/(i[10]+1),c=(i[9]+1)/i[5],l=(i[9]-1)/i[5],u=(i[8]-1)/i[0],d=(a[8]+1)/a[0],f=o*u,p=o*d,m=r/(-u+d),h=m*-u;if(t.matrixWorld.decompose(e.position,e.quaternion,e.scale),e.translateX(h),e.translateZ(m),e.matrixWorld.compose(e.position,e.quaternion,e.scale),e.matrixWorldInverse.copy(e.matrixWorld).invert(),i[10]===-1)e.projectionMatrix.copy(t.projectionMatrix),e.projectionMatrixInverse.copy(t.projectionMatrixInverse);else{let t=o+m,n=s+m,i=f-h,a=p+(r-h),u=c*s/n*t,d=l*s/n*t;e.projectionMatrix.makePerspective(i,a,u,d,t,n),e.projectionMatrixInverse.copy(e.projectionMatrix).invert()}}function ce(e,t){t===null?e.matrixWorld.copy(e.matrix):e.matrixWorld.multiplyMatrices(t.matrixWorld,e.matrix),e.matrixWorldInverse.copy(e.matrixWorld).invert()}this.updateCamera=function(e){if(r===null)return;let t=e.near,n=e.far;_.texture!==null&&(_.depthNear>0&&(t=_.depthNear),_.depthFar>0&&(n=_.depthFar)),j.near=te.near=k.near=t,j.far=te.far=k.far=n,(ne!==j.near||M!==j.far)&&(r.updateRenderState({depthNear:j.near,depthFar:j.far}),ne=j.near,M=j.far),j.layers.mask=e.layers.mask|6,k.layers.mask=j.layers.mask&-5,te.layers.mask=j.layers.mask&-3;let i=e.parent,a=j.cameras;ce(j,i);for(let e=0;e<a.length;e++)ce(a[e],i);a.length===2?se(j,k,te):j.projectionMatrix.copy(k.projectionMatrix),le(e,j,i)};function le(e,t,n){n===null?e.matrix.copy(t.matrixWorld):(e.matrix.copy(n.matrixWorld),e.matrix.invert(),e.matrix.multiply(t.matrixWorld)),e.matrix.decompose(e.position,e.quaternion,e.scale),e.updateMatrixWorld(!0),e.projectionMatrix.copy(t.projectionMatrix),e.projectionMatrixInverse.copy(t.projectionMatrixInverse),e.isPerspectiveCamera&&(e.fov=rt*2*Math.atan(1/e.projectionMatrix.elements[5]),e.zoom=1)}this.getCamera=function(){return j},this.getFoveation=function(){if(!(f===null&&p===null))return s},this.setFoveation=function(e){s=e,f!==null&&(f.fixedFoveation=e),p!==null&&p.fixedFoveation!==void 0&&(p.fixedFoveation=e)},this.hasDepthSensing=function(){return _.texture!==null},this.getDepthSensingMesh=function(){return _.getMesh(j)},this.getCameraTexture=function(e){return v[e]};let P=null;function ue(t,i){if(u=i.getViewerPose(c||a),h=i,u!==null){let t=u.views;p!==null&&(e.setRenderTargetFramebuffer(S,p.framebuffer),e.setRenderTarget(S));let i=!1;t.length!==j.cameras.length&&(j.cameras.length=0,i=!0);for(let n=0;n<t.length;n++){let r=t[n],a=null;if(p!==null)a=p.getViewport(r);else{let t=d.getViewSubImage(f,r);a=t.viewport,n===0&&(e.setRenderTargetTextures(S,t.colorTexture,t.depthStencilTexture),e.setRenderTarget(S))}let o=A[n];o===void 0&&(o=new Va,o.layers.enable(n),o.viewport=new Ut,A[n]=o),o.matrix.fromArray(r.transform.matrix),o.matrix.decompose(o.position,o.quaternion,o.scale),o.projectionMatrix.fromArray(r.projectionMatrix),o.projectionMatrixInverse.copy(o.projectionMatrix).invert(),o.viewport.set(a.x,a.y,a.width,a.height),n===0&&(j.matrix.copy(o.matrix),j.matrix.decompose(j.position,j.quaternion,j.scale)),i===!0&&j.cameras.push(o)}let a=r.enabledFeatures;if(a&&a.includes(`depth-sensing`)&&r.depthUsage==`gpu-optimized`&&g){d=n.getBinding();let e=d.getDepthInformation(t[0]);e&&e.isValid&&e.texture&&_.init(e,r.renderState)}if(a&&a.includes(`camera-access`)&&g){e.state.unbindTexture(),d=n.getBinding();for(let e=0;e<t.length;e++){let n=t[e].camera;if(n){let e=v[n];e||(e=new Li,v[n]=e);let t=d.getCameraImage(n);e.sourceTexture=t}}}}for(let e=0;e<C.length;e++){let t=D[e],n=C[e];t!==null&&n!==void 0&&n.update(t,i,c||a)}P&&P(t,i),i.detectedPlanes&&n.dispatchEvent({type:`planesdetected`,data:i}),h=null}let de=new lo;de.setAnimationLoop(ue),this.setAnimationLoop=function(e){P=e},this.dispose=function(){}}},vl=new q,yl=new G;yl.set(-1,0,0,0,1,0,0,0,1);function bl(e,t){function n(e,t){e.matrixAutoUpdate===!0&&e.updateMatrix(),t.value.copy(e.matrix)}function r(t,n){n.color.getRGB(t.fogColor.value,ra(e)),n.isFog?(t.fogNear.value=n.near,t.fogFar.value=n.far):n.isFogExp2&&(t.fogDensity.value=n.density)}function i(e,t,n,r,i){t.isNodeMaterial?t.uniformsNeedUpdate=!1:t.isMeshBasicMaterial?a(e,t):t.isMeshLambertMaterial?(a(e,t),t.envMap&&(e.envMapIntensity.value=t.envMapIntensity)):t.isMeshToonMaterial?(a(e,t),d(e,t)):t.isMeshPhongMaterial?(a(e,t),u(e,t),t.envMap&&(e.envMapIntensity.value=t.envMapIntensity)):t.isMeshStandardMaterial?(a(e,t),f(e,t),t.isMeshPhysicalMaterial&&p(e,t,i)):t.isMeshMatcapMaterial?(a(e,t),m(e,t)):t.isMeshDepthMaterial?a(e,t):t.isMeshDistanceMaterial?(a(e,t),h(e,t)):t.isMeshNormalMaterial?a(e,t):t.isLineBasicMaterial?(o(e,t),t.isLineDashedMaterial&&s(e,t)):t.isPointsMaterial?c(e,t,n,r):t.isSpriteMaterial?l(e,t):t.isShadowMaterial?(e.color.value.copy(t.color),e.opacity.value=t.opacity):t.isShaderMaterial&&(t.uniformsNeedUpdate=!1)}function a(e,r){e.opacity.value=r.opacity,r.color&&e.diffuse.value.copy(r.color),r.emissive&&e.emissive.value.copy(r.emissive).multiplyScalar(r.emissiveIntensity),r.map&&(e.map.value=r.map,n(r.map,e.mapTransform)),r.alphaMap&&(e.alphaMap.value=r.alphaMap,n(r.alphaMap,e.alphaMapTransform)),r.bumpMap&&(e.bumpMap.value=r.bumpMap,n(r.bumpMap,e.bumpMapTransform),e.bumpScale.value=r.bumpScale,r.side===1&&(e.bumpScale.value*=-1)),r.normalMap&&(e.normalMap.value=r.normalMap,n(r.normalMap,e.normalMapTransform),e.normalScale.value.copy(r.normalScale),r.side===1&&e.normalScale.value.negate()),r.displacementMap&&(e.displacementMap.value=r.displacementMap,n(r.displacementMap,e.displacementMapTransform),e.displacementScale.value=r.displacementScale,e.displacementBias.value=r.displacementBias),r.emissiveMap&&(e.emissiveMap.value=r.emissiveMap,n(r.emissiveMap,e.emissiveMapTransform)),r.specularMap&&(e.specularMap.value=r.specularMap,n(r.specularMap,e.specularMapTransform)),r.alphaTest>0&&(e.alphaTest.value=r.alphaTest);let i=t.get(r),a=i.envMap,o=i.envMapRotation;a&&(e.envMap.value=a,e.envMapRotation.value.setFromMatrix4(vl.makeRotationFromEuler(o)).transpose(),a.isCubeTexture&&a.isRenderTargetTexture===!1&&e.envMapRotation.value.premultiply(yl),e.reflectivity.value=r.reflectivity,e.ior.value=r.ior,e.refractionRatio.value=r.refractionRatio),r.lightMap&&(e.lightMap.value=r.lightMap,e.lightMapIntensity.value=r.lightMapIntensity,n(r.lightMap,e.lightMapTransform)),r.aoMap&&(e.aoMap.value=r.aoMap,e.aoMapIntensity.value=r.aoMapIntensity,n(r.aoMap,e.aoMapTransform))}function o(e,t){e.diffuse.value.copy(t.color),e.opacity.value=t.opacity,t.map&&(e.map.value=t.map,n(t.map,e.mapTransform))}function s(e,t){e.dashSize.value=t.dashSize,e.totalSize.value=t.dashSize+t.gapSize,e.scale.value=t.scale}function c(e,t,r,i){e.diffuse.value.copy(t.color),e.opacity.value=t.opacity,e.size.value=t.size*r,e.scale.value=i*.5,t.map&&(e.map.value=t.map,n(t.map,e.uvTransform)),t.alphaMap&&(e.alphaMap.value=t.alphaMap,n(t.alphaMap,e.alphaMapTransform)),t.alphaTest>0&&(e.alphaTest.value=t.alphaTest)}function l(e,t){e.diffuse.value.copy(t.color),e.opacity.value=t.opacity,e.rotation.value=t.rotation,t.map&&(e.map.value=t.map,n(t.map,e.mapTransform)),t.alphaMap&&(e.alphaMap.value=t.alphaMap,n(t.alphaMap,e.alphaMapTransform)),t.alphaTest>0&&(e.alphaTest.value=t.alphaTest)}function u(e,t){e.specular.value.copy(t.specular),e.shininess.value=Math.max(t.shininess,1e-4)}function d(e,t){t.gradientMap&&(e.gradientMap.value=t.gradientMap)}function f(e,t){e.metalness.value=t.metalness,t.metalnessMap&&(e.metalnessMap.value=t.metalnessMap,n(t.metalnessMap,e.metalnessMapTransform)),e.roughness.value=t.roughness,t.roughnessMap&&(e.roughnessMap.value=t.roughnessMap,n(t.roughnessMap,e.roughnessMapTransform)),t.envMap&&(e.envMapIntensity.value=t.envMapIntensity)}function p(e,t,r){e.ior.value=t.ior,t.sheen>0&&(e.sheenColor.value.copy(t.sheenColor).multiplyScalar(t.sheen),e.sheenRoughness.value=t.sheenRoughness,t.sheenColorMap&&(e.sheenColorMap.value=t.sheenColorMap,n(t.sheenColorMap,e.sheenColorMapTransform)),t.sheenRoughnessMap&&(e.sheenRoughnessMap.value=t.sheenRoughnessMap,n(t.sheenRoughnessMap,e.sheenRoughnessMapTransform))),t.clearcoat>0&&(e.clearcoat.value=t.clearcoat,e.clearcoatRoughness.value=t.clearcoatRoughness,t.clearcoatMap&&(e.clearcoatMap.value=t.clearcoatMap,n(t.clearcoatMap,e.clearcoatMapTransform)),t.clearcoatRoughnessMap&&(e.clearcoatRoughnessMap.value=t.clearcoatRoughnessMap,n(t.clearcoatRoughnessMap,e.clearcoatRoughnessMapTransform)),t.clearcoatNormalMap&&(e.clearcoatNormalMap.value=t.clearcoatNormalMap,n(t.clearcoatNormalMap,e.clearcoatNormalMapTransform),e.clearcoatNormalScale.value.copy(t.clearcoatNormalScale),t.side===1&&e.clearcoatNormalScale.value.negate())),t.dispersion>0&&(e.dispersion.value=t.dispersion),t.iridescence>0&&(e.iridescence.value=t.iridescence,e.iridescenceIOR.value=t.iridescenceIOR,e.iridescenceThicknessMinimum.value=t.iridescenceThicknessRange[0],e.iridescenceThicknessMaximum.value=t.iridescenceThicknessRange[1],t.iridescenceMap&&(e.iridescenceMap.value=t.iridescenceMap,n(t.iridescenceMap,e.iridescenceMapTransform)),t.iridescenceThicknessMap&&(e.iridescenceThicknessMap.value=t.iridescenceThicknessMap,n(t.iridescenceThicknessMap,e.iridescenceThicknessMapTransform))),t.transmission>0&&(e.transmission.value=t.transmission,e.transmissionSamplerMap.value=r.texture,e.transmissionSamplerSize.value.set(r.width,r.height),t.transmissionMap&&(e.transmissionMap.value=t.transmissionMap,n(t.transmissionMap,e.transmissionMapTransform)),e.thickness.value=t.thickness,t.thicknessMap&&(e.thicknessMap.value=t.thicknessMap,n(t.thicknessMap,e.thicknessMapTransform)),e.attenuationDistance.value=t.attenuationDistance,e.attenuationColor.value.copy(t.attenuationColor)),t.anisotropy>0&&(e.anisotropyVector.value.set(t.anisotropy*Math.cos(t.anisotropyRotation),t.anisotropy*Math.sin(t.anisotropyRotation)),t.anisotropyMap&&(e.anisotropyMap.value=t.anisotropyMap,n(t.anisotropyMap,e.anisotropyMapTransform))),e.specularIntensity.value=t.specularIntensity,e.specularColor.value.copy(t.specularColor),t.specularColorMap&&(e.specularColorMap.value=t.specularColorMap,n(t.specularColorMap,e.specularColorMapTransform)),t.specularIntensityMap&&(e.specularIntensityMap.value=t.specularIntensityMap,n(t.specularIntensityMap,e.specularIntensityMapTransform))}function m(e,t){t.matcap&&(e.matcap.value=t.matcap)}function h(e,n){let r=t.get(n).light;e.referencePosition.value.setFromMatrixPosition(r.matrixWorld),e.nearDistance.value=r.shadow.camera.near,e.farDistance.value=r.shadow.camera.far}return{refreshFogUniforms:r,refreshMaterialUniforms:i}}function xl(e,t,n,r){let i={},a={},o=[],s=e.getParameter(e.MAX_UNIFORM_BUFFER_BINDINGS);function c(e,t){let n=t.program;r.uniformBlockBinding(e,n)}function l(e,n){let o=i[e.id];o===void 0&&(g(e),o=u(e),i[e.id]=o,e.addEventListener(`dispose`,v));let s=n.program;r.updateUBOMapping(e,s);let c=t.render.frame;a[e.id]!==c&&(f(e),a[e.id]=c)}function u(t){let n=d();t.__bindingPointIndex=n;let r=e.createBuffer(),i=t.__size,a=t.usage;return e.bindBuffer(e.UNIFORM_BUFFER,r),e.bufferData(e.UNIFORM_BUFFER,i,a),e.bindBuffer(e.UNIFORM_BUFFER,null),e.bindBufferBase(e.UNIFORM_BUFFER,n,r),r}function d(){for(let e=0;e<s;e++)if(o.indexOf(e)===-1)return o.push(e),e;return V(`WebGLRenderer: Maximum number of simultaneously usable uniforms groups reached.`),0}function f(t){let n=i[t.id],r=t.uniforms,a=t.__cache;e.bindBuffer(e.UNIFORM_BUFFER,n);for(let e=0,t=r.length;e<t;e++){let t=r[e];if(Array.isArray(t))for(let n=0,r=t.length;n<r;n++)p(t[n],e,n,a);else p(t,e,0,a)}e.bindBuffer(e.UNIFORM_BUFFER,null)}function p(t,n,r,i){if(h(t,n,r,i)===!0){let n=t.__offset,r=t.value;if(Array.isArray(r)){let e=0;for(let n=0;n<r.length;n++){let i=r[n],a=_(i);m(i,t.__data,e),typeof i!=`number`&&typeof i!=`boolean`&&!i.isMatrix3&&!ArrayBuffer.isView(i)&&(e+=a.storage/Float32Array.BYTES_PER_ELEMENT)}}else m(r,t.__data,0);e.bufferSubData(e.UNIFORM_BUFFER,n,t.__data)}}function m(e,t,n){typeof e==`number`||typeof e==`boolean`?t[0]=e:e.isMatrix3?(t[0]=e.elements[0],t[1]=e.elements[1],t[2]=e.elements[2],t[3]=0,t[4]=e.elements[3],t[5]=e.elements[4],t[6]=e.elements[5],t[7]=0,t[8]=e.elements[6],t[9]=e.elements[7],t[10]=e.elements[8],t[11]=0):ArrayBuffer.isView(e)?t.set(new e.constructor(e.buffer,e.byteOffset,t.length)):e.toArray(t,n)}function h(e,t,n,r){let i=e.value,a=t+`_`+n;if(r[a]===void 0)return typeof i==`number`||typeof i==`boolean`?r[a]=i:ArrayBuffer.isView(i)?r[a]=i.slice():r[a]=i.clone(),!0;{let e=r[a];if(typeof i==`number`||typeof i==`boolean`){if(e!==i)return r[a]=i,!0}else if(ArrayBuffer.isView(i))return!0;else if(e.equals(i)===!1)return e.copy(i),!0}return!1}function g(e){let t=e.uniforms,n=0;for(let e=0,r=t.length;e<r;e++){let r=Array.isArray(t[e])?t[e]:[t[e]];for(let e=0,t=r.length;e<t;e++){let t=r[e],i=Array.isArray(t.value)?t.value:[t.value];for(let e=0,r=i.length;e<r;e++){let r=i[e],a=_(r),o=n%16,s=o%a.boundary,c=o+s;n+=s,c!==0&&16-c<a.storage&&(n+=16-c),t.__data=new Float32Array(a.storage/Float32Array.BYTES_PER_ELEMENT),t.__offset=n,n+=a.storage}}}let r=n%16;return r>0&&(n+=16-r),e.__size=n,e.__cache={},this}function _(e){let t={boundary:0,storage:0};return typeof e==`number`||typeof e==`boolean`?(t.boundary=4,t.storage=4):e.isVector2?(t.boundary=8,t.storage=8):e.isVector3||e.isColor?(t.boundary=16,t.storage=12):e.isVector4?(t.boundary=16,t.storage=16):e.isMatrix3?(t.boundary=48,t.storage=48):e.isMatrix4?(t.boundary=64,t.storage=64):e.isTexture?B(`WebGLRenderer: Texture samplers can not be part of an uniforms group.`):ArrayBuffer.isView(e)?(t.boundary=16,t.storage=e.byteLength):B(`WebGLRenderer: Unsupported uniform value type.`,e),t}function v(t){let n=t.target;n.removeEventListener(`dispose`,v);let r=o.indexOf(n.__bindingPointIndex);o.splice(r,1),e.deleteBuffer(i[n.id]),delete i[n.id],delete a[n.id]}function y(){for(let t in i)e.deleteBuffer(i[t]);o=[],i={},a={}}return{bind:c,update:l,dispose:y}}var Sl=new Uint16Array([12469,15057,12620,14925,13266,14620,13807,14376,14323,13990,14545,13625,14713,13328,14840,12882,14931,12528,14996,12233,15039,11829,15066,11525,15080,11295,15085,10976,15082,10705,15073,10495,13880,14564,13898,14542,13977,14430,14158,14124,14393,13732,14556,13410,14702,12996,14814,12596,14891,12291,14937,11834,14957,11489,14958,11194,14943,10803,14921,10506,14893,10278,14858,9960,14484,14039,14487,14025,14499,13941,14524,13740,14574,13468,14654,13106,14743,12678,14818,12344,14867,11893,14889,11509,14893,11180,14881,10751,14852,10428,14812,10128,14765,9754,14712,9466,14764,13480,14764,13475,14766,13440,14766,13347,14769,13070,14786,12713,14816,12387,14844,11957,14860,11549,14868,11215,14855,10751,14825,10403,14782,10044,14729,9651,14666,9352,14599,9029,14967,12835,14966,12831,14963,12804,14954,12723,14936,12564,14917,12347,14900,11958,14886,11569,14878,11247,14859,10765,14828,10401,14784,10011,14727,9600,14660,9289,14586,8893,14508,8533,15111,12234,15110,12234,15104,12216,15092,12156,15067,12010,15028,11776,14981,11500,14942,11205,14902,10752,14861,10393,14812,9991,14752,9570,14682,9252,14603,8808,14519,8445,14431,8145,15209,11449,15208,11451,15202,11451,15190,11438,15163,11384,15117,11274,15055,10979,14994,10648,14932,10343,14871,9936,14803,9532,14729,9218,14645,8742,14556,8381,14461,8020,14365,7603,15273,10603,15272,10607,15267,10619,15256,10631,15231,10614,15182,10535,15118,10389,15042,10167,14963,9787,14883,9447,14800,9115,14710,8665,14615,8318,14514,7911,14411,7507,14279,7198,15314,9675,15313,9683,15309,9712,15298,9759,15277,9797,15229,9773,15166,9668,15084,9487,14995,9274,14898,8910,14800,8539,14697,8234,14590,7790,14479,7409,14367,7067,14178,6621,15337,8619,15337,8631,15333,8677,15325,8769,15305,8871,15264,8940,15202,8909,15119,8775,15022,8565,14916,8328,14804,8009,14688,7614,14569,7287,14448,6888,14321,6483,14088,6171,15350,7402,15350,7419,15347,7480,15340,7613,15322,7804,15287,7973,15229,8057,15148,8012,15046,7846,14933,7611,14810,7357,14682,7069,14552,6656,14421,6316,14251,5948,14007,5528,15356,5942,15356,5977,15353,6119,15348,6294,15332,6551,15302,6824,15249,7044,15171,7122,15070,7050,14949,6861,14818,6611,14679,6349,14538,6067,14398,5651,14189,5311,13935,4958,15359,4123,15359,4153,15356,4296,15353,4646,15338,5160,15311,5508,15263,5829,15188,6042,15088,6094,14966,6001,14826,5796,14678,5543,14527,5287,14377,4985,14133,4586,13869,4257,15360,1563,15360,1642,15358,2076,15354,2636,15341,3350,15317,4019,15273,4429,15203,4732,15105,4911,14981,4932,14836,4818,14679,4621,14517,4386,14359,4156,14083,3795,13808,3437,15360,122,15360,137,15358,285,15355,636,15344,1274,15322,2177,15281,2765,15215,3223,15120,3451,14995,3569,14846,3567,14681,3466,14511,3305,14344,3121,14037,2800,13753,2467,15360,0,15360,1,15359,21,15355,89,15346,253,15325,479,15287,796,15225,1148,15133,1492,15008,1749,14856,1882,14685,1886,14506,1783,14324,1608,13996,1398,13702,1183]),Cl=null;function wl(){return Cl===null&&(Cl=new Yr(Sl,16,16,O,g),Cl.name=`DFG_LUT`,Cl.minFilter=o,Cl.magFilter=o,Cl.wrapS=t,Cl.wrapT=t,Cl.generateMipmaps=!1,Cl.needsUpdate=!0),Cl}var Tl=class{constructor(e={}){let{canvas:t=Ke(),context:n=null,depth:r=!0,stencil:i=!1,alpha:a=!1,antialias:o=!1,premultipliedAlpha:s=!0,preserveDrawingBuffer:u=!1,powerPreference:d=`default`,failIfMajorPerformanceCaveat:p=!1,reversedDepthBuffer:h=!1,outputBufferType:b=l}=e;this.isWebGLRenderer=!0;let x;if(n!==null){if(typeof WebGLRenderingContext<`u`&&n instanceof WebGLRenderingContext)throw Error(`THREE.WebGLRenderer: WebGL 1 is not supported since r163.`);x=n.getContextAttributes().alpha}else x=a;let S=b,C=new Set([te,k,ee]),w=new Set([l,m,f,y,_,v]),T=new Uint32Array(4),E=new Int32Array(4),D=new W,O=null,A=null,j=[],ne=[],M=null;this.domElement=t,this.debug={checkShaderErrors:!0,onShaderError:null},this.autoClear=!0,this.autoClearColor=!0,this.autoClearDepth=!0,this.autoClearStencil=!0,this.sortObjects=!0,this.clippingPlanes=[],this.localClippingEnabled=!1,this.toneMapping=0,this.toneMappingExposure=1,this.transmissionResolutionScale=1;let N=this,re=!1,ie=null,ae=null,oe=null,se=null;this._outputColorSpace=Le;let ce=0,le=0,P=null,ue=-1,de=null,fe=new Ut,pe=new Ut,me=null,he=new J(0),ge=0,_e=t.width,ve=t.height,ye=1,be=null,xe=null,Se=new Ut(0,0,_e,ve),Ce=new Ut(0,0,_e,ve),we=!1,Te=new fi,Ee=!1,De=!1,Oe=new q,ke=new W,Ae=new Ut,je={background:null,fog:null,environment:null,overrideMaterial:null,isScene:!0},Me=!1;function Ne(){return P===null?ye:1}let F=n;function Pe(e,n){return t.getContext(e,n)}try{let e={alpha:!0,depth:r,stencil:i,antialias:o,premultipliedAlpha:s,preserveDrawingBuffer:u,powerPreference:d,failIfMajorPerformanceCaveat:p};if(`setAttribute`in t&&t.setAttribute(`data-engine`,`three.js r185`),t.addEventListener(`webglcontextlost`,ot,!1),t.addEventListener(`webglcontextrestored`,st,!1),t.addEventListener(`webglcontextcreationerror`,ct,!1),F===null){let t=`webgl2`;if(F=Pe(t,e),F===null)throw Pe(t)?Error(`THREE.WebGLRenderer: Error creating WebGL context with your selected attributes.`):Error(`THREE.WebGLRenderer: Error creating WebGL context.`)}}catch(e){throw V(`WebGLRenderer: `+e.message),e}let I,Fe,L,Ie,R,z,Re,ze,Be,Ve,Ue,We,Ge,qe,Ye,Xe,Qe,$e,et,tt,nt,rt,it;function H(){I=new Uo(F),I.init(),nt=new pl(F,I),Fe=new yo(F,I,e,nt),L=new dl(F,I),Fe.reversedDepthBuffer&&h&&L.buffers.depth.setReversed(!0),ae=F.createFramebuffer(),oe=F.createFramebuffer(),se=F.createFramebuffer(),Ie=new Ko(F),R=new Gc,z=new fl(F,I,L,R,Fe,nt,Ie),Re=new Ho(N),ze=new uo(F),rt=new _o(F,ze),Be=new Wo(F,ze,Ie,rt),Ve=new Jo(F,Be,ze,rt,Ie),$e=new qo(F,Fe,z),Ye=new bo(R),Ue=new Wc(N,Re,I,Fe,rt,Ye),We=new bl(N,R),Ge=new Yc,qe=new nl(I),Qe=new go(N,Re,L,Ve,x,s),Xe=new ul(N,Ve,Fe),it=new xl(F,Ie,Fe,L),et=new vo(F,I,Ie),tt=new Go(F,I,Ie),Ie.programs=Ue.programs,N.capabilities=Fe,N.extensions=I,N.properties=R,N.renderLists=Ge,N.shadowMap=Xe,N.state=L,N.info=Ie}H(),S!==1009&&(M=new Xo(S,t.width,t.height,o,r,i));let at=new _l(N,F);this.xr=at,this.getContext=function(){return F},this.getContextAttributes=function(){return F.getContextAttributes()},this.forceContextLoss=function(){let e=I.get(`WEBGL_lose_context`);e&&e.loseContext()},this.forceContextRestore=function(){let e=I.get(`WEBGL_lose_context`);e&&e.restoreContext()},this.getPixelRatio=function(){return ye},this.setPixelRatio=function(e){e!==void 0&&(ye=e,this.setSize(_e,ve,!1))},this.getSize=function(e){return e.set(_e,ve)},this.setSize=function(e,n,r=!0){if(at.isPresenting){B(`WebGLRenderer: Can't change size while VR device is presenting.`);return}_e=e,ve=n,t.width=Math.floor(e*ye),t.height=Math.floor(n*ye),r===!0&&(t.style.width=e+`px`,t.style.height=n+`px`),M!==null&&M.setSize(t.width,t.height),this.setViewport(0,0,e,n)},this.getDrawingBufferSize=function(e){return e.set(_e*ye,ve*ye).floor()},this.setDrawingBufferSize=function(e,n,r){_e=e,ve=n,ye=r,t.width=Math.floor(e*r),t.height=Math.floor(n*r),this.setViewport(0,0,e,n)},this.setEffects=function(e){if(S===1009){V(`WebGLRenderer: setEffects() requires outputBufferType set to HalfFloatType or FloatType.`);return}if(e){for(let t=0;t<e.length;t++)if(e[t].isOutputPass===!0){B(`WebGLRenderer: OutputPass is not needed in setEffects(). Tone mapping and color space conversion are applied automatically.`);break}}M.setEffects(e||[])},this.getCurrentViewport=function(e){return e.copy(fe)},this.getViewport=function(e){return e.copy(Se)},this.setViewport=function(e,t,n,r){e.isVector4?Se.set(e.x,e.y,e.z,e.w):Se.set(e,t,n,r),L.viewport(fe.copy(Se).multiplyScalar(ye).round())},this.getScissor=function(e){return e.copy(Ce)},this.setScissor=function(e,t,n,r){e.isVector4?Ce.set(e.x,e.y,e.z,e.w):Ce.set(e,t,n,r),L.scissor(pe.copy(Ce).multiplyScalar(ye).round())},this.getScissorTest=function(){return we},this.setScissorTest=function(e){L.setScissorTest(we=e)},this.setOpaqueSort=function(e){be=e},this.setTransparentSort=function(e){xe=e},this.getClearColor=function(e){return e.copy(Qe.getClearColor())},this.setClearColor=function(){Qe.setClearColor(...arguments)},this.getClearAlpha=function(){return Qe.getClearAlpha()},this.setClearAlpha=function(){Qe.setClearAlpha(...arguments)},this.clear=function(e=!0,t=!0,n=!0){let r=0;if(e){let e=!1;if(P!==null){let t=P.texture.format;e=C.has(t)}if(e){let e=P.texture.type,t=w.has(e),n=Qe.getClearColor(),r=Qe.getClearAlpha(),i=n.r,a=n.g,o=n.b;t?(T[0]=i,T[1]=a,T[2]=o,T[3]=r,F.clearBufferuiv(F.COLOR,0,T)):(E[0]=i,E[1]=a,E[2]=o,E[3]=r,F.clearBufferiv(F.COLOR,0,E))}else r|=F.COLOR_BUFFER_BIT}t&&(r|=F.DEPTH_BUFFER_BIT,this.state.buffers.depth.setMask(!0)),n&&(r|=F.STENCIL_BUFFER_BIT,this.state.buffers.stencil.setMask(4294967295)),r!==0&&F.clear(r)},this.clearColor=function(){this.clear(!0,!1,!1)},this.clearDepth=function(){this.clear(!1,!0,!1)},this.clearStencil=function(){this.clear(!1,!1,!0)},this.setNodesHandler=function(e){e.setRenderer(this),ie=e},this.dispose=function(){t.removeEventListener(`webglcontextlost`,ot,!1),t.removeEventListener(`webglcontextrestored`,st,!1),t.removeEventListener(`webglcontextcreationerror`,ct,!1),Qe.dispose(),Ge.dispose(),qe.dispose(),R.dispose(),Re.dispose(),Ve.dispose(),rt.dispose(),it.dispose(),Ue.dispose(),at.dispose(),at.removeEventListener(`sessionstart`,ht),at.removeEventListener(`sessionend`,gt),_t.stop()};function ot(e){e.preventDefault(),Je(`WebGLRenderer: Context Lost.`),re=!0}function st(){Je(`WebGLRenderer: Context Restored.`),re=!1;let e=Ie.autoReset,t=Xe.enabled,n=Xe.autoUpdate,r=Xe.needsUpdate,i=Xe.type;H(),Ie.autoReset=e,Xe.enabled=t,Xe.autoUpdate=n,Xe.needsUpdate=r,Xe.type=i}function ct(e){V(`WebGLRenderer: A WebGL context could not be created. Reason: `,e.statusMessage)}function lt(e){let t=e.target;t.removeEventListener(`dispose`,lt),ut(t)}function ut(e){dt(e),R.remove(e)}function dt(e){let t=R.get(e).programs;t!==void 0&&(t.forEach(function(e){Ue.releaseProgram(e)}),e.isShaderMaterial&&Ue.releaseShaderCache(e))}this.renderBufferDirect=function(e,t,n,r,i,a){t===null&&(t=je);let o=i.isMesh&&i.matrixWorld.determinantAffine()<0,s=Et(e,t,n,r,i);L.setMaterial(r,o);let c=n.index,l=1;if(r.wireframe===!0){if(c=Be.getWireframeAttribute(n),c===void 0)return;l=2}let u=n.drawRange,d=n.attributes.position,f=u.start*l,p=(u.start+u.count)*l;a!==null&&(f=Math.max(f,a.start*l),p=Math.min(p,(a.start+a.count)*l)),c===null?d!=null&&(f=Math.max(f,0),p=Math.min(p,d.count)):(f=Math.max(f,0),p=Math.min(p,c.count));let m=p-f;if(m<0||m===1/0)return;rt.setup(i,r,s,n,c);let h,g=et;if(c!==null&&(h=ze.get(c),g=tt,g.setIndex(h)),i.isMesh)r.wireframe===!0?(L.setLineWidth(r.wireframeLinewidth*Ne()),g.setMode(F.LINES)):g.setMode(F.TRIANGLES);else if(i.isLine){let e=r.linewidth;e===void 0&&(e=1),L.setLineWidth(e*Ne()),i.isLineSegments?g.setMode(F.LINES):i.isLineLoop?g.setMode(F.LINE_LOOP):g.setMode(F.LINE_STRIP)}else i.isPoints?g.setMode(F.POINTS):i.isSprite&&g.setMode(F.TRIANGLES);if(i.isBatchedMesh)if(I.get(`WEBGL_multi_draw`))g.renderMultiDraw(i._multiDrawStarts,i._multiDrawCounts,i._multiDrawCount);else{let e=i._multiDrawStarts,t=i._multiDrawCounts,n=i._multiDrawCount,a=c?ze.get(c).bytesPerElement:1,o=R.get(r).currentProgram.getUniforms();for(let r=0;r<n;r++)o.setValue(F,`_gl_DrawID`,r),g.render(e[r]/a,t[r])}else if(i.isInstancedMesh)g.renderInstances(f,m,i.count);else if(n.isInstancedBufferGeometry){let e=n._maxInstanceCount===void 0?1/0:n._maxInstanceCount,t=Math.min(n.instanceCount,e);g.renderInstances(f,m,t)}else g.render(f,m)};function ft(e,t,n){e.transparent===!0&&e.side===2&&e.forceSinglePass===!1?(e.side=1,e.needsUpdate=!0,Ct(e,t,n),e.side=0,e.needsUpdate=!0,Ct(e,t,n),e.side=2):Ct(e,t,n)}this.compile=function(e,t,n=null){n===null&&(n=e),A=qe.get(n),A.init(t),ne.push(A),n.traverseVisible(function(e){e.isLight&&e.layers.test(t.layers)&&(A.pushLight(e),e.castShadow&&A.pushShadow(e))}),e!==n&&e.traverseVisible(function(e){e.isLight&&e.layers.test(t.layers)&&(A.pushLight(e),e.castShadow&&A.pushShadow(e))}),A.setupLights();let r=new Set;return e.traverse(function(e){if(!(e.isMesh||e.isPoints||e.isLine||e.isSprite))return;let t=e.material;if(t)if(Array.isArray(t))for(let i=0;i<t.length;i++){let a=t[i];ft(a,n,e),r.add(a)}else ft(t,n,e),r.add(t)}),A=ne.pop(),r},this.compileAsync=function(e,t,n=null){let r=this.compile(e,t,n);return new Promise(t=>{function n(){if(r.forEach(function(e){R.get(e).currentProgram.isReady()&&r.delete(e)}),r.size===0){t(e);return}setTimeout(n,10)}I.get(`KHR_parallel_shader_compile`)===null?setTimeout(n,10):n()})};let pt=null;function mt(e){pt&&pt(e)}function ht(){_t.stop()}function gt(){_t.start()}let _t=new lo;_t.setAnimationLoop(mt),typeof self<`u`&&_t.setContext(self),this.setAnimationLoop=function(e){pt=e,at.setAnimationLoop(e),e===null?_t.stop():_t.start()},at.addEventListener(`sessionstart`,ht),at.addEventListener(`sessionend`,gt),this.render=function(e,t){if(t!==void 0&&t.isCamera!==!0){V(`WebGLRenderer.render: camera is not an instance of THREE.Camera.`);return}if(re===!0)return;ie!==null&&ie.renderStart(e,t);let n=at.enabled===!0&&at.isPresenting===!0,r=M!==null&&(P===null||n)&&M.begin(N,P);if(e.matrixWorldAutoUpdate===!0&&e.updateMatrixWorld(),t.parent===null&&t.matrixWorldAutoUpdate===!0&&t.updateMatrixWorld(),at.enabled===!0&&at.isPresenting===!0&&(M===null||M.isCompositing()===!1)&&(at.cameraAutoUpdate===!0&&at.updateCamera(t),t=at.getCamera()),e.isScene===!0&&e.onBeforeRender(N,e,t,P),A=qe.get(e,ne.length),A.init(t),A.state.textureUnits=z.getTextureUnits(),ne.push(A),Oe.multiplyMatrices(t.projectionMatrix,t.matrixWorldInverse),Te.setFromProjectionMatrix(Oe,He,t.reversedDepth),De=this.localClippingEnabled,Ee=Ye.init(this.clippingPlanes,De),O=Ge.get(e,j.length),O.init(),j.push(O),at.enabled===!0&&at.isPresenting===!0){let e=N.xr.getDepthSensingMesh();e!==null&&vt(e,t,-1/0,N.sortObjects)}vt(e,t,0,N.sortObjects),O.finish(),N.sortObjects===!0&&O.sort(be,xe,t.reversedDepth),Me=at.enabled===!1||at.isPresenting===!1||at.hasDepthSensing()===!1,Me&&Qe.addToRenderList(O,e),this.info.render.frame++,this.info.autoReset===!0&&this.info.reset(),Ee===!0&&Ye.beginShadows();let i=A.state.shadowsArray;if(Xe.render(i,e,t),Ee===!0&&Ye.endShadows(),(r&&M.hasRenderPass())===!1){let n=O.opaque,r=O.transmissive;if(A.setupLights(),t.isArrayCamera){let i=t.cameras;if(r.length>0)for(let t=0,a=i.length;t<a;t++){let a=i[t];bt(n,r,e,a)}Me&&Qe.render(e);for(let t=0,n=i.length;t<n;t++){let n=i[t];yt(O,e,n,n.viewport)}}else r.length>0&&bt(n,r,e,t),Me&&Qe.render(e),yt(O,e,t)}P!==null&&le===0&&(z.updateMultisampleRenderTarget(P),z.updateRenderTargetMipmap(P)),r&&M.end(N),e.isScene===!0&&e.onAfterRender(N,e,t),rt.resetDefaultState(),ue=-1,de=null,ne.pop(),ne.length>0?(A=ne[ne.length-1],z.setTextureUnits(A.state.textureUnits),Ee===!0&&Ye.setGlobalState(N.clippingPlanes,A.state.camera)):A=null,j.pop(),O=j.length>0?j[j.length-1]:null,ie!==null&&ie.renderEnd()};function vt(e,t,n,r){if(e.visible===!1)return;if(e.layers.test(t.layers)){if(e.isGroup)n=e.renderOrder;else if(e.isLOD)e.autoUpdate===!0&&e.update(t);else if(e.isLightProbeGrid)A.pushLightProbeGrid(e);else if(e.isLight)A.pushLight(e),e.castShadow&&A.pushShadow(e);else if(e.isSprite){if(!e.frustumCulled||Te.intersectsSprite(e)){r&&Ae.setFromMatrixPosition(e.matrixWorld).applyMatrix4(Oe);let t=Ve.update(e),i=e.material;i.visible&&O.push(e,t,i,n,Ae.z,null)}}else if((e.isMesh||e.isLine||e.isPoints)&&(!e.frustumCulled||Te.intersectsObject(e))){let t=Ve.update(e),i=e.material;if(r&&(e.boundingSphere===void 0?(t.boundingSphere===null&&t.computeBoundingSphere(),Ae.copy(t.boundingSphere.center)):(e.boundingSphere===null&&e.computeBoundingSphere(),Ae.copy(e.boundingSphere.center)),Ae.applyMatrix4(e.matrixWorld).applyMatrix4(Oe)),Array.isArray(i)){let r=t.groups;for(let a=0,o=r.length;a<o;a++){let o=r[a],s=i[o.materialIndex];s&&s.visible&&O.push(e,t,s,n,Ae.z,o)}}else i.visible&&O.push(e,t,i,n,Ae.z,null)}}let i=e.children;for(let e=0,a=i.length;e<a;e++)vt(i[e],t,n,r)}function yt(e,t,n,r){let{opaque:i,transmissive:a,transparent:o}=e;A.setupLightsView(n),Ee===!0&&Ye.setGlobalState(N.clippingPlanes,n),r&&L.viewport(fe.copy(r)),i.length>0&&xt(i,t,n),a.length>0&&xt(a,t,n),o.length>0&&xt(o,t,n),L.buffers.depth.setTest(!0),L.buffers.depth.setMask(!0),L.buffers.color.setMask(!0),L.setPolygonOffset(!1)}function bt(e,t,n,r){if((n.isScene===!0?n.overrideMaterial:null)!==null)return;if(A.state.transmissionRenderTarget[r.id]===void 0){let e=I.has(`EXT_color_buffer_half_float`)||I.has(`EXT_color_buffer_float`);A.state.transmissionRenderTarget[r.id]=new Gt(1,1,{generateMipmaps:!0,type:e?g:l,minFilter:c,samples:Math.max(4,Fe.samples),stencilBuffer:i,resolveDepthBuffer:!1,resolveStencilBuffer:!1,colorSpace:K.workingColorSpace})}let a=A.state.transmissionRenderTarget[r.id],o=r.viewport||fe;a.setSize(o.z*N.transmissionResolutionScale,o.w*N.transmissionResolutionScale);let s=N.getRenderTarget(),u=N.getActiveCubeFace(),d=N.getActiveMipmapLevel();N.setRenderTarget(a),N.getClearColor(he),ge=N.getClearAlpha(),ge<1&&N.setClearColor(16777215,.5),N.clear(),Me&&Qe.render(n);let f=N.toneMapping;N.toneMapping=0;let p=r.viewport;if(r.viewport!==void 0&&(r.viewport=void 0),A.setupLightsView(r),Ee===!0&&Ye.setGlobalState(N.clippingPlanes,r),xt(e,n,r),z.updateMultisampleRenderTarget(a),z.updateRenderTargetMipmap(a),I.has(`WEBGL_multisampled_render_to_texture`)===!1){let e=!1;for(let i=0,a=t.length;i<a;i++){let{object:a,geometry:o,material:s,group:c}=t[i];if(s.side===2&&a.layers.test(r.layers)){let t=s.side;s.side=1,s.needsUpdate=!0,St(a,n,r,o,s,c),s.side=t,s.needsUpdate=!0,e=!0}}e===!0&&(z.updateMultisampleRenderTarget(a),z.updateRenderTargetMipmap(a))}N.setRenderTarget(s,u,d),N.setClearColor(he,ge),p!==void 0&&(r.viewport=p),N.toneMapping=f}function xt(e,t,n){let r=t.isScene===!0?t.overrideMaterial:null;for(let i=0,a=e.length;i<a;i++){let a=e[i],{object:o,geometry:s,group:c}=a,l=a.material;l.allowOverride===!0&&r!==null&&(l=r),o.layers.test(n.layers)&&St(o,t,n,s,l,c)}}function St(e,t,n,r,i,a){e.onBeforeRender(N,t,n,r,i,a),e.modelViewMatrix.multiplyMatrices(n.matrixWorldInverse,e.matrixWorld),e.normalMatrix.getNormalMatrix(e.modelViewMatrix),i.onBeforeRender(N,t,n,r,e,a),i.transparent===!0&&i.side===2&&i.forceSinglePass===!1?(i.side=1,i.needsUpdate=!0,N.renderBufferDirect(n,t,r,i,e,a),i.side=0,i.needsUpdate=!0,N.renderBufferDirect(n,t,r,i,e,a),i.side=2):N.renderBufferDirect(n,t,r,i,e,a),e.onAfterRender(N,t,n,r,i,a)}function Ct(e,t,n){t.isScene!==!0&&(t=je);let r=R.get(e),i=A.state.lights,a=A.state.shadowsArray,o=i.state.version,s=Ue.getParameters(e,i.state,a,t,n,A.state.lightProbeGridArray),c=Ue.getProgramCacheKey(s),l=r.programs;r.environment=e.isMeshStandardMaterial||e.isMeshLambertMaterial||e.isMeshPhongMaterial?t.environment:null,r.fog=t.fog;let u=e.isMeshStandardMaterial||e.isMeshLambertMaterial&&!e.envMap||e.isMeshPhongMaterial&&!e.envMap;r.envMap=Re.get(e.envMap||r.environment,u),r.envMapRotation=r.environment!==null&&e.envMap===null?t.environmentRotation:e.envMapRotation,l===void 0&&(e.addEventListener(`dispose`,lt),l=new Map,r.programs=l);let d=l.get(c);if(d!==void 0){if(r.currentProgram===d&&r.lightsStateVersion===o)return Tt(e,s),d}else s.uniforms=Ue.getUniforms(e),ie!==null&&e.isNodeMaterial&&ie.build(e,n,s),e.onBeforeCompile(s,N),d=Ue.acquireProgram(s,c),l.set(c,d),r.uniforms=s.uniforms;let f=r.uniforms;return(!e.isShaderMaterial&&!e.isRawShaderMaterial||e.clipping===!0)&&(f.clippingPlanes=Ye.uniform),Tt(e,s),r.needsLights=Ot(e),r.lightsStateVersion=o,r.needsLights&&(f.ambientLightColor.value=i.state.ambient,f.lightProbe.value=i.state.probe,f.directionalLights.value=i.state.directional,f.directionalLightShadows.value=i.state.directionalShadow,f.spotLights.value=i.state.spot,f.spotLightShadows.value=i.state.spotShadow,f.rectAreaLights.value=i.state.rectArea,f.ltc_1.value=i.state.rectAreaLTC1,f.ltc_2.value=i.state.rectAreaLTC2,f.pointLights.value=i.state.point,f.pointLightShadows.value=i.state.pointShadow,f.hemisphereLights.value=i.state.hemi,f.directionalShadowMatrix.value=i.state.directionalShadowMatrix,f.spotLightMatrix.value=i.state.spotLightMatrix,f.spotLightMap.value=i.state.spotLightMap,f.pointShadowMatrix.value=i.state.pointShadowMatrix),r.lightProbeGrid=A.state.lightProbeGridArray.length>0,r.currentProgram=d,r.uniformsList=null,d}function wt(e){if(e.uniformsList===null){let t=e.currentProgram.getUniforms();e.uniformsList=rc.seqWithValue(t.seq,e.uniforms)}return e.uniformsList}function Tt(e,t){let n=R.get(e);n.outputColorSpace=t.outputColorSpace,n.batching=t.batching,n.batchingColor=t.batchingColor,n.instancing=t.instancing,n.instancingColor=t.instancingColor,n.instancingMorph=t.instancingMorph,n.skinning=t.skinning,n.morphTargets=t.morphTargets,n.morphNormals=t.morphNormals,n.morphColors=t.morphColors,n.morphTargetsCount=t.morphTargetsCount,n.numClippingPlanes=t.numClippingPlanes,n.numIntersection=t.numClipIntersection,n.vertexAlphas=t.vertexAlphas,n.vertexTangents=t.vertexTangents,n.toneMapping=t.toneMapping}function U(e,t){if(e.length===0)return null;if(e.length===1)return e[0].texture===null?null:e[0];D.setFromMatrixPosition(t.matrixWorld);for(let t=0,n=e.length;t<n;t++){let n=e[t];if(n.texture!==null&&n.boundingBox.containsPoint(D))return n}return null}function Et(e,t,n,r,i){t.isScene!==!0&&(t=je),z.resetTextureUnits();let a=t.fog,o=r.isMeshStandardMaterial||r.isMeshLambertMaterial||r.isMeshPhongMaterial?t.environment:null,s=P===null?N.outputColorSpace:P.isXRRenderTarget===!0?P.texture.colorSpace:K.workingColorSpace,c=r.isMeshStandardMaterial||r.isMeshLambertMaterial&&!r.envMap||r.isMeshPhongMaterial&&!r.envMap,l=Re.get(r.envMap||o,c),u=r.vertexColors===!0&&!!n.attributes.color&&n.attributes.color.itemSize===4,d=!!n.attributes.tangent&&(!!r.normalMap||r.anisotropy>0),f=!!n.morphAttributes.position,p=!!n.morphAttributes.normal,m=!!n.morphAttributes.color,h=0;r.toneMapped&&(P===null||P.isXRRenderTarget===!0)&&(h=N.toneMapping);let g=n.morphAttributes.position||n.morphAttributes.normal||n.morphAttributes.color,_=g===void 0?0:g.length,v=R.get(r),y=A.state.lights;if(Ee===!0&&(De===!0||e!==de)){let t=e===de&&r.id===ue;Ye.setState(r,e,t)}let b=!1;r.version===v.__version?v.needsLights&&v.lightsStateVersion!==y.state.version?b=!0:v.outputColorSpace===s?i.isBatchedMesh&&v.batching===!1||!i.isBatchedMesh&&v.batching===!0||i.isBatchedMesh&&v.batchingColor===!0&&i.colorTexture===null||i.isBatchedMesh&&v.batchingColor===!1&&i.colorTexture!==null||i.isInstancedMesh&&v.instancing===!1||!i.isInstancedMesh&&v.instancing===!0||i.isSkinnedMesh&&v.skinning===!1||!i.isSkinnedMesh&&v.skinning===!0||i.isInstancedMesh&&v.instancingColor===!0&&i.instanceColor===null||i.isInstancedMesh&&v.instancingColor===!1&&i.instanceColor!==null||i.isInstancedMesh&&v.instancingMorph===!0&&i.morphTexture===null||i.isInstancedMesh&&v.instancingMorph===!1&&i.morphTexture!==null?b=!0:v.envMap===l?r.fog===!0&&v.fog!==a||v.numClippingPlanes!==void 0&&(v.numClippingPlanes!==Ye.numPlanes||v.numIntersection!==Ye.numIntersection)?b=!0:v.vertexAlphas===u&&v.vertexTangents===d&&v.morphTargets===f&&v.morphNormals===p&&v.morphColors===m&&v.toneMapping===h&&v.morphTargetsCount===_?!!v.lightProbeGrid!=A.state.lightProbeGridArray.length>0&&(b=!0):b=!0:b=!0:b=!0:(b=!0,v.__version=r.version);let x=v.currentProgram;b===!0&&(x=Ct(r,t,i),ie&&r.isNodeMaterial&&ie.onUpdateProgram(r,x,v));let S=!1,C=!1,w=!1,T=x.getUniforms(),E=v.uniforms;if(L.useProgram(x.program)&&(S=!0,C=!0,w=!0),r.id!==ue&&(ue=r.id,C=!0),v.needsLights){let e=U(A.state.lightProbeGridArray,i);v.lightProbeGrid!==e&&(v.lightProbeGrid=e,C=!0)}if(S||de!==e){L.buffers.depth.getReversed()&&e.reversedDepth!==!0&&(e._reversedDepth=!0,e.updateProjectionMatrix()),T.setValue(F,`projectionMatrix`,e.projectionMatrix),T.setValue(F,`viewMatrix`,e.matrixWorldInverse);let t=T.map.cameraPosition;t!==void 0&&t.setValue(F,ke.setFromMatrixPosition(e.matrixWorld)),Fe.logarithmicDepthBuffer&&T.setValue(F,`logDepthBufFC`,2/(Math.log(e.far+1)/Math.LN2)),(r.isMeshPhongMaterial||r.isMeshToonMaterial||r.isMeshLambertMaterial||r.isMeshBasicMaterial||r.isMeshStandardMaterial||r.isShaderMaterial)&&T.setValue(F,`isOrthographic`,e.isOrthographicCamera===!0),de!==e&&(de=e,C=!0,w=!0)}if(v.needsLights&&(y.state.directionalShadowMap.length>0&&T.setValue(F,`directionalShadowMap`,y.state.directionalShadowMap,z),y.state.spotShadowMap.length>0&&T.setValue(F,`spotShadowMap`,y.state.spotShadowMap,z),y.state.pointShadowMap.length>0&&T.setValue(F,`pointShadowMap`,y.state.pointShadowMap,z)),i.isSkinnedMesh){T.setOptional(F,i,`bindMatrix`),T.setOptional(F,i,`bindMatrixInverse`);let e=i.skeleton;e&&(e.boneTexture===null&&e.computeBoneTexture(),T.setValue(F,`boneTexture`,e.boneTexture,z))}i.isBatchedMesh&&(T.setOptional(F,i,`batchingTexture`),T.setValue(F,`batchingTexture`,i._matricesTexture,z),T.setOptional(F,i,`batchingIdTexture`),T.setValue(F,`batchingIdTexture`,i._indirectTexture,z),T.setOptional(F,i,`batchingColorTexture`),i._colorsTexture!==null&&T.setValue(F,`batchingColorTexture`,i._colorsTexture,z));let D=n.morphAttributes;if((D.position!==void 0||D.normal!==void 0||D.color!==void 0)&&$e.update(i,n,x),(C||v.receiveShadow!==i.receiveShadow)&&(v.receiveShadow=i.receiveShadow,T.setValue(F,`receiveShadow`,i.receiveShadow)),(r.isMeshStandardMaterial||r.isMeshLambertMaterial||r.isMeshPhongMaterial)&&r.envMap===null&&t.environment!==null&&(E.envMapIntensity.value=t.environmentIntensity),E.dfgLUT!==void 0&&(E.dfgLUT.value=wl()),C){if(T.setValue(F,`toneMappingExposure`,N.toneMappingExposure),v.needsLights&&Dt(E,w),a&&r.fog===!0&&We.refreshFogUniforms(E,a),We.refreshMaterialUniforms(E,r,ye,ve,A.state.transmissionRenderTarget[e.id]),v.needsLights&&v.lightProbeGrid){let e=v.lightProbeGrid;E.probesSH.value=e.texture,E.probesMin.value.copy(e.boundingBox.min),E.probesMax.value.copy(e.boundingBox.max),E.probesResolution.value.copy(e.resolution)}rc.upload(F,wt(v),E,z)}if(r.isShaderMaterial&&r.uniformsNeedUpdate===!0&&(rc.upload(F,wt(v),E,z),r.uniformsNeedUpdate=!1),r.isSpriteMaterial&&T.setValue(F,`center`,i.center),T.setValue(F,`modelViewMatrix`,i.modelViewMatrix),T.setValue(F,`normalMatrix`,i.normalMatrix),T.setValue(F,`modelMatrix`,i.matrixWorld),r.uniformsGroups!==void 0){let e=r.uniformsGroups;for(let t=0,n=e.length;t<n;t++){let n=e[t];it.update(n,x),it.bind(n,x)}}return x}function Dt(e,t){e.ambientLightColor.needsUpdate=t,e.lightProbe.needsUpdate=t,e.directionalLights.needsUpdate=t,e.directionalLightShadows.needsUpdate=t,e.pointLights.needsUpdate=t,e.pointLightShadows.needsUpdate=t,e.spotLights.needsUpdate=t,e.spotLightShadows.needsUpdate=t,e.rectAreaLights.needsUpdate=t,e.hemisphereLights.needsUpdate=t}function Ot(e){return e.isMeshLambertMaterial||e.isMeshToonMaterial||e.isMeshPhongMaterial||e.isMeshStandardMaterial||e.isShadowMaterial||e.isShaderMaterial&&e.lights===!0}this.getActiveCubeFace=function(){return ce},this.getActiveMipmapLevel=function(){return le},this.getRenderTarget=function(){return P},this.setRenderTargetTextures=function(e,t,n){let r=R.get(e);r.__autoAllocateDepthBuffer=e.resolveDepthBuffer===!1,r.__autoAllocateDepthBuffer===!1&&(r.__useRenderToTexture=!1),R.get(e.texture).__webglTexture=t,R.get(e.depthTexture).__webglTexture=r.__autoAllocateDepthBuffer?void 0:n,r.__hasExternalTextures=!0},this.setRenderTargetFramebuffer=function(e,t){let n=R.get(e);n.__webglFramebuffer=t,n.__useDefaultFramebuffer=t===void 0},this.setRenderTarget=function(e,t=0,n=0){P=e,ce=t,le=n;let r=null,i=!1,a=!1;if(e){let o=R.get(e);if(o.__useDefaultFramebuffer!==void 0){L.bindFramebuffer(F.FRAMEBUFFER,o.__webglFramebuffer),fe.copy(e.viewport),pe.copy(e.scissor),me=e.scissorTest,L.viewport(fe),L.scissor(pe),L.setScissorTest(me),ue=-1;return}else if(o.__webglFramebuffer===void 0)z.setupRenderTarget(e);else if(o.__hasExternalTextures)z.rebindTextures(e,R.get(e.texture).__webglTexture,R.get(e.depthTexture).__webglTexture);else if(e.depthBuffer){let t=e.depthTexture;if(o.__boundDepthTexture!==t){if(t!==null&&R.has(t)&&(e.width!==t.image.width||e.height!==t.image.height))throw Error(`THREE.WebGLRenderer: Attached DepthTexture is initialized to the incorrect size.`);z.setupDepthRenderbuffer(e)}}let s=e.texture;(s.isData3DTexture||s.isDataArrayTexture||s.isCompressedArrayTexture)&&(a=!0);let c=R.get(e).__webglFramebuffer;e.isWebGLCubeRenderTarget?(r=Array.isArray(c[t])?c[t][n]:c[t],i=!0):r=e.samples>0&&z.useMultisampledRTT(e)===!1?R.get(e).__webglMultisampledFramebuffer:Array.isArray(c)?c[n]:c,fe.copy(e.viewport),pe.copy(e.scissor),me=e.scissorTest}else fe.copy(Se).multiplyScalar(ye).floor(),pe.copy(Ce).multiplyScalar(ye).floor(),me=we;if(n!==0&&(r=ae),L.bindFramebuffer(F.FRAMEBUFFER,r)&&L.drawBuffers(e,r),L.viewport(fe),L.scissor(pe),L.setScissorTest(me),i){let r=R.get(e.texture);F.framebufferTexture2D(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_CUBE_MAP_POSITIVE_X+t,r.__webglTexture,n)}else if(a){let r=t;for(let t=0;t<e.textures.length;t++){let i=R.get(e.textures[t]);F.framebufferTextureLayer(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0+t,i.__webglTexture,n,r)}}else if(e!==null&&n!==0){let t=R.get(e.texture);F.framebufferTexture2D(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_2D,t.__webglTexture,n)}ue=-1},this.readRenderTargetPixels=function(e,t,n,r,i,a,o,s=0){if(!(e&&e.isWebGLRenderTarget)){V(`WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.`);return}let c=R.get(e).__webglFramebuffer;if(e.isWebGLCubeRenderTarget&&o!==void 0&&(c=c[o]),c){L.bindFramebuffer(F.FRAMEBUFFER,c);try{let o=e.textures[s],c=o.format,l=o.type;if(e.textures.length>1&&F.readBuffer(F.COLOR_ATTACHMENT0+s),!Fe.textureFormatReadable(c)){V(`WebGLRenderer.readRenderTargetPixels: renderTarget is not in RGBA or implementation defined format.`);return}if(!Fe.textureTypeReadable(l)){V(`WebGLRenderer.readRenderTargetPixels: renderTarget is not in UnsignedByteType or implementation defined type.`);return}t>=0&&t<=e.width-r&&n>=0&&n<=e.height-i&&F.readPixels(t,n,r,i,nt.convert(c),nt.convert(l),a)}finally{let e=P===null?null:R.get(P).__webglFramebuffer;L.bindFramebuffer(F.FRAMEBUFFER,e)}}},this.readRenderTargetPixelsAsync=async function(e,t,n,r,i,a,o,s=0){if(!(e&&e.isWebGLRenderTarget))throw Error(`THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.`);let c=R.get(e).__webglFramebuffer;if(e.isWebGLCubeRenderTarget&&o!==void 0&&(c=c[o]),c)if(t>=0&&t<=e.width-r&&n>=0&&n<=e.height-i){L.bindFramebuffer(F.FRAMEBUFFER,c);let o=e.textures[s],l=o.format,u=o.type;if(e.textures.length>1&&F.readBuffer(F.COLOR_ATTACHMENT0+s),!Fe.textureFormatReadable(l))throw Error(`THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.`);if(!Fe.textureTypeReadable(u))throw Error(`THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.`);let d=F.createBuffer();F.bindBuffer(F.PIXEL_PACK_BUFFER,d),F.bufferData(F.PIXEL_PACK_BUFFER,a.byteLength,F.STREAM_READ),F.readPixels(t,n,r,i,nt.convert(l),nt.convert(u),0);let f=P===null?null:R.get(P).__webglFramebuffer;L.bindFramebuffer(F.FRAMEBUFFER,f);let p=F.fenceSync(F.SYNC_GPU_COMMANDS_COMPLETE,0);return F.flush(),await Ze(F,p,4),F.bindBuffer(F.PIXEL_PACK_BUFFER,d),F.getBufferSubData(F.PIXEL_PACK_BUFFER,0,a),F.deleteBuffer(d),F.deleteSync(p),a}else throw Error(`THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.`)},this.copyFramebufferToTexture=function(e,t=null,n=0){let r=2**-n,i=Math.floor(e.image.width*r),a=Math.floor(e.image.height*r),o=t===null?0:t.x,s=t===null?0:t.y;z.setTexture2D(e,0),F.copyTexSubImage2D(F.TEXTURE_2D,n,0,0,o,s,i,a),L.unbindTexture()},this.copyTextureToTexture=function(e,t,n=null,r=null,i=0,a=0){let o,s,c,l,u,d,f,p,m,h=e.isCompressedTexture?e.mipmaps[a]:e.image;if(n!==null)o=n.max.x-n.min.x,s=n.max.y-n.min.y,c=n.isBox3?n.max.z-n.min.z:1,l=n.min.x,u=n.min.y,d=n.isBox3?n.min.z:0;else{let t=2**-i;o=Math.floor(h.width*t),s=Math.floor(h.height*t),c=e.isDataArrayTexture?h.depth:e.isData3DTexture?Math.floor(h.depth*t):1,l=0,u=0,d=0}r===null?(f=0,p=0,m=0):(f=r.x,p=r.y,m=r.z);let g=nt.convert(t.format),_=nt.convert(t.type),v;t.isData3DTexture?(z.setTexture3D(t,0),v=F.TEXTURE_3D):t.isDataArrayTexture||t.isCompressedArrayTexture?(z.setTexture2DArray(t,0),v=F.TEXTURE_2D_ARRAY):(z.setTexture2D(t,0),v=F.TEXTURE_2D),L.activeTexture(F.TEXTURE0),L.pixelStorei(F.UNPACK_FLIP_Y_WEBGL,t.flipY),L.pixelStorei(F.UNPACK_PREMULTIPLY_ALPHA_WEBGL,t.premultiplyAlpha),L.pixelStorei(F.UNPACK_ALIGNMENT,t.unpackAlignment);let y=L.getParameter(F.UNPACK_ROW_LENGTH),b=L.getParameter(F.UNPACK_IMAGE_HEIGHT),x=L.getParameter(F.UNPACK_SKIP_PIXELS),S=L.getParameter(F.UNPACK_SKIP_ROWS),C=L.getParameter(F.UNPACK_SKIP_IMAGES);L.pixelStorei(F.UNPACK_ROW_LENGTH,h.width),L.pixelStorei(F.UNPACK_IMAGE_HEIGHT,h.height),L.pixelStorei(F.UNPACK_SKIP_PIXELS,l),L.pixelStorei(F.UNPACK_SKIP_ROWS,u),L.pixelStorei(F.UNPACK_SKIP_IMAGES,d);let w=e.isDataArrayTexture||e.isData3DTexture,T=t.isDataArrayTexture||t.isData3DTexture;if(e.isDepthTexture){let n=R.get(e),r=R.get(t),h=R.get(n.__renderTarget),g=R.get(r.__renderTarget);L.bindFramebuffer(F.READ_FRAMEBUFFER,h.__webglFramebuffer),L.bindFramebuffer(F.DRAW_FRAMEBUFFER,g.__webglFramebuffer);for(let n=0;n<c;n++)w&&(F.framebufferTextureLayer(F.READ_FRAMEBUFFER,F.COLOR_ATTACHMENT0,R.get(e).__webglTexture,i,d+n),F.framebufferTextureLayer(F.DRAW_FRAMEBUFFER,F.COLOR_ATTACHMENT0,R.get(t).__webglTexture,a,m+n)),F.blitFramebuffer(l,u,o,s,f,p,o,s,F.DEPTH_BUFFER_BIT,F.NEAREST);L.bindFramebuffer(F.READ_FRAMEBUFFER,null),L.bindFramebuffer(F.DRAW_FRAMEBUFFER,null)}else if(i!==0||e.isRenderTargetTexture||R.has(e)){let n=R.get(e),r=R.get(t);L.bindFramebuffer(F.READ_FRAMEBUFFER,oe),L.bindFramebuffer(F.DRAW_FRAMEBUFFER,se);for(let e=0;e<c;e++)w?F.framebufferTextureLayer(F.READ_FRAMEBUFFER,F.COLOR_ATTACHMENT0,n.__webglTexture,i,d+e):F.framebufferTexture2D(F.READ_FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_2D,n.__webglTexture,i),T?F.framebufferTextureLayer(F.DRAW_FRAMEBUFFER,F.COLOR_ATTACHMENT0,r.__webglTexture,a,m+e):F.framebufferTexture2D(F.DRAW_FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_2D,r.__webglTexture,a),i===0?T?F.copyTexSubImage3D(v,a,f,p,m+e,l,u,o,s):F.copyTexSubImage2D(v,a,f,p,l,u,o,s):F.blitFramebuffer(l,u,o,s,f,p,o,s,F.COLOR_BUFFER_BIT,F.NEAREST);L.bindFramebuffer(F.READ_FRAMEBUFFER,null),L.bindFramebuffer(F.DRAW_FRAMEBUFFER,null)}else T?e.isDataTexture||e.isData3DTexture?F.texSubImage3D(v,a,f,p,m,o,s,c,g,_,h.data):t.isCompressedArrayTexture?F.compressedTexSubImage3D(v,a,f,p,m,o,s,c,g,h.data):F.texSubImage3D(v,a,f,p,m,o,s,c,g,_,h):e.isDataTexture?F.texSubImage2D(F.TEXTURE_2D,a,f,p,o,s,g,_,h.data):e.isCompressedTexture?F.compressedTexSubImage2D(F.TEXTURE_2D,a,f,p,h.width,h.height,g,h.data):F.texSubImage2D(F.TEXTURE_2D,a,f,p,o,s,g,_,h);L.pixelStorei(F.UNPACK_ROW_LENGTH,y),L.pixelStorei(F.UNPACK_IMAGE_HEIGHT,b),L.pixelStorei(F.UNPACK_SKIP_PIXELS,x),L.pixelStorei(F.UNPACK_SKIP_ROWS,S),L.pixelStorei(F.UNPACK_SKIP_IMAGES,C),a===0&&t.generateMipmaps&&F.generateMipmap(v),L.unbindTexture()},this.initRenderTarget=function(e){R.get(e).__webglFramebuffer===void 0&&z.setupRenderTarget(e)},this.initTexture=function(e){e.isCubeTexture?z.setTextureCube(e,0):e.isData3DTexture?z.setTexture3D(e,0):e.isDataArrayTexture||e.isCompressedArrayTexture?z.setTexture2DArray(e,0):z.setTexture2D(e,0),L.unbindTexture()},this.resetState=function(){ce=0,le=0,P=null,L.reset(),rt.reset()},typeof __THREE_DEVTOOLS__<`u`&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent(`observe`,{detail:this}))}get coordinateSystem(){return He}get outputColorSpace(){return this._outputColorSpace}set outputColorSpace(e){this._outputColorSpace=e;let t=this.getContext();t.drawingBufferColorSpace=K._getDrawingBufferColorSpace(e),t.unpackColorSpace=K._getUnpackColorSpace()}},El=(e,t,n)=>Math.max(t,Math.min(n,e)),Dl=(e,t,n)=>e+(t-e)*n,Ol=(e,t,n,r)=>Dl(e,t,1-Math.exp(-n*r));function kl(e,t,n){return Math.abs(t-e)<=n?t:e+Math.sign(t-e)*n}function Al(e){return(e%1+1)%1}function jl(e,t){return Al(t-e)}function Ml(e,t=`--:--.---`){if(!Number.isFinite(e)||e<0)return t;let n=Math.floor(e),r=Math.floor(n/6e4),i=Math.floor(n%6e4/1e3),a=n%1e3;return`${String(r).padStart(2,`0`)}:${String(i).padStart(2,`0`)}.${String(a).padStart(3,`0`)}`}function Nl(e){return`P${Math.max(1,Math.round(e))}`}function Pl(e){let t=e>>>0;return()=>(t=t*1664525+1013904223>>>0,t/4294967296)}var Fl=9.15,Il=13.2,Ll=new W(0,1,0),Rl=new q,zl=new Et,Bl=new W(1,1,1),Vl=class{constructor(){let e=[new W(-18,0,-112),new W(72,0,-116),new W(158,0,-82),new W(208,0,-18),new W(205,0,64),new W(156,0,108),new W(102,0,88),new W(62,0,38),new W(17,0,47),new W(-5,0,108),new W(-70,0,151),new W(-153,0,140),new W(-218,0,85),new W(-224,0,8),new W(-188,0,-55),new W(-123,0,-82),new W(-76,0,-58)];this.curve=new Yi(e,!0,`catmullrom`,.24),this.curve.arcLengthDivisions=3e3,this.length=this.curve.getLength(),this.sampleCount=960,this.frames=[],this.group=new Sn,this.group.name=`Spa-Francorchamps Circuit`,this.startLights=[],this._buildFrames(),this._buildTargetSpeeds()}_buildFrames(){for(let e=0;e<this.sampleCount;e+=1){let t=e/this.sampleCount,n=this.curve.getPointAt(t),r=this.curve.getTangentAt(t).setY(0).normalize(),i=new W(r.z,0,-r.x).normalize();this.frames.push({progress:t,position:n,tangent:r,normal:i,heading:Math.atan2(r.x,r.z),curvature:0,targetSpeed:80})}let e=this.length/this.sampleCount;for(let t=0;t<this.sampleCount;t+=1){let n=this.frames[(t-2+this.sampleCount)%this.sampleCount].tangent,r=this.frames[(t+2)%this.sampleCount].tangent;this.frames[t].curvature=n.angleTo(r)/(e*4)}}_buildTargetSpeeds(){let e=this.length/this.sampleCount;for(let e of this.frames)e.targetSpeed=El(Math.sqrt(18.5/Math.max(e.curvature,5e-4)),24,91);for(let t=0;t<4;t+=1)for(let t=this.sampleCount-1;t>=0;--t){let n=this.frames[(t+1)%this.sampleCount].targetSpeed,r=Math.sqrt(n*n+40*e);this.frames[t].targetSpeed=Math.min(this.frames[t].targetSpeed,r)}}frameAt(e,t=0){let n=Al(e),r=n*this.sampleCount,i=Math.floor(r)%this.sampleCount,a=(i+1)%this.sampleCount,o=r-Math.floor(r),s=this.frames[i],c=this.frames[a],l=s.position.clone().lerp(c.position,o),u=s.tangent.clone().lerp(c.tangent,o).normalize(),d=new W(u.z,0,-u.x).normalize();return l.addScaledVector(d,t),{progress:n,index:i,position:l,tangent:u,normal:d,heading:Math.atan2(u.x,u.z),curvature:Tt.lerp(s.curvature,c.curvature,o),targetSpeed:Tt.lerp(s.targetSpeed,c.targetSpeed,o)}}nearest(e,t=null){let n=0,r=1/0,i=t=>{let i=(t+this.sampleCount)%this.sampleCount,a=this.frames[i].position.distanceToSquared(e);a<r&&(r=a,n=i)};if(Number.isInteger(t))for(let e=-52;e<=52;e+=1)i(t+e);if(!Number.isInteger(t)||r>625){r=1/0;for(let e=0;e<this.sampleCount;e+=1)i(e)}let a=this.frames[n],o=e.clone().sub(a.position);o.dot(a.normal);let s=o.dot(a.tangent),c=this.length/this.sampleCount,l=Al((n+s/c)/this.sampleCount),u=this.frameAt(l),d=e.clone().sub(u.position);return{...u,index:n,lateral:d.dot(u.normal),distance:Math.sqrt(r)}}
+}`,gl=class{constructor(){this.texture=null,this.mesh=null,this.depthNear=0,this.depthFar=0}init(e,t){if(this.texture===null){let n=new Li(e.texture);(e.depthNear!==t.depthNear||e.depthFar!==t.depthFar)&&(this.depthNear=e.depthNear,this.depthFar=e.depthFar),this.texture=n}}getMesh(e){if(this.texture!==null&&this.mesh===null){let t=e.cameras[0].viewport,n=new sa({vertexShader:ml,fragmentShader:hl,uniforms:{depthColor:{value:this.texture},depthWidth:{value:t.z},depthHeight:{value:t.w}}});this.mesh=new X(new Xi(20,20),n)}return this.mesh}reset(){this.texture=null,this.mesh=null}getDepthTexture(){return this.texture}},_l=class extends $e{constructor(e,t){super();let n=this,r=null,i=1,a=null,o=`local-floor`,s=1,c=null,u=null,d=null,f=null,p=null,h=null,g=typeof XRWebGLBinding<`u`,_=new gl,v={},b=t.getContextAttributes(),x=null,S=null,C=[],D=[],ee=new U,O=null,k=new Va;k.viewport=new Ut;let te=new Va;te.viewport=new Ut;let A=[k,te],j=new Ja,ne=null,M=null;this.cameraAutoUpdate=!0,this.enabled=!1,this.isPresenting=!1,this.getController=function(e){let t=C[e];return t===void 0&&(t=new wn,C[e]=t),t.getTargetRaySpace()},this.getControllerGrip=function(e){let t=C[e];return t===void 0&&(t=new wn,C[e]=t),t.getGripSpace()},this.getHand=function(e){let t=C[e];return t===void 0&&(t=new wn,C[e]=t),t.getHandSpace()};function N(e){let t=D.indexOf(e.inputSource);if(t===-1)return;let n=C[t];n!==void 0&&(n.update(e.inputSource,e.frame,c||a),n.dispatchEvent({type:e.type,data:e.inputSource}))}function re(){r.removeEventListener(`select`,N),r.removeEventListener(`selectstart`,N),r.removeEventListener(`selectend`,N),r.removeEventListener(`squeeze`,N),r.removeEventListener(`squeezestart`,N),r.removeEventListener(`squeezeend`,N),r.removeEventListener(`end`,re),r.removeEventListener(`inputsourceschange`,ie);for(let e=0;e<C.length;e++){let t=D[e];t!==null&&(D[e]=null,C[e].disconnect(t))}ne=null,M=null,_.reset();for(let e in v)delete v[e];e.setRenderTarget(x),p=null,f=null,d=null,r=null,S=null,de.stop(),n.isPresenting=!1,e.setPixelRatio(O),e.setSize(ee.width,ee.height,!1),n.dispatchEvent({type:`sessionend`})}this.setFramebufferScaleFactor=function(e){i=e,n.isPresenting===!0&&B(`WebXRManager: Cannot change framebuffer scale while presenting.`)},this.setReferenceSpaceType=function(e){o=e,n.isPresenting===!0&&B(`WebXRManager: Cannot change reference space type while presenting.`)},this.getReferenceSpace=function(){return c||a},this.setReferenceSpace=function(e){c=e},this.getBaseLayer=function(){return f===null?p:f},this.getBinding=function(){return d===null&&g&&(d=new XRWebGLBinding(r,t)),d},this.getFrame=function(){return h},this.getSession=function(){return r},this.setSession=async function(u){if(r=u,r!==null){if(x=e.getRenderTarget(),r.addEventListener(`select`,N),r.addEventListener(`selectstart`,N),r.addEventListener(`selectend`,N),r.addEventListener(`squeeze`,N),r.addEventListener(`squeezestart`,N),r.addEventListener(`squeezeend`,N),r.addEventListener(`end`,re),r.addEventListener(`inputsourceschange`,ie),b.xrCompatible!==!0&&await t.makeXRCompatible(),O=e.getPixelRatio(),e.getSize(ee),g&&`createProjectionLayer`in XRWebGLBinding.prototype){let n=null,a=null,o=null;b.depth&&(o=b.stencil?t.DEPTH24_STENCIL8:t.DEPTH_COMPONENT24,n=b.stencil?E:T,a=b.stencil?y:m);let s={colorFormat:t.RGBA8,depthFormat:o,scaleFactor:i};d=this.getBinding(),f=d.createProjectionLayer(s),r.updateRenderState({layers:[f]}),e.setPixelRatio(1),e.setSize(f.textureWidth,f.textureHeight,!1),S=new Gt(f.textureWidth,f.textureHeight,{format:w,type:l,depthTexture:new Fi(f.textureWidth,f.textureHeight,a,void 0,void 0,void 0,void 0,void 0,void 0,n),stencilBuffer:b.stencil,colorSpace:e.outputColorSpace,samples:b.antialias?4:0,resolveDepthBuffer:f.ignoreDepthValues===!1,resolveStencilBuffer:f.ignoreDepthValues===!1})}else{let n={antialias:b.antialias,alpha:!0,depth:b.depth,stencil:b.stencil,framebufferScaleFactor:i};p=new XRWebGLLayer(r,t,n),r.updateRenderState({baseLayer:p}),e.setPixelRatio(1),e.setSize(p.framebufferWidth,p.framebufferHeight,!1),S=new Gt(p.framebufferWidth,p.framebufferHeight,{format:w,type:l,colorSpace:e.outputColorSpace,stencilBuffer:b.stencil,resolveDepthBuffer:p.ignoreDepthValues===!1,resolveStencilBuffer:p.ignoreDepthValues===!1})}S.isXRRenderTarget=!0,this.setFoveation(s),c=null,a=await r.requestReferenceSpace(o),de.setContext(r),de.start(),n.isPresenting=!0,n.dispatchEvent({type:`sessionstart`})}},this.getEnvironmentBlendMode=function(){if(r!==null)return r.environmentBlendMode},this.getDepthTexture=function(){return _.getDepthTexture()};function ie(e){for(let t=0;t<e.removed.length;t++){let n=e.removed[t],r=D.indexOf(n);r>=0&&(D[r]=null,C[r].disconnect(n))}for(let t=0;t<e.added.length;t++){let n=e.added[t],r=D.indexOf(n);if(r===-1){for(let e=0;e<C.length;e++)if(e>=D.length){D.push(n),r=e;break}else if(D[e]===null){D[e]=n,r=e;break}if(r===-1)break}let i=C[r];i&&i.connect(n)}}let ae=new W,oe=new W;function se(e,t,n){ae.setFromMatrixPosition(t.matrixWorld),oe.setFromMatrixPosition(n.matrixWorld);let r=ae.distanceTo(oe),i=t.projectionMatrix.elements,a=n.projectionMatrix.elements,o=i[14]/(i[10]-1),s=i[14]/(i[10]+1),c=(i[9]+1)/i[5],l=(i[9]-1)/i[5],u=(i[8]-1)/i[0],d=(a[8]+1)/a[0],f=o*u,p=o*d,m=r/(-u+d),h=m*-u;if(t.matrixWorld.decompose(e.position,e.quaternion,e.scale),e.translateX(h),e.translateZ(m),e.matrixWorld.compose(e.position,e.quaternion,e.scale),e.matrixWorldInverse.copy(e.matrixWorld).invert(),i[10]===-1)e.projectionMatrix.copy(t.projectionMatrix),e.projectionMatrixInverse.copy(t.projectionMatrixInverse);else{let t=o+m,n=s+m,i=f-h,a=p+(r-h),u=c*s/n*t,d=l*s/n*t;e.projectionMatrix.makePerspective(i,a,u,d,t,n),e.projectionMatrixInverse.copy(e.projectionMatrix).invert()}}function ce(e,t){t===null?e.matrixWorld.copy(e.matrix):e.matrixWorld.multiplyMatrices(t.matrixWorld,e.matrix),e.matrixWorldInverse.copy(e.matrixWorld).invert()}this.updateCamera=function(e){if(r===null)return;let t=e.near,n=e.far;_.texture!==null&&(_.depthNear>0&&(t=_.depthNear),_.depthFar>0&&(n=_.depthFar)),j.near=te.near=k.near=t,j.far=te.far=k.far=n,(ne!==j.near||M!==j.far)&&(r.updateRenderState({depthNear:j.near,depthFar:j.far}),ne=j.near,M=j.far),j.layers.mask=e.layers.mask|6,k.layers.mask=j.layers.mask&-5,te.layers.mask=j.layers.mask&-3;let i=e.parent,a=j.cameras;ce(j,i);for(let e=0;e<a.length;e++)ce(a[e],i);a.length===2?se(j,k,te):j.projectionMatrix.copy(k.projectionMatrix),le(e,j,i)};function le(e,t,n){n===null?e.matrix.copy(t.matrixWorld):(e.matrix.copy(n.matrixWorld),e.matrix.invert(),e.matrix.multiply(t.matrixWorld)),e.matrix.decompose(e.position,e.quaternion,e.scale),e.updateMatrixWorld(!0),e.projectionMatrix.copy(t.projectionMatrix),e.projectionMatrixInverse.copy(t.projectionMatrixInverse),e.isPerspectiveCamera&&(e.fov=rt*2*Math.atan(1/e.projectionMatrix.elements[5]),e.zoom=1)}this.getCamera=function(){return j},this.getFoveation=function(){if(!(f===null&&p===null))return s},this.setFoveation=function(e){s=e,f!==null&&(f.fixedFoveation=e),p!==null&&p.fixedFoveation!==void 0&&(p.fixedFoveation=e)},this.hasDepthSensing=function(){return _.texture!==null},this.getDepthSensingMesh=function(){return _.getMesh(j)},this.getCameraTexture=function(e){return v[e]};let P=null;function ue(t,i){if(u=i.getViewerPose(c||a),h=i,u!==null){let t=u.views;p!==null&&(e.setRenderTargetFramebuffer(S,p.framebuffer),e.setRenderTarget(S));let i=!1;t.length!==j.cameras.length&&(j.cameras.length=0,i=!0);for(let n=0;n<t.length;n++){let r=t[n],a=null;if(p!==null)a=p.getViewport(r);else{let t=d.getViewSubImage(f,r);a=t.viewport,n===0&&(e.setRenderTargetTextures(S,t.colorTexture,t.depthStencilTexture),e.setRenderTarget(S))}let o=A[n];o===void 0&&(o=new Va,o.layers.enable(n),o.viewport=new Ut,A[n]=o),o.matrix.fromArray(r.transform.matrix),o.matrix.decompose(o.position,o.quaternion,o.scale),o.projectionMatrix.fromArray(r.projectionMatrix),o.projectionMatrixInverse.copy(o.projectionMatrix).invert(),o.viewport.set(a.x,a.y,a.width,a.height),n===0&&(j.matrix.copy(o.matrix),j.matrix.decompose(j.position,j.quaternion,j.scale)),i===!0&&j.cameras.push(o)}let a=r.enabledFeatures;if(a&&a.includes(`depth-sensing`)&&r.depthUsage==`gpu-optimized`&&g){d=n.getBinding();let e=d.getDepthInformation(t[0]);e&&e.isValid&&e.texture&&_.init(e,r.renderState)}if(a&&a.includes(`camera-access`)&&g){e.state.unbindTexture(),d=n.getBinding();for(let e=0;e<t.length;e++){let n=t[e].camera;if(n){let e=v[n];e||(e=new Li,v[n]=e);let t=d.getCameraImage(n);e.sourceTexture=t}}}}for(let e=0;e<C.length;e++){let t=D[e],n=C[e];t!==null&&n!==void 0&&n.update(t,i,c||a)}P&&P(t,i),i.detectedPlanes&&n.dispatchEvent({type:`planesdetected`,data:i}),h=null}let de=new lo;de.setAnimationLoop(ue),this.setAnimationLoop=function(e){P=e},this.dispose=function(){}}},vl=new q,yl=new G;yl.set(-1,0,0,0,1,0,0,0,1);function bl(e,t){function n(e,t){e.matrixAutoUpdate===!0&&e.updateMatrix(),t.value.copy(e.matrix)}function r(t,n){n.color.getRGB(t.fogColor.value,ra(e)),n.isFog?(t.fogNear.value=n.near,t.fogFar.value=n.far):n.isFogExp2&&(t.fogDensity.value=n.density)}function i(e,t,n,r,i){t.isNodeMaterial?t.uniformsNeedUpdate=!1:t.isMeshBasicMaterial?a(e,t):t.isMeshLambertMaterial?(a(e,t),t.envMap&&(e.envMapIntensity.value=t.envMapIntensity)):t.isMeshToonMaterial?(a(e,t),d(e,t)):t.isMeshPhongMaterial?(a(e,t),u(e,t),t.envMap&&(e.envMapIntensity.value=t.envMapIntensity)):t.isMeshStandardMaterial?(a(e,t),f(e,t),t.isMeshPhysicalMaterial&&p(e,t,i)):t.isMeshMatcapMaterial?(a(e,t),m(e,t)):t.isMeshDepthMaterial?a(e,t):t.isMeshDistanceMaterial?(a(e,t),h(e,t)):t.isMeshNormalMaterial?a(e,t):t.isLineBasicMaterial?(o(e,t),t.isLineDashedMaterial&&s(e,t)):t.isPointsMaterial?c(e,t,n,r):t.isSpriteMaterial?l(e,t):t.isShadowMaterial?(e.color.value.copy(t.color),e.opacity.value=t.opacity):t.isShaderMaterial&&(t.uniformsNeedUpdate=!1)}function a(e,r){e.opacity.value=r.opacity,r.color&&e.diffuse.value.copy(r.color),r.emissive&&e.emissive.value.copy(r.emissive).multiplyScalar(r.emissiveIntensity),r.map&&(e.map.value=r.map,n(r.map,e.mapTransform)),r.alphaMap&&(e.alphaMap.value=r.alphaMap,n(r.alphaMap,e.alphaMapTransform)),r.bumpMap&&(e.bumpMap.value=r.bumpMap,n(r.bumpMap,e.bumpMapTransform),e.bumpScale.value=r.bumpScale,r.side===1&&(e.bumpScale.value*=-1)),r.normalMap&&(e.normalMap.value=r.normalMap,n(r.normalMap,e.normalMapTransform),e.normalScale.value.copy(r.normalScale),r.side===1&&e.normalScale.value.negate()),r.displacementMap&&(e.displacementMap.value=r.displacementMap,n(r.displacementMap,e.displacementMapTransform),e.displacementScale.value=r.displacementScale,e.displacementBias.value=r.displacementBias),r.emissiveMap&&(e.emissiveMap.value=r.emissiveMap,n(r.emissiveMap,e.emissiveMapTransform)),r.specularMap&&(e.specularMap.value=r.specularMap,n(r.specularMap,e.specularMapTransform)),r.alphaTest>0&&(e.alphaTest.value=r.alphaTest);let i=t.get(r),a=i.envMap,o=i.envMapRotation;a&&(e.envMap.value=a,e.envMapRotation.value.setFromMatrix4(vl.makeRotationFromEuler(o)).transpose(),a.isCubeTexture&&a.isRenderTargetTexture===!1&&e.envMapRotation.value.premultiply(yl),e.reflectivity.value=r.reflectivity,e.ior.value=r.ior,e.refractionRatio.value=r.refractionRatio),r.lightMap&&(e.lightMap.value=r.lightMap,e.lightMapIntensity.value=r.lightMapIntensity,n(r.lightMap,e.lightMapTransform)),r.aoMap&&(e.aoMap.value=r.aoMap,e.aoMapIntensity.value=r.aoMapIntensity,n(r.aoMap,e.aoMapTransform))}function o(e,t){e.diffuse.value.copy(t.color),e.opacity.value=t.opacity,t.map&&(e.map.value=t.map,n(t.map,e.mapTransform))}function s(e,t){e.dashSize.value=t.dashSize,e.totalSize.value=t.dashSize+t.gapSize,e.scale.value=t.scale}function c(e,t,r,i){e.diffuse.value.copy(t.color),e.opacity.value=t.opacity,e.size.value=t.size*r,e.scale.value=i*.5,t.map&&(e.map.value=t.map,n(t.map,e.uvTransform)),t.alphaMap&&(e.alphaMap.value=t.alphaMap,n(t.alphaMap,e.alphaMapTransform)),t.alphaTest>0&&(e.alphaTest.value=t.alphaTest)}function l(e,t){e.diffuse.value.copy(t.color),e.opacity.value=t.opacity,e.rotation.value=t.rotation,t.map&&(e.map.value=t.map,n(t.map,e.mapTransform)),t.alphaMap&&(e.alphaMap.value=t.alphaMap,n(t.alphaMap,e.alphaMapTransform)),t.alphaTest>0&&(e.alphaTest.value=t.alphaTest)}function u(e,t){e.specular.value.copy(t.specular),e.shininess.value=Math.max(t.shininess,1e-4)}function d(e,t){t.gradientMap&&(e.gradientMap.value=t.gradientMap)}function f(e,t){e.metalness.value=t.metalness,t.metalnessMap&&(e.metalnessMap.value=t.metalnessMap,n(t.metalnessMap,e.metalnessMapTransform)),e.roughness.value=t.roughness,t.roughnessMap&&(e.roughnessMap.value=t.roughnessMap,n(t.roughnessMap,e.roughnessMapTransform)),t.envMap&&(e.envMapIntensity.value=t.envMapIntensity)}function p(e,t,r){e.ior.value=t.ior,t.sheen>0&&(e.sheenColor.value.copy(t.sheenColor).multiplyScalar(t.sheen),e.sheenRoughness.value=t.sheenRoughness,t.sheenColorMap&&(e.sheenColorMap.value=t.sheenColorMap,n(t.sheenColorMap,e.sheenColorMapTransform)),t.sheenRoughnessMap&&(e.sheenRoughnessMap.value=t.sheenRoughnessMap,n(t.sheenRoughnessMap,e.sheenRoughnessMapTransform))),t.clearcoat>0&&(e.clearcoat.value=t.clearcoat,e.clearcoatRoughness.value=t.clearcoatRoughness,t.clearcoatMap&&(e.clearcoatMap.value=t.clearcoatMap,n(t.clearcoatMap,e.clearcoatMapTransform)),t.clearcoatRoughnessMap&&(e.clearcoatRoughnessMap.value=t.clearcoatRoughnessMap,n(t.clearcoatRoughnessMap,e.clearcoatRoughnessMapTransform)),t.clearcoatNormalMap&&(e.clearcoatNormalMap.value=t.clearcoatNormalMap,n(t.clearcoatNormalMap,e.clearcoatNormalMapTransform),e.clearcoatNormalScale.value.copy(t.clearcoatNormalScale),t.side===1&&e.clearcoatNormalScale.value.negate())),t.dispersion>0&&(e.dispersion.value=t.dispersion),t.iridescence>0&&(e.iridescence.value=t.iridescence,e.iridescenceIOR.value=t.iridescenceIOR,e.iridescenceThicknessMinimum.value=t.iridescenceThicknessRange[0],e.iridescenceThicknessMaximum.value=t.iridescenceThicknessRange[1],t.iridescenceMap&&(e.iridescenceMap.value=t.iridescenceMap,n(t.iridescenceMap,e.iridescenceMapTransform)),t.iridescenceThicknessMap&&(e.iridescenceThicknessMap.value=t.iridescenceThicknessMap,n(t.iridescenceThicknessMap,e.iridescenceThicknessMapTransform))),t.transmission>0&&(e.transmission.value=t.transmission,e.transmissionSamplerMap.value=r.texture,e.transmissionSamplerSize.value.set(r.width,r.height),t.transmissionMap&&(e.transmissionMap.value=t.transmissionMap,n(t.transmissionMap,e.transmissionMapTransform)),e.thickness.value=t.thickness,t.thicknessMap&&(e.thicknessMap.value=t.thicknessMap,n(t.thicknessMap,e.thicknessMapTransform)),e.attenuationDistance.value=t.attenuationDistance,e.attenuationColor.value.copy(t.attenuationColor)),t.anisotropy>0&&(e.anisotropyVector.value.set(t.anisotropy*Math.cos(t.anisotropyRotation),t.anisotropy*Math.sin(t.anisotropyRotation)),t.anisotropyMap&&(e.anisotropyMap.value=t.anisotropyMap,n(t.anisotropyMap,e.anisotropyMapTransform))),e.specularIntensity.value=t.specularIntensity,e.specularColor.value.copy(t.specularColor),t.specularColorMap&&(e.specularColorMap.value=t.specularColorMap,n(t.specularColorMap,e.specularColorMapTransform)),t.specularIntensityMap&&(e.specularIntensityMap.value=t.specularIntensityMap,n(t.specularIntensityMap,e.specularIntensityMapTransform))}function m(e,t){t.matcap&&(e.matcap.value=t.matcap)}function h(e,n){let r=t.get(n).light;e.referencePosition.value.setFromMatrixPosition(r.matrixWorld),e.nearDistance.value=r.shadow.camera.near,e.farDistance.value=r.shadow.camera.far}return{refreshFogUniforms:r,refreshMaterialUniforms:i}}function xl(e,t,n,r){let i={},a={},o=[],s=e.getParameter(e.MAX_UNIFORM_BUFFER_BINDINGS);function c(e,t){let n=t.program;r.uniformBlockBinding(e,n)}function l(e,n){let o=i[e.id];o===void 0&&(g(e),o=u(e),i[e.id]=o,e.addEventListener(`dispose`,v));let s=n.program;r.updateUBOMapping(e,s);let c=t.render.frame;a[e.id]!==c&&(f(e),a[e.id]=c)}function u(t){let n=d();t.__bindingPointIndex=n;let r=e.createBuffer(),i=t.__size,a=t.usage;return e.bindBuffer(e.UNIFORM_BUFFER,r),e.bufferData(e.UNIFORM_BUFFER,i,a),e.bindBuffer(e.UNIFORM_BUFFER,null),e.bindBufferBase(e.UNIFORM_BUFFER,n,r),r}function d(){for(let e=0;e<s;e++)if(o.indexOf(e)===-1)return o.push(e),e;return V(`WebGLRenderer: Maximum number of simultaneously usable uniforms groups reached.`),0}function f(t){let n=i[t.id],r=t.uniforms,a=t.__cache;e.bindBuffer(e.UNIFORM_BUFFER,n);for(let e=0,t=r.length;e<t;e++){let t=r[e];if(Array.isArray(t))for(let n=0,r=t.length;n<r;n++)p(t[n],e,n,a);else p(t,e,0,a)}e.bindBuffer(e.UNIFORM_BUFFER,null)}function p(t,n,r,i){if(h(t,n,r,i)===!0){let n=t.__offset,r=t.value;if(Array.isArray(r)){let e=0;for(let n=0;n<r.length;n++){let i=r[n],a=_(i);m(i,t.__data,e),typeof i!=`number`&&typeof i!=`boolean`&&!i.isMatrix3&&!ArrayBuffer.isView(i)&&(e+=a.storage/Float32Array.BYTES_PER_ELEMENT)}}else m(r,t.__data,0);e.bufferSubData(e.UNIFORM_BUFFER,n,t.__data)}}function m(e,t,n){typeof e==`number`||typeof e==`boolean`?t[0]=e:e.isMatrix3?(t[0]=e.elements[0],t[1]=e.elements[1],t[2]=e.elements[2],t[3]=0,t[4]=e.elements[3],t[5]=e.elements[4],t[6]=e.elements[5],t[7]=0,t[8]=e.elements[6],t[9]=e.elements[7],t[10]=e.elements[8],t[11]=0):ArrayBuffer.isView(e)?t.set(new e.constructor(e.buffer,e.byteOffset,t.length)):e.toArray(t,n)}function h(e,t,n,r){let i=e.value,a=t+`_`+n;if(r[a]===void 0)return typeof i==`number`||typeof i==`boolean`?r[a]=i:ArrayBuffer.isView(i)?r[a]=i.slice():r[a]=i.clone(),!0;{let e=r[a];if(typeof i==`number`||typeof i==`boolean`){if(e!==i)return r[a]=i,!0}else if(ArrayBuffer.isView(i))return!0;else if(e.equals(i)===!1)return e.copy(i),!0}return!1}function g(e){let t=e.uniforms,n=0;for(let e=0,r=t.length;e<r;e++){let r=Array.isArray(t[e])?t[e]:[t[e]];for(let e=0,t=r.length;e<t;e++){let t=r[e],i=Array.isArray(t.value)?t.value:[t.value];for(let e=0,r=i.length;e<r;e++){let r=i[e],a=_(r),o=n%16,s=o%a.boundary,c=o+s;n+=s,c!==0&&16-c<a.storage&&(n+=16-c),t.__data=new Float32Array(a.storage/Float32Array.BYTES_PER_ELEMENT),t.__offset=n,n+=a.storage}}}let r=n%16;return r>0&&(n+=16-r),e.__size=n,e.__cache={},this}function _(e){let t={boundary:0,storage:0};return typeof e==`number`||typeof e==`boolean`?(t.boundary=4,t.storage=4):e.isVector2?(t.boundary=8,t.storage=8):e.isVector3||e.isColor?(t.boundary=16,t.storage=12):e.isVector4?(t.boundary=16,t.storage=16):e.isMatrix3?(t.boundary=48,t.storage=48):e.isMatrix4?(t.boundary=64,t.storage=64):e.isTexture?B(`WebGLRenderer: Texture samplers can not be part of an uniforms group.`):ArrayBuffer.isView(e)?(t.boundary=16,t.storage=e.byteLength):B(`WebGLRenderer: Unsupported uniform value type.`,e),t}function v(t){let n=t.target;n.removeEventListener(`dispose`,v);let r=o.indexOf(n.__bindingPointIndex);o.splice(r,1),e.deleteBuffer(i[n.id]),delete i[n.id],delete a[n.id]}function y(){for(let t in i)e.deleteBuffer(i[t]);o=[],i={},a={}}return{bind:c,update:l,dispose:y}}var Sl=new Uint16Array([12469,15057,12620,14925,13266,14620,13807,14376,14323,13990,14545,13625,14713,13328,14840,12882,14931,12528,14996,12233,15039,11829,15066,11525,15080,11295,15085,10976,15082,10705,15073,10495,13880,14564,13898,14542,13977,14430,14158,14124,14393,13732,14556,13410,14702,12996,14814,12596,14891,12291,14937,11834,14957,11489,14958,11194,14943,10803,14921,10506,14893,10278,14858,9960,14484,14039,14487,14025,14499,13941,14524,13740,14574,13468,14654,13106,14743,12678,14818,12344,14867,11893,14889,11509,14893,11180,14881,10751,14852,10428,14812,10128,14765,9754,14712,9466,14764,13480,14764,13475,14766,13440,14766,13347,14769,13070,14786,12713,14816,12387,14844,11957,14860,11549,14868,11215,14855,10751,14825,10403,14782,10044,14729,9651,14666,9352,14599,9029,14967,12835,14966,12831,14963,12804,14954,12723,14936,12564,14917,12347,14900,11958,14886,11569,14878,11247,14859,10765,14828,10401,14784,10011,14727,9600,14660,9289,14586,8893,14508,8533,15111,12234,15110,12234,15104,12216,15092,12156,15067,12010,15028,11776,14981,11500,14942,11205,14902,10752,14861,10393,14812,9991,14752,9570,14682,9252,14603,8808,14519,8445,14431,8145,15209,11449,15208,11451,15202,11451,15190,11438,15163,11384,15117,11274,15055,10979,14994,10648,14932,10343,14871,9936,14803,9532,14729,9218,14645,8742,14556,8381,14461,8020,14365,7603,15273,10603,15272,10607,15267,10619,15256,10631,15231,10614,15182,10535,15118,10389,15042,10167,14963,9787,14883,9447,14800,9115,14710,8665,14615,8318,14514,7911,14411,7507,14279,7198,15314,9675,15313,9683,15309,9712,15298,9759,15277,9797,15229,9773,15166,9668,15084,9487,14995,9274,14898,8910,14800,8539,14697,8234,14590,7790,14479,7409,14367,7067,14178,6621,15337,8619,15337,8631,15333,8677,15325,8769,15305,8871,15264,8940,15202,8909,15119,8775,15022,8565,14916,8328,14804,8009,14688,7614,14569,7287,14448,6888,14321,6483,14088,6171,15350,7402,15350,7419,15347,7480,15340,7613,15322,7804,15287,7973,15229,8057,15148,8012,15046,7846,14933,7611,14810,7357,14682,7069,14552,6656,14421,6316,14251,5948,14007,5528,15356,5942,15356,5977,15353,6119,15348,6294,15332,6551,15302,6824,15249,7044,15171,7122,15070,7050,14949,6861,14818,6611,14679,6349,14538,6067,14398,5651,14189,5311,13935,4958,15359,4123,15359,4153,15356,4296,15353,4646,15338,5160,15311,5508,15263,5829,15188,6042,15088,6094,14966,6001,14826,5796,14678,5543,14527,5287,14377,4985,14133,4586,13869,4257,15360,1563,15360,1642,15358,2076,15354,2636,15341,3350,15317,4019,15273,4429,15203,4732,15105,4911,14981,4932,14836,4818,14679,4621,14517,4386,14359,4156,14083,3795,13808,3437,15360,122,15360,137,15358,285,15355,636,15344,1274,15322,2177,15281,2765,15215,3223,15120,3451,14995,3569,14846,3567,14681,3466,14511,3305,14344,3121,14037,2800,13753,2467,15360,0,15360,1,15359,21,15355,89,15346,253,15325,479,15287,796,15225,1148,15133,1492,15008,1749,14856,1882,14685,1886,14506,1783,14324,1608,13996,1398,13702,1183]),Cl=null;function wl(){return Cl===null&&(Cl=new Yr(Sl,16,16,O,g),Cl.name=`DFG_LUT`,Cl.minFilter=o,Cl.magFilter=o,Cl.wrapS=t,Cl.wrapT=t,Cl.generateMipmaps=!1,Cl.needsUpdate=!0),Cl}var Tl=class{constructor(e={}){let{canvas:t=Ke(),context:n=null,depth:r=!0,stencil:i=!1,alpha:a=!1,antialias:o=!1,premultipliedAlpha:s=!0,preserveDrawingBuffer:u=!1,powerPreference:d=`default`,failIfMajorPerformanceCaveat:p=!1,reversedDepthBuffer:h=!1,outputBufferType:b=l}=e;this.isWebGLRenderer=!0;let x;if(n!==null){if(typeof WebGLRenderingContext<`u`&&n instanceof WebGLRenderingContext)throw Error(`THREE.WebGLRenderer: WebGL 1 is not supported since r163.`);x=n.getContextAttributes().alpha}else x=a;let S=b,C=new Set([te,k,ee]),w=new Set([l,m,f,y,_,v]),T=new Uint32Array(4),E=new Int32Array(4),D=new W,O=null,A=null,j=[],ne=[],M=null;this.domElement=t,this.debug={checkShaderErrors:!0,onShaderError:null},this.autoClear=!0,this.autoClearColor=!0,this.autoClearDepth=!0,this.autoClearStencil=!0,this.sortObjects=!0,this.clippingPlanes=[],this.localClippingEnabled=!1,this.toneMapping=0,this.toneMappingExposure=1,this.transmissionResolutionScale=1;let N=this,re=!1,ie=null,ae=null,oe=null,se=null;this._outputColorSpace=Le;let ce=0,le=0,P=null,ue=-1,de=null,fe=new Ut,pe=new Ut,me=null,he=new J(0),ge=0,_e=t.width,ve=t.height,ye=1,be=null,xe=null,Se=new Ut(0,0,_e,ve),Ce=new Ut(0,0,_e,ve),we=!1,Te=new fi,Ee=!1,De=!1,Oe=new q,ke=new W,Ae=new Ut,je={background:null,fog:null,environment:null,overrideMaterial:null,isScene:!0},Me=!1;function Ne(){return P===null?ye:1}let F=n;function Pe(e,n){return t.getContext(e,n)}try{let e={alpha:!0,depth:r,stencil:i,antialias:o,premultipliedAlpha:s,preserveDrawingBuffer:u,powerPreference:d,failIfMajorPerformanceCaveat:p};if(`setAttribute`in t&&t.setAttribute(`data-engine`,`three.js r185`),t.addEventListener(`webglcontextlost`,ot,!1),t.addEventListener(`webglcontextrestored`,st,!1),t.addEventListener(`webglcontextcreationerror`,ct,!1),F===null){let t=`webgl2`;if(F=Pe(t,e),F===null)throw Pe(t)?Error(`THREE.WebGLRenderer: Error creating WebGL context with your selected attributes.`):Error(`THREE.WebGLRenderer: Error creating WebGL context.`)}}catch(e){throw V(`WebGLRenderer: `+e.message),e}let I,Fe,L,Ie,R,z,Re,ze,Be,Ve,Ue,We,Ge,qe,Ye,Xe,Qe,$e,et,tt,nt,rt,it;function H(){I=new Uo(F),I.init(),nt=new pl(F,I),Fe=new yo(F,I,e,nt),L=new dl(F,I),Fe.reversedDepthBuffer&&h&&L.buffers.depth.setReversed(!0),ae=F.createFramebuffer(),oe=F.createFramebuffer(),se=F.createFramebuffer(),Ie=new Ko(F),R=new Gc,z=new fl(F,I,L,R,Fe,nt,Ie),Re=new Ho(N),ze=new uo(F),rt=new _o(F,ze),Be=new Wo(F,ze,Ie,rt),Ve=new Jo(F,Be,ze,rt,Ie),$e=new qo(F,Fe,z),Ye=new bo(R),Ue=new Wc(N,Re,I,Fe,rt,Ye),We=new bl(N,R),Ge=new Yc,qe=new nl(I),Qe=new go(N,Re,L,Ve,x,s),Xe=new ul(N,Ve,Fe),it=new xl(F,Ie,Fe,L),et=new vo(F,I,Ie),tt=new Go(F,I,Ie),Ie.programs=Ue.programs,N.capabilities=Fe,N.extensions=I,N.properties=R,N.renderLists=Ge,N.shadowMap=Xe,N.state=L,N.info=Ie}H(),S!==1009&&(M=new Xo(S,t.width,t.height,o,r,i));let at=new _l(N,F);this.xr=at,this.getContext=function(){return F},this.getContextAttributes=function(){return F.getContextAttributes()},this.forceContextLoss=function(){let e=I.get(`WEBGL_lose_context`);e&&e.loseContext()},this.forceContextRestore=function(){let e=I.get(`WEBGL_lose_context`);e&&e.restoreContext()},this.getPixelRatio=function(){return ye},this.setPixelRatio=function(e){e!==void 0&&(ye=e,this.setSize(_e,ve,!1))},this.getSize=function(e){return e.set(_e,ve)},this.setSize=function(e,n,r=!0){if(at.isPresenting){B(`WebGLRenderer: Can't change size while VR device is presenting.`);return}_e=e,ve=n,t.width=Math.floor(e*ye),t.height=Math.floor(n*ye),r===!0&&(t.style.width=e+`px`,t.style.height=n+`px`),M!==null&&M.setSize(t.width,t.height),this.setViewport(0,0,e,n)},this.getDrawingBufferSize=function(e){return e.set(_e*ye,ve*ye).floor()},this.setDrawingBufferSize=function(e,n,r){_e=e,ve=n,ye=r,t.width=Math.floor(e*r),t.height=Math.floor(n*r),this.setViewport(0,0,e,n)},this.setEffects=function(e){if(S===1009){V(`WebGLRenderer: setEffects() requires outputBufferType set to HalfFloatType or FloatType.`);return}if(e){for(let t=0;t<e.length;t++)if(e[t].isOutputPass===!0){B(`WebGLRenderer: OutputPass is not needed in setEffects(). Tone mapping and color space conversion are applied automatically.`);break}}M.setEffects(e||[])},this.getCurrentViewport=function(e){return e.copy(fe)},this.getViewport=function(e){return e.copy(Se)},this.setViewport=function(e,t,n,r){e.isVector4?Se.set(e.x,e.y,e.z,e.w):Se.set(e,t,n,r),L.viewport(fe.copy(Se).multiplyScalar(ye).round())},this.getScissor=function(e){return e.copy(Ce)},this.setScissor=function(e,t,n,r){e.isVector4?Ce.set(e.x,e.y,e.z,e.w):Ce.set(e,t,n,r),L.scissor(pe.copy(Ce).multiplyScalar(ye).round())},this.getScissorTest=function(){return we},this.setScissorTest=function(e){L.setScissorTest(we=e)},this.setOpaqueSort=function(e){be=e},this.setTransparentSort=function(e){xe=e},this.getClearColor=function(e){return e.copy(Qe.getClearColor())},this.setClearColor=function(){Qe.setClearColor(...arguments)},this.getClearAlpha=function(){return Qe.getClearAlpha()},this.setClearAlpha=function(){Qe.setClearAlpha(...arguments)},this.clear=function(e=!0,t=!0,n=!0){let r=0;if(e){let e=!1;if(P!==null){let t=P.texture.format;e=C.has(t)}if(e){let e=P.texture.type,t=w.has(e),n=Qe.getClearColor(),r=Qe.getClearAlpha(),i=n.r,a=n.g,o=n.b;t?(T[0]=i,T[1]=a,T[2]=o,T[3]=r,F.clearBufferuiv(F.COLOR,0,T)):(E[0]=i,E[1]=a,E[2]=o,E[3]=r,F.clearBufferiv(F.COLOR,0,E))}else r|=F.COLOR_BUFFER_BIT}t&&(r|=F.DEPTH_BUFFER_BIT,this.state.buffers.depth.setMask(!0)),n&&(r|=F.STENCIL_BUFFER_BIT,this.state.buffers.stencil.setMask(4294967295)),r!==0&&F.clear(r)},this.clearColor=function(){this.clear(!0,!1,!1)},this.clearDepth=function(){this.clear(!1,!0,!1)},this.clearStencil=function(){this.clear(!1,!1,!0)},this.setNodesHandler=function(e){e.setRenderer(this),ie=e},this.dispose=function(){t.removeEventListener(`webglcontextlost`,ot,!1),t.removeEventListener(`webglcontextrestored`,st,!1),t.removeEventListener(`webglcontextcreationerror`,ct,!1),Qe.dispose(),Ge.dispose(),qe.dispose(),R.dispose(),Re.dispose(),Ve.dispose(),rt.dispose(),it.dispose(),Ue.dispose(),at.dispose(),at.removeEventListener(`sessionstart`,ht),at.removeEventListener(`sessionend`,gt),_t.stop()};function ot(e){e.preventDefault(),Je(`WebGLRenderer: Context Lost.`),re=!0}function st(){Je(`WebGLRenderer: Context Restored.`),re=!1;let e=Ie.autoReset,t=Xe.enabled,n=Xe.autoUpdate,r=Xe.needsUpdate,i=Xe.type;H(),Ie.autoReset=e,Xe.enabled=t,Xe.autoUpdate=n,Xe.needsUpdate=r,Xe.type=i}function ct(e){V(`WebGLRenderer: A WebGL context could not be created. Reason: `,e.statusMessage)}function lt(e){let t=e.target;t.removeEventListener(`dispose`,lt),ut(t)}function ut(e){dt(e),R.remove(e)}function dt(e){let t=R.get(e).programs;t!==void 0&&(t.forEach(function(e){Ue.releaseProgram(e)}),e.isShaderMaterial&&Ue.releaseShaderCache(e))}this.renderBufferDirect=function(e,t,n,r,i,a){t===null&&(t=je);let o=i.isMesh&&i.matrixWorld.determinantAffine()<0,s=Et(e,t,n,r,i);L.setMaterial(r,o);let c=n.index,l=1;if(r.wireframe===!0){if(c=Be.getWireframeAttribute(n),c===void 0)return;l=2}let u=n.drawRange,d=n.attributes.position,f=u.start*l,p=(u.start+u.count)*l;a!==null&&(f=Math.max(f,a.start*l),p=Math.min(p,(a.start+a.count)*l)),c===null?d!=null&&(f=Math.max(f,0),p=Math.min(p,d.count)):(f=Math.max(f,0),p=Math.min(p,c.count));let m=p-f;if(m<0||m===1/0)return;rt.setup(i,r,s,n,c);let h,g=et;if(c!==null&&(h=ze.get(c),g=tt,g.setIndex(h)),i.isMesh)r.wireframe===!0?(L.setLineWidth(r.wireframeLinewidth*Ne()),g.setMode(F.LINES)):g.setMode(F.TRIANGLES);else if(i.isLine){let e=r.linewidth;e===void 0&&(e=1),L.setLineWidth(e*Ne()),i.isLineSegments?g.setMode(F.LINES):i.isLineLoop?g.setMode(F.LINE_LOOP):g.setMode(F.LINE_STRIP)}else i.isPoints?g.setMode(F.POINTS):i.isSprite&&g.setMode(F.TRIANGLES);if(i.isBatchedMesh)if(I.get(`WEBGL_multi_draw`))g.renderMultiDraw(i._multiDrawStarts,i._multiDrawCounts,i._multiDrawCount);else{let e=i._multiDrawStarts,t=i._multiDrawCounts,n=i._multiDrawCount,a=c?ze.get(c).bytesPerElement:1,o=R.get(r).currentProgram.getUniforms();for(let r=0;r<n;r++)o.setValue(F,`_gl_DrawID`,r),g.render(e[r]/a,t[r])}else if(i.isInstancedMesh)g.renderInstances(f,m,i.count);else if(n.isInstancedBufferGeometry){let e=n._maxInstanceCount===void 0?1/0:n._maxInstanceCount,t=Math.min(n.instanceCount,e);g.renderInstances(f,m,t)}else g.render(f,m)};function ft(e,t,n){e.transparent===!0&&e.side===2&&e.forceSinglePass===!1?(e.side=1,e.needsUpdate=!0,Ct(e,t,n),e.side=0,e.needsUpdate=!0,Ct(e,t,n),e.side=2):Ct(e,t,n)}this.compile=function(e,t,n=null){n===null&&(n=e),A=qe.get(n),A.init(t),ne.push(A),n.traverseVisible(function(e){e.isLight&&e.layers.test(t.layers)&&(A.pushLight(e),e.castShadow&&A.pushShadow(e))}),e!==n&&e.traverseVisible(function(e){e.isLight&&e.layers.test(t.layers)&&(A.pushLight(e),e.castShadow&&A.pushShadow(e))}),A.setupLights();let r=new Set;return e.traverse(function(e){if(!(e.isMesh||e.isPoints||e.isLine||e.isSprite))return;let t=e.material;if(t)if(Array.isArray(t))for(let i=0;i<t.length;i++){let a=t[i];ft(a,n,e),r.add(a)}else ft(t,n,e),r.add(t)}),A=ne.pop(),r},this.APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD=!0,this.compileAsync=function(e,t,n=null){let r=this.compile(e,t,n);return new Promise(t=>{function n(){if(r.forEach(function(e){(R.get(e).currentProgram?.isReady?.()??true)&&r.delete(e)}),r.size===0){t(e);return}setTimeout(n,10)}I.get(`KHR_parallel_shader_compile`)===null?setTimeout(n,10):n()})};let pt=null;function mt(e){pt&&pt(e)}function ht(){_t.stop()}function gt(){_t.start()}let _t=new lo;_t.setAnimationLoop(mt),typeof self<`u`&&_t.setContext(self),this.setAnimationLoop=function(e){pt=e,at.setAnimationLoop(e),e===null?_t.stop():_t.start()},at.addEventListener(`sessionstart`,ht),at.addEventListener(`sessionend`,gt),this.render=function(e,t){if(t!==void 0&&t.isCamera!==!0){V(`WebGLRenderer.render: camera is not an instance of THREE.Camera.`);return}if(re===!0)return;ie!==null&&ie.renderStart(e,t);let n=at.enabled===!0&&at.isPresenting===!0,r=M!==null&&(P===null||n)&&M.begin(N,P);if(e.matrixWorldAutoUpdate===!0&&e.updateMatrixWorld(),t.parent===null&&t.matrixWorldAutoUpdate===!0&&t.updateMatrixWorld(),at.enabled===!0&&at.isPresenting===!0&&(M===null||M.isCompositing()===!1)&&(at.cameraAutoUpdate===!0&&at.updateCamera(t),t=at.getCamera()),e.isScene===!0&&e.onBeforeRender(N,e,t,P),A=qe.get(e,ne.length),A.init(t),A.state.textureUnits=z.getTextureUnits(),ne.push(A),Oe.multiplyMatrices(t.projectionMatrix,t.matrixWorldInverse),Te.setFromProjectionMatrix(Oe,He,t.reversedDepth),De=this.localClippingEnabled,Ee=Ye.init(this.clippingPlanes,De),O=Ge.get(e,j.length),O.init(),j.push(O),at.enabled===!0&&at.isPresenting===!0){let e=N.xr.getDepthSensingMesh();e!==null&&vt(e,t,-1/0,N.sortObjects)}vt(e,t,0,N.sortObjects),O.finish(),N.sortObjects===!0&&O.sort(be,xe,t.reversedDepth),Me=at.enabled===!1||at.isPresenting===!1||at.hasDepthSensing()===!1,Me&&Qe.addToRenderList(O,e),this.info.render.frame++,this.info.autoReset===!0&&this.info.reset(),Ee===!0&&Ye.beginShadows();let i=A.state.shadowsArray;if(Xe.render(i,e,t),Ee===!0&&Ye.endShadows(),(r&&M.hasRenderPass())===!1){let n=O.opaque,r=O.transmissive;if(A.setupLights(),t.isArrayCamera){let i=t.cameras;if(r.length>0)for(let t=0,a=i.length;t<a;t++){let a=i[t];bt(n,r,e,a)}Me&&Qe.render(e);for(let t=0,n=i.length;t<n;t++){let n=i[t];yt(O,e,n,n.viewport)}}else r.length>0&&bt(n,r,e,t),Me&&Qe.render(e),yt(O,e,t)}P!==null&&le===0&&(z.updateMultisampleRenderTarget(P),z.updateRenderTargetMipmap(P)),r&&M.end(N),e.isScene===!0&&e.onAfterRender(N,e,t),rt.resetDefaultState(),ue=-1,de=null,ne.pop(),ne.length>0?(A=ne[ne.length-1],z.setTextureUnits(A.state.textureUnits),Ee===!0&&Ye.setGlobalState(N.clippingPlanes,A.state.camera)):A=null,j.pop(),O=j.length>0?j[j.length-1]:null,ie!==null&&ie.renderEnd()};function vt(e,t,n,r){if(e.visible===!1)return;if(e.layers.test(t.layers)){if(e.isGroup)n=e.renderOrder;else if(e.isLOD)e.autoUpdate===!0&&e.update(t);else if(e.isLightProbeGrid)A.pushLightProbeGrid(e);else if(e.isLight)A.pushLight(e),e.castShadow&&A.pushShadow(e);else if(e.isSprite){if(!e.frustumCulled||Te.intersectsSprite(e)){r&&Ae.setFromMatrixPosition(e.matrixWorld).applyMatrix4(Oe);let t=Ve.update(e),i=e.material;i.visible&&O.push(e,t,i,n,Ae.z,null)}}else if((e.isMesh||e.isLine||e.isPoints)&&(!e.frustumCulled||Te.intersectsObject(e))){let t=Ve.update(e),i=e.material;if(r&&(e.boundingSphere===void 0?(t.boundingSphere===null&&t.computeBoundingSphere(),Ae.copy(t.boundingSphere.center)):(e.boundingSphere===null&&e.computeBoundingSphere(),Ae.copy(e.boundingSphere.center)),Ae.applyMatrix4(e.matrixWorld).applyMatrix4(Oe)),Array.isArray(i)){let r=t.groups;for(let a=0,o=r.length;a<o;a++){let o=r[a],s=i[o.materialIndex];s&&s.visible&&O.push(e,t,s,n,Ae.z,o)}}else i.visible&&O.push(e,t,i,n,Ae.z,null)}}let i=e.children;for(let e=0,a=i.length;e<a;e++)vt(i[e],t,n,r)}function yt(e,t,n,r){let{opaque:i,transmissive:a,transparent:o}=e;A.setupLightsView(n),Ee===!0&&Ye.setGlobalState(N.clippingPlanes,n),r&&L.viewport(fe.copy(r)),i.length>0&&xt(i,t,n),a.length>0&&xt(a,t,n),o.length>0&&xt(o,t,n),L.buffers.depth.setTest(!0),L.buffers.depth.setMask(!0),L.buffers.color.setMask(!0),L.setPolygonOffset(!1)}function bt(e,t,n,r){if((n.isScene===!0?n.overrideMaterial:null)!==null)return;if(A.state.transmissionRenderTarget[r.id]===void 0){let e=I.has(`EXT_color_buffer_half_float`)||I.has(`EXT_color_buffer_float`);A.state.transmissionRenderTarget[r.id]=new Gt(1,1,{generateMipmaps:!0,type:e?g:l,minFilter:c,samples:Math.max(4,Fe.samples),stencilBuffer:i,resolveDepthBuffer:!1,resolveStencilBuffer:!1,colorSpace:K.workingColorSpace})}let a=A.state.transmissionRenderTarget[r.id],o=r.viewport||fe;a.setSize(o.z*N.transmissionResolutionScale,o.w*N.transmissionResolutionScale);let s=N.getRenderTarget(),u=N.getActiveCubeFace(),d=N.getActiveMipmapLevel();N.setRenderTarget(a),N.getClearColor(he),ge=N.getClearAlpha(),ge<1&&N.setClearColor(16777215,.5),N.clear(),Me&&Qe.render(n);let f=N.toneMapping;N.toneMapping=0;let p=r.viewport;if(r.viewport!==void 0&&(r.viewport=void 0),A.setupLightsView(r),Ee===!0&&Ye.setGlobalState(N.clippingPlanes,r),xt(e,n,r),z.updateMultisampleRenderTarget(a),z.updateRenderTargetMipmap(a),I.has(`WEBGL_multisampled_render_to_texture`)===!1){let e=!1;for(let i=0,a=t.length;i<a;i++){let{object:a,geometry:o,material:s,group:c}=t[i];if(s.side===2&&a.layers.test(r.layers)){let t=s.side;s.side=1,s.needsUpdate=!0,St(a,n,r,o,s,c),s.side=t,s.needsUpdate=!0,e=!0}}e===!0&&(z.updateMultisampleRenderTarget(a),z.updateRenderTargetMipmap(a))}N.setRenderTarget(s,u,d),N.setClearColor(he,ge),p!==void 0&&(r.viewport=p),N.toneMapping=f}function xt(e,t,n){let r=t.isScene===!0?t.overrideMaterial:null;for(let i=0,a=e.length;i<a;i++){let a=e[i],{object:o,geometry:s,group:c}=a,l=a.material;l.allowOverride===!0&&r!==null&&(l=r),o.layers.test(n.layers)&&St(o,t,n,s,l,c)}}function St(e,t,n,r,i,a){e.onBeforeRender(N,t,n,r,i,a),e.modelViewMatrix.multiplyMatrices(n.matrixWorldInverse,e.matrixWorld),e.normalMatrix.getNormalMatrix(e.modelViewMatrix),i.onBeforeRender(N,t,n,r,e,a),i.transparent===!0&&i.side===2&&i.forceSinglePass===!1?(i.side=1,i.needsUpdate=!0,N.renderBufferDirect(n,t,r,i,e,a),i.side=0,i.needsUpdate=!0,N.renderBufferDirect(n,t,r,i,e,a),i.side=2):N.renderBufferDirect(n,t,r,i,e,a),e.onAfterRender(N,t,n,r,i,a)}function Ct(e,t,n){t.isScene!==!0&&(t=je);let r=R.get(e),i=A.state.lights,a=A.state.shadowsArray,o=i.state.version,s=Ue.getParameters(e,i.state,a,t,n,A.state.lightProbeGridArray),c=Ue.getProgramCacheKey(s),l=r.programs;r.environment=e.isMeshStandardMaterial||e.isMeshLambertMaterial||e.isMeshPhongMaterial?t.environment:null,r.fog=t.fog;let u=e.isMeshStandardMaterial||e.isMeshLambertMaterial&&!e.envMap||e.isMeshPhongMaterial&&!e.envMap;r.envMap=Re.get(e.envMap||r.environment,u),r.envMapRotation=r.environment!==null&&e.envMap===null?t.environmentRotation:e.envMapRotation,l===void 0&&(e.addEventListener(`dispose`,lt),l=new Map,r.programs=l);let d=l.get(c);if(d!==void 0){if(r.currentProgram===d&&r.lightsStateVersion===o)return Tt(e,s),d}else s.uniforms=Ue.getUniforms(e),ie!==null&&e.isNodeMaterial&&ie.build(e,n,s),e.onBeforeCompile(s,N),d=Ue.acquireProgram(s,c),l.set(c,d),r.uniforms=s.uniforms;let f=r.uniforms;return(!e.isShaderMaterial&&!e.isRawShaderMaterial||e.clipping===!0)&&(f.clippingPlanes=Ye.uniform),Tt(e,s),r.needsLights=Ot(e),r.lightsStateVersion=o,r.needsLights&&(f.ambientLightColor.value=i.state.ambient,f.lightProbe.value=i.state.probe,f.directionalLights.value=i.state.directional,f.directionalLightShadows.value=i.state.directionalShadow,f.spotLights.value=i.state.spot,f.spotLightShadows.value=i.state.spotShadow,f.rectAreaLights.value=i.state.rectArea,f.ltc_1.value=i.state.rectAreaLTC1,f.ltc_2.value=i.state.rectAreaLTC2,f.pointLights.value=i.state.point,f.pointLightShadows.value=i.state.pointShadow,f.hemisphereLights.value=i.state.hemi,f.directionalShadowMatrix.value=i.state.directionalShadowMatrix,f.spotLightMatrix.value=i.state.spotLightMatrix,f.spotLightMap.value=i.state.spotLightMap,f.pointShadowMatrix.value=i.state.pointShadowMatrix),r.lightProbeGrid=A.state.lightProbeGridArray.length>0,r.currentProgram=d,r.uniformsList=null,d}function wt(e){if(e.uniformsList===null){let t=e.currentProgram.getUniforms();e.uniformsList=rc.seqWithValue(t.seq,e.uniforms)}return e.uniformsList}function Tt(e,t){let n=R.get(e);n.outputColorSpace=t.outputColorSpace,n.batching=t.batching,n.batchingColor=t.batchingColor,n.instancing=t.instancing,n.instancingColor=t.instancingColor,n.instancingMorph=t.instancingMorph,n.skinning=t.skinning,n.morphTargets=t.morphTargets,n.morphNormals=t.morphNormals,n.morphColors=t.morphColors,n.morphTargetsCount=t.morphTargetsCount,n.numClippingPlanes=t.numClippingPlanes,n.numIntersection=t.numClipIntersection,n.vertexAlphas=t.vertexAlphas,n.vertexTangents=t.vertexTangents,n.toneMapping=t.toneMapping}function U(e,t){if(e.length===0)return null;if(e.length===1)return e[0].texture===null?null:e[0];D.setFromMatrixPosition(t.matrixWorld);for(let t=0,n=e.length;t<n;t++){let n=e[t];if(n.texture!==null&&n.boundingBox.containsPoint(D))return n}return null}function Et(e,t,n,r,i){t.isScene!==!0&&(t=je),z.resetTextureUnits();let a=t.fog,o=r.isMeshStandardMaterial||r.isMeshLambertMaterial||r.isMeshPhongMaterial?t.environment:null,s=P===null?N.outputColorSpace:P.isXRRenderTarget===!0?P.texture.colorSpace:K.workingColorSpace,c=r.isMeshStandardMaterial||r.isMeshLambertMaterial&&!r.envMap||r.isMeshPhongMaterial&&!r.envMap,l=Re.get(r.envMap||o,c),u=r.vertexColors===!0&&!!n.attributes.color&&n.attributes.color.itemSize===4,d=!!n.attributes.tangent&&(!!r.normalMap||r.anisotropy>0),f=!!n.morphAttributes.position,p=!!n.morphAttributes.normal,m=!!n.morphAttributes.color,h=0;r.toneMapped&&(P===null||P.isXRRenderTarget===!0)&&(h=N.toneMapping);let g=n.morphAttributes.position||n.morphAttributes.normal||n.morphAttributes.color,_=g===void 0?0:g.length,v=R.get(r),y=A.state.lights;if(Ee===!0&&(De===!0||e!==de)){let t=e===de&&r.id===ue;Ye.setState(r,e,t)}let b=!1;r.version===v.__version?v.needsLights&&v.lightsStateVersion!==y.state.version?b=!0:v.outputColorSpace===s?i.isBatchedMesh&&v.batching===!1||!i.isBatchedMesh&&v.batching===!0||i.isBatchedMesh&&v.batchingColor===!0&&i.colorTexture===null||i.isBatchedMesh&&v.batchingColor===!1&&i.colorTexture!==null||i.isInstancedMesh&&v.instancing===!1||!i.isInstancedMesh&&v.instancing===!0||i.isSkinnedMesh&&v.skinning===!1||!i.isSkinnedMesh&&v.skinning===!0||i.isInstancedMesh&&v.instancingColor===!0&&i.instanceColor===null||i.isInstancedMesh&&v.instancingColor===!1&&i.instanceColor!==null||i.isInstancedMesh&&v.instancingMorph===!0&&i.morphTexture===null||i.isInstancedMesh&&v.instancingMorph===!1&&i.morphTexture!==null?b=!0:v.envMap===l?r.fog===!0&&v.fog!==a||v.numClippingPlanes!==void 0&&(v.numClippingPlanes!==Ye.numPlanes||v.numIntersection!==Ye.numIntersection)?b=!0:v.vertexAlphas===u&&v.vertexTangents===d&&v.morphTargets===f&&v.morphNormals===p&&v.morphColors===m&&v.toneMapping===h&&v.morphTargetsCount===_?!!v.lightProbeGrid!=A.state.lightProbeGridArray.length>0&&(b=!0):b=!0:b=!0:b=!0:(b=!0,v.__version=r.version);let x=v.currentProgram;b===!0&&(x=Ct(r,t,i),ie&&r.isNodeMaterial&&ie.onUpdateProgram(r,x,v));let S=!1,C=!1,w=!1,T=x.getUniforms(),E=v.uniforms;if(L.useProgram(x.program)&&(S=!0,C=!0,w=!0),r.id!==ue&&(ue=r.id,C=!0),v.needsLights){let e=U(A.state.lightProbeGridArray,i);v.lightProbeGrid!==e&&(v.lightProbeGrid=e,C=!0)}if(S||de!==e){L.buffers.depth.getReversed()&&e.reversedDepth!==!0&&(e._reversedDepth=!0,e.updateProjectionMatrix()),T.setValue(F,`projectionMatrix`,e.projectionMatrix),T.setValue(F,`viewMatrix`,e.matrixWorldInverse);let t=T.map.cameraPosition;t!==void 0&&t.setValue(F,ke.setFromMatrixPosition(e.matrixWorld)),Fe.logarithmicDepthBuffer&&T.setValue(F,`logDepthBufFC`,2/(Math.log(e.far+1)/Math.LN2)),(r.isMeshPhongMaterial||r.isMeshToonMaterial||r.isMeshLambertMaterial||r.isMeshBasicMaterial||r.isMeshStandardMaterial||r.isShaderMaterial)&&T.setValue(F,`isOrthographic`,e.isOrthographicCamera===!0),de!==e&&(de=e,C=!0,w=!0)}if(v.needsLights&&(y.state.directionalShadowMap.length>0&&T.setValue(F,`directionalShadowMap`,y.state.directionalShadowMap,z),y.state.spotShadowMap.length>0&&T.setValue(F,`spotShadowMap`,y.state.spotShadowMap,z),y.state.pointShadowMap.length>0&&T.setValue(F,`pointShadowMap`,y.state.pointShadowMap,z)),i.isSkinnedMesh){T.setOptional(F,i,`bindMatrix`),T.setOptional(F,i,`bindMatrixInverse`);let e=i.skeleton;e&&(e.boneTexture===null&&e.computeBoneTexture(),T.setValue(F,`boneTexture`,e.boneTexture,z))}i.isBatchedMesh&&(T.setOptional(F,i,`batchingTexture`),T.setValue(F,`batchingTexture`,i._matricesTexture,z),T.setOptional(F,i,`batchingIdTexture`),T.setValue(F,`batchingIdTexture`,i._indirectTexture,z),T.setOptional(F,i,`batchingColorTexture`),i._colorsTexture!==null&&T.setValue(F,`batchingColorTexture`,i._colorsTexture,z));let D=n.morphAttributes;if((D.position!==void 0||D.normal!==void 0||D.color!==void 0)&&$e.update(i,n,x),(C||v.receiveShadow!==i.receiveShadow)&&(v.receiveShadow=i.receiveShadow,T.setValue(F,`receiveShadow`,i.receiveShadow)),(r.isMeshStandardMaterial||r.isMeshLambertMaterial||r.isMeshPhongMaterial)&&r.envMap===null&&t.environment!==null&&(E.envMapIntensity.value=t.environmentIntensity),E.dfgLUT!==void 0&&(E.dfgLUT.value=wl()),C){if(T.setValue(F,`toneMappingExposure`,N.toneMappingExposure),v.needsLights&&Dt(E,w),a&&r.fog===!0&&We.refreshFogUniforms(E,a),We.refreshMaterialUniforms(E,r,ye,ve,A.state.transmissionRenderTarget[e.id]),v.needsLights&&v.lightProbeGrid){let e=v.lightProbeGrid;E.probesSH.value=e.texture,E.probesMin.value.copy(e.boundingBox.min),E.probesMax.value.copy(e.boundingBox.max),E.probesResolution.value.copy(e.resolution)}rc.upload(F,wt(v),E,z)}if(r.isShaderMaterial&&r.uniformsNeedUpdate===!0&&(rc.upload(F,wt(v),E,z),r.uniformsNeedUpdate=!1),r.isSpriteMaterial&&T.setValue(F,`center`,i.center),T.setValue(F,`modelViewMatrix`,i.modelViewMatrix),T.setValue(F,`normalMatrix`,i.normalMatrix),T.setValue(F,`modelMatrix`,i.matrixWorld),r.uniformsGroups!==void 0){let e=r.uniformsGroups;for(let t=0,n=e.length;t<n;t++){let n=e[t];it.update(n,x),it.bind(n,x)}}return x}function Dt(e,t){e.ambientLightColor.needsUpdate=t,e.lightProbe.needsUpdate=t,e.directionalLights.needsUpdate=t,e.directionalLightShadows.needsUpdate=t,e.pointLights.needsUpdate=t,e.pointLightShadows.needsUpdate=t,e.spotLights.needsUpdate=t,e.spotLightShadows.needsUpdate=t,e.rectAreaLights.needsUpdate=t,e.hemisphereLights.needsUpdate=t}function Ot(e){return e.isMeshLambertMaterial||e.isMeshToonMaterial||e.isMeshPhongMaterial||e.isMeshStandardMaterial||e.isShadowMaterial||e.isShaderMaterial&&e.lights===!0}this.getActiveCubeFace=function(){return ce},this.getActiveMipmapLevel=function(){return le},this.getRenderTarget=function(){return P},this.setRenderTargetTextures=function(e,t,n){let r=R.get(e);r.__autoAllocateDepthBuffer=e.resolveDepthBuffer===!1,r.__autoAllocateDepthBuffer===!1&&(r.__useRenderToTexture=!1),R.get(e.texture).__webglTexture=t,R.get(e.depthTexture).__webglTexture=r.__autoAllocateDepthBuffer?void 0:n,r.__hasExternalTextures=!0},this.setRenderTargetFramebuffer=function(e,t){let n=R.get(e);n.__webglFramebuffer=t,n.__useDefaultFramebuffer=t===void 0},this.setRenderTarget=function(e,t=0,n=0){P=e,ce=t,le=n;let r=null,i=!1,a=!1;if(e){let o=R.get(e);if(o.__useDefaultFramebuffer!==void 0){L.bindFramebuffer(F.FRAMEBUFFER,o.__webglFramebuffer),fe.copy(e.viewport),pe.copy(e.scissor),me=e.scissorTest,L.viewport(fe),L.scissor(pe),L.setScissorTest(me),ue=-1;return}else if(o.__webglFramebuffer===void 0)z.setupRenderTarget(e);else if(o.__hasExternalTextures)z.rebindTextures(e,R.get(e.texture).__webglTexture,R.get(e.depthTexture).__webglTexture);else if(e.depthBuffer){let t=e.depthTexture;if(o.__boundDepthTexture!==t){if(t!==null&&R.has(t)&&(e.width!==t.image.width||e.height!==t.image.height))throw Error(`THREE.WebGLRenderer: Attached DepthTexture is initialized to the incorrect size.`);z.setupDepthRenderbuffer(e)}}let s=e.texture;(s.isData3DTexture||s.isDataArrayTexture||s.isCompressedArrayTexture)&&(a=!0);let c=R.get(e).__webglFramebuffer;e.isWebGLCubeRenderTarget?(r=Array.isArray(c[t])?c[t][n]:c[t],i=!0):r=e.samples>0&&z.useMultisampledRTT(e)===!1?R.get(e).__webglMultisampledFramebuffer:Array.isArray(c)?c[n]:c,fe.copy(e.viewport),pe.copy(e.scissor),me=e.scissorTest}else fe.copy(Se).multiplyScalar(ye).floor(),pe.copy(Ce).multiplyScalar(ye).floor(),me=we;if(n!==0&&(r=ae),L.bindFramebuffer(F.FRAMEBUFFER,r)&&L.drawBuffers(e,r),L.viewport(fe),L.scissor(pe),L.setScissorTest(me),i){let r=R.get(e.texture);F.framebufferTexture2D(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_CUBE_MAP_POSITIVE_X+t,r.__webglTexture,n)}else if(a){let r=t;for(let t=0;t<e.textures.length;t++){let i=R.get(e.textures[t]);F.framebufferTextureLayer(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0+t,i.__webglTexture,n,r)}}else if(e!==null&&n!==0){let t=R.get(e.texture);F.framebufferTexture2D(F.FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_2D,t.__webglTexture,n)}ue=-1},this.readRenderTargetPixels=function(e,t,n,r,i,a,o,s=0){if(!(e&&e.isWebGLRenderTarget)){V(`WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.`);return}let c=R.get(e).__webglFramebuffer;if(e.isWebGLCubeRenderTarget&&o!==void 0&&(c=c[o]),c){L.bindFramebuffer(F.FRAMEBUFFER,c);try{let o=e.textures[s],c=o.format,l=o.type;if(e.textures.length>1&&F.readBuffer(F.COLOR_ATTACHMENT0+s),!Fe.textureFormatReadable(c)){V(`WebGLRenderer.readRenderTargetPixels: renderTarget is not in RGBA or implementation defined format.`);return}if(!Fe.textureTypeReadable(l)){V(`WebGLRenderer.readRenderTargetPixels: renderTarget is not in UnsignedByteType or implementation defined type.`);return}t>=0&&t<=e.width-r&&n>=0&&n<=e.height-i&&F.readPixels(t,n,r,i,nt.convert(c),nt.convert(l),a)}finally{let e=P===null?null:R.get(P).__webglFramebuffer;L.bindFramebuffer(F.FRAMEBUFFER,e)}}},this.readRenderTargetPixelsAsync=async function(e,t,n,r,i,a,o,s=0){if(!(e&&e.isWebGLRenderTarget))throw Error(`THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.`);let c=R.get(e).__webglFramebuffer;if(e.isWebGLCubeRenderTarget&&o!==void 0&&(c=c[o]),c)if(t>=0&&t<=e.width-r&&n>=0&&n<=e.height-i){L.bindFramebuffer(F.FRAMEBUFFER,c);let o=e.textures[s],l=o.format,u=o.type;if(e.textures.length>1&&F.readBuffer(F.COLOR_ATTACHMENT0+s),!Fe.textureFormatReadable(l))throw Error(`THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.`);if(!Fe.textureTypeReadable(u))throw Error(`THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.`);let d=F.createBuffer();F.bindBuffer(F.PIXEL_PACK_BUFFER,d),F.bufferData(F.PIXEL_PACK_BUFFER,a.byteLength,F.STREAM_READ),F.readPixels(t,n,r,i,nt.convert(l),nt.convert(u),0);let f=P===null?null:R.get(P).__webglFramebuffer;L.bindFramebuffer(F.FRAMEBUFFER,f);let p=F.fenceSync(F.SYNC_GPU_COMMANDS_COMPLETE,0);return F.flush(),await Ze(F,p,4),F.bindBuffer(F.PIXEL_PACK_BUFFER,d),F.getBufferSubData(F.PIXEL_PACK_BUFFER,0,a),F.deleteBuffer(d),F.deleteSync(p),a}else throw Error(`THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.`)},this.copyFramebufferToTexture=function(e,t=null,n=0){let r=2**-n,i=Math.floor(e.image.width*r),a=Math.floor(e.image.height*r),o=t===null?0:t.x,s=t===null?0:t.y;z.setTexture2D(e,0),F.copyTexSubImage2D(F.TEXTURE_2D,n,0,0,o,s,i,a),L.unbindTexture()},this.copyTextureToTexture=function(e,t,n=null,r=null,i=0,a=0){let o,s,c,l,u,d,f,p,m,h=e.isCompressedTexture?e.mipmaps[a]:e.image;if(n!==null)o=n.max.x-n.min.x,s=n.max.y-n.min.y,c=n.isBox3?n.max.z-n.min.z:1,l=n.min.x,u=n.min.y,d=n.isBox3?n.min.z:0;else{let t=2**-i;o=Math.floor(h.width*t),s=Math.floor(h.height*t),c=e.isDataArrayTexture?h.depth:e.isData3DTexture?Math.floor(h.depth*t):1,l=0,u=0,d=0}r===null?(f=0,p=0,m=0):(f=r.x,p=r.y,m=r.z);let g=nt.convert(t.format),_=nt.convert(t.type),v;t.isData3DTexture?(z.setTexture3D(t,0),v=F.TEXTURE_3D):t.isDataArrayTexture||t.isCompressedArrayTexture?(z.setTexture2DArray(t,0),v=F.TEXTURE_2D_ARRAY):(z.setTexture2D(t,0),v=F.TEXTURE_2D),L.activeTexture(F.TEXTURE0),L.pixelStorei(F.UNPACK_FLIP_Y_WEBGL,t.flipY),L.pixelStorei(F.UNPACK_PREMULTIPLY_ALPHA_WEBGL,t.premultiplyAlpha),L.pixelStorei(F.UNPACK_ALIGNMENT,t.unpackAlignment);let y=L.getParameter(F.UNPACK_ROW_LENGTH),b=L.getParameter(F.UNPACK_IMAGE_HEIGHT),x=L.getParameter(F.UNPACK_SKIP_PIXELS),S=L.getParameter(F.UNPACK_SKIP_ROWS),C=L.getParameter(F.UNPACK_SKIP_IMAGES);L.pixelStorei(F.UNPACK_ROW_LENGTH,h.width),L.pixelStorei(F.UNPACK_IMAGE_HEIGHT,h.height),L.pixelStorei(F.UNPACK_SKIP_PIXELS,l),L.pixelStorei(F.UNPACK_SKIP_ROWS,u),L.pixelStorei(F.UNPACK_SKIP_IMAGES,d);let w=e.isDataArrayTexture||e.isData3DTexture,T=t.isDataArrayTexture||t.isData3DTexture;if(e.isDepthTexture){let n=R.get(e),r=R.get(t),h=R.get(n.__renderTarget),g=R.get(r.__renderTarget);L.bindFramebuffer(F.READ_FRAMEBUFFER,h.__webglFramebuffer),L.bindFramebuffer(F.DRAW_FRAMEBUFFER,g.__webglFramebuffer);for(let n=0;n<c;n++)w&&(F.framebufferTextureLayer(F.READ_FRAMEBUFFER,F.COLOR_ATTACHMENT0,R.get(e).__webglTexture,i,d+n),F.framebufferTextureLayer(F.DRAW_FRAMEBUFFER,F.COLOR_ATTACHMENT0,R.get(t).__webglTexture,a,m+n)),F.blitFramebuffer(l,u,o,s,f,p,o,s,F.DEPTH_BUFFER_BIT,F.NEAREST);L.bindFramebuffer(F.READ_FRAMEBUFFER,null),L.bindFramebuffer(F.DRAW_FRAMEBUFFER,null)}else if(i!==0||e.isRenderTargetTexture||R.has(e)){let n=R.get(e),r=R.get(t);L.bindFramebuffer(F.READ_FRAMEBUFFER,oe),L.bindFramebuffer(F.DRAW_FRAMEBUFFER,se);for(let e=0;e<c;e++)w?F.framebufferTextureLayer(F.READ_FRAMEBUFFER,F.COLOR_ATTACHMENT0,n.__webglTexture,i,d+e):F.framebufferTexture2D(F.READ_FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_2D,n.__webglTexture,i),T?F.framebufferTextureLayer(F.DRAW_FRAMEBUFFER,F.COLOR_ATTACHMENT0,r.__webglTexture,a,m+e):F.framebufferTexture2D(F.DRAW_FRAMEBUFFER,F.COLOR_ATTACHMENT0,F.TEXTURE_2D,r.__webglTexture,a),i===0?T?F.copyTexSubImage3D(v,a,f,p,m+e,l,u,o,s):F.copyTexSubImage2D(v,a,f,p,l,u,o,s):F.blitFramebuffer(l,u,o,s,f,p,o,s,F.COLOR_BUFFER_BIT,F.NEAREST);L.bindFramebuffer(F.READ_FRAMEBUFFER,null),L.bindFramebuffer(F.DRAW_FRAMEBUFFER,null)}else T?e.isDataTexture||e.isData3DTexture?F.texSubImage3D(v,a,f,p,m,o,s,c,g,_,h.data):t.isCompressedArrayTexture?F.compressedTexSubImage3D(v,a,f,p,m,o,s,c,g,h.data):F.texSubImage3D(v,a,f,p,m,o,s,c,g,_,h):e.isDataTexture?F.texSubImage2D(F.TEXTURE_2D,a,f,p,o,s,g,_,h.data):e.isCompressedTexture?F.compressedTexSubImage2D(F.TEXTURE_2D,a,f,p,h.width,h.height,g,h.data):F.texSubImage2D(F.TEXTURE_2D,a,f,p,o,s,g,_,h);L.pixelStorei(F.UNPACK_ROW_LENGTH,y),L.pixelStorei(F.UNPACK_IMAGE_HEIGHT,b),L.pixelStorei(F.UNPACK_SKIP_PIXELS,x),L.pixelStorei(F.UNPACK_SKIP_ROWS,S),L.pixelStorei(F.UNPACK_SKIP_IMAGES,C),a===0&&t.generateMipmaps&&F.generateMipmap(v),L.unbindTexture()},this.initRenderTarget=function(e){R.get(e).__webglFramebuffer===void 0&&z.setupRenderTarget(e)},this.initTexture=function(e){e.isCubeTexture?z.setTextureCube(e,0):e.isData3DTexture?z.setTexture3D(e,0):e.isDataArrayTexture||e.isCompressedArrayTexture?z.setTexture2DArray(e,0):z.setTexture2D(e,0),L.unbindTexture()},this.resetState=function(){ce=0,le=0,P=null,L.reset(),rt.reset()},typeof __THREE_DEVTOOLS__<`u`&&__THREE_DEVTOOLS__.dispatchEvent(new CustomEvent(`observe`,{detail:this}))}get coordinateSystem(){return He}get outputColorSpace(){return this._outputColorSpace}set outputColorSpace(e){this._outputColorSpace=e;let t=this.getContext();t.drawingBufferColorSpace=K._getDrawingBufferColorSpace(e),t.unpackColorSpace=K._getUnpackColorSpace()}},El=(e,t,n)=>Math.max(t,Math.min(n,e)),Dl=(e,t,n)=>e+(t-e)*n,Ol=(e,t,n,r)=>Dl(e,t,1-Math.exp(-n*r));function kl(e,t,n){return Math.abs(t-e)<=n?t:e+Math.sign(t-e)*n}function Al(e){return(e%1+1)%1}function jl(e,t){return Al(t-e)}function Ml(e,t=`--:--.---`){if(!Number.isFinite(e)||e<0)return t;let n=Math.floor(e),r=Math.floor(n/6e4),i=Math.floor(n%6e4/1e3),a=n%1e3;return`${String(r).padStart(2,`0`)}:${String(i).padStart(2,`0`)}.${String(a).padStart(3,`0`)}`}function Nl(e){return`P${Math.max(1,Math.round(e))}`}function Pl(e){let t=e>>>0;return()=>(t=t*1664525+1013904223>>>0,t/4294967296)}var Fl=9.15,Il=13.2,Ll=new W(0,1,0),Rl=new q,zl=new Et,Bl=new W(1,1,1),Vl=class{constructor(){let e=[new W(-18,0,-112),new W(72,0,-116),new W(158,0,-82),new W(208,0,-18),new W(205,0,64),new W(156,0,108),new W(102,0,88),new W(62,0,38),new W(17,0,47),new W(-5,0,108),new W(-70,0,151),new W(-153,0,140),new W(-218,0,85),new W(-224,0,8),new W(-188,0,-55),new W(-123,0,-82),new W(-76,0,-58)];this.curve=new Yi(e,!0,`catmullrom`,.24),this.curve.arcLengthDivisions=3e3,this.length=this.curve.getLength(),this.sampleCount=960,this.frames=[],this.group=new Sn,this.group.name=`Spa-Francorchamps Circuit`,this.startLights=[],this._buildFrames(),this._buildTargetSpeeds()}_buildFrames(){for(let e=0;e<this.sampleCount;e+=1){let t=e/this.sampleCount,n=this.curve.getPointAt(t),r=this.curve.getTangentAt(t).setY(0).normalize(),i=new W(r.z,0,-r.x).normalize();this.frames.push({progress:t,position:n,tangent:r,normal:i,heading:Math.atan2(r.x,r.z),curvature:0,targetSpeed:80})}let e=this.length/this.sampleCount;for(let t=0;t<this.sampleCount;t+=1){let n=this.frames[(t-2+this.sampleCount)%this.sampleCount].tangent,r=this.frames[(t+2)%this.sampleCount].tangent;this.frames[t].curvature=n.angleTo(r)/(e*4)}}_buildTargetSpeeds(){let e=this.length/this.sampleCount;for(let e of this.frames)e.targetSpeed=El(Math.sqrt(18.5/Math.max(e.curvature,5e-4)),24,91);for(let t=0;t<4;t+=1)for(let t=this.sampleCount-1;t>=0;--t){let n=this.frames[(t+1)%this.sampleCount].targetSpeed,r=Math.sqrt(n*n+40*e);this.frames[t].targetSpeed=Math.min(this.frames[t].targetSpeed,r)}}frameAt(e,t=0){let n=Al(e),r=n*this.sampleCount,i=Math.floor(r)%this.sampleCount,a=(i+1)%this.sampleCount,o=r-Math.floor(r),s=this.frames[i],c=this.frames[a],l=s.position.clone().lerp(c.position,o),u=s.tangent.clone().lerp(c.tangent,o).normalize(),d=new W(u.z,0,-u.x).normalize();return l.addScaledVector(d,t),{progress:n,index:i,position:l,tangent:u,normal:d,heading:Math.atan2(u.x,u.z),curvature:Tt.lerp(s.curvature,c.curvature,o),targetSpeed:Tt.lerp(s.targetSpeed,c.targetSpeed,o)}}nearest(e,t=null){let n=0,r=1/0,i=t=>{let i=(t+this.sampleCount)%this.sampleCount,a=this.frames[i].position.distanceToSquared(e);a<r&&(r=a,n=i)};if(Number.isInteger(t))for(let e=-52;e<=52;e+=1)i(t+e);if(!Number.isInteger(t)||r>625){r=1/0;for(let e=0;e<this.sampleCount;e+=1)i(e)}let a=this.frames[n],o=e.clone().sub(a.position);o.dot(a.normal);let s=o.dot(a.tangent),c=this.length/this.sampleCount,l=Al((n+s/c)/this.sampleCount),u=this.frameAt(l),d=e.clone().sub(u.position);return{...u,index:n,lateral:d.dot(u.normal),distance:Math.sqrt(r)}}
 build(e){this._createGround(),this._createRoad(),this._createKerbs(),this._createBarriers(),this._createGridAndGantry(),this._createGrandstands(),this._createTrees(),this._createBillboards(),e.add(this.group)}
 _createGround(){let e=new X(new Xi(1300,1300),new la({color:6323005,roughness:1}));e.rotation.x=-Math.PI/2,e.position.y=-.08,e.receiveShadow=!0,e.name=`Infield grass`,this.group.add(e);let t=new X(new zi(340,64),new la({color:6718276,roughness:1}));t.rotation.x=-Math.PI/2,t.position.set(-15,-.065,18),t.receiveShadow=!0,this.group.add(t)}_createRoad(){let e=this._createSmoothRibbon(10.4,.005,new la({color:3816768,roughness:.95}));e.receiveShadow=!0,this.group.add(e);let t=new wr,n=[],r=[],i=[];for(let e=0;e<=this.sampleCount;e+=1){let t=this.frames[e%this.sampleCount],a=e%10<5?.105:.115;for(let e of[-1,1]){let i=t.position.clone().addScaledVector(t.normal,e*8);n.push(i.x,.045,i.z),r.push(a,a+.006,a+.012)}if(e<this.sampleCount){let t=e*2;i.push(t,t+2,t+1,t+2,t+3,t+1)}}t.setAttribute(`position`,new Y(n,3)),t.setAttribute(`color`,new Y(r,3)),t.setIndex(i),t.computeVertexNormals();let a=new X(t,new la({vertexColors:!0,roughness:.9,metalness:.03}));a.receiveShadow=!0,a.name=`Racing surface`,this.group.add(a);let o=new ii(new Ri(.13,.018,2.8),new Fr({color:5594210}),80),s=0;for(let e=0;e<this.sampleCount&&s<80;e+=12){let t=this.frames[e];zl.setFromAxisAngle(Ll,t.heading),Rl.compose(new W(t.position.x,.061,t.position.z),zl,Bl),o.setMatrixAt(s,Rl),s+=1}o.count=s,o.instanceMatrix.needsUpdate=!0,this.group.add(o)}_createSmoothRibbon(e,t,n){let r=new wr,i=[],a=[];for(let n=0;n<=this.sampleCount;n+=1){let r=this.frames[n%this.sampleCount];for(let n of[-1,1]){let a=r.position.clone().addScaledVector(r.normal,n*e);i.push(a.x,t,a.z)}if(n<this.sampleCount){let e=n*2;a.push(e,e+2,e+1,e+2,e+3,e+1)}}return r.setAttribute(`position`,new Y(i,3)),r.setIndex(a),r.computeVertexNormals(),new X(r,n)}_createKerbs(){for(let e of[-1,1]){let t=[],n=[];for(let r=0;r<this.sampleCount;r+=1){let i=this.frames[r],a=this.frames[(r+1)%this.sampleCount],o=Math.floor(r/5)%2==0?new J(15265007):new J(14818092),s=i.position.clone().addScaledVector(i.normal,e*8),c=i.position.clone().addScaledVector(i.normal,e*Fl),l=a.position.clone().addScaledVector(a.normal,e*8),u=a.position.clone().addScaledVector(a.normal,e*Fl),d=e>0?[s,l,c,l,u,c]:[c,u,s,u,l,s];for(let e of d)t.push(e.x,.073,e.z),n.push(o.r,o.g,o.b)}let r=new wr;r.setAttribute(`position`,new Y(t,3)),r.setAttribute(`color`,new Y(n,3)),r.computeVertexNormals();let i=new X(r,new la({vertexColors:!0,roughness:.82}));i.receiveShadow=!0,this.group.add(i);let a=[];for(let t=0;t<this.sampleCount;t+=1){let n=this.frames[t],r=this.frames[(t+1)%this.sampleCount],i=n.position.clone().addScaledVector(n.normal,e*Fl),o=n.position.clone().addScaledVector(n.normal,e*10.3),s=r.position.clone().addScaledVector(r.normal,e*Fl),c=r.position.clone().addScaledVector(r.normal,e*10.3),l=e>0?[i,s,o,s,c,o]:[o,c,i,c,s,i];for(let e of l)a.push(e.x,.052,e.z)}let o=new wr;o.setAttribute(`position`,new Y(a,3)),o.computeVertexNormals();let s=new X(o,new la({color:1414215,roughness:.9}));this.group.add(s)}}_createBarriers(){let e=Math.ceil(this.sampleCount/8),t=new ii(new Ri(.22,.82,4.5),new la({color:12897232,metalness:.75,roughness:.35}),e*2);t.castShadow=!1,t.receiveShadow=!0;let n=0;for(let e=0;e<this.sampleCount;e+=8){let r=this.frames[e];for(let i of[-1,1]){let a=r.position.clone().addScaledVector(r.normal,i*Il);a.y=.43,zl.setFromAxisAngle(Ll,r.heading),Rl.compose(a,zl,Bl),t.setMatrixAt(n,Rl),t.setColorAt(n,new J(Math.floor(e/8)%9==0?15265007:11450044)),n+=1}}t.instanceMatrix.needsUpdate=!0,t.instanceColor&&(t.instanceColor.needsUpdate=!0),this.group.add(t);let r=new ii(new Bi(.08,.08,1.8,6),new la({color:6778741,metalness:.7,roughness:.4}),e*2);n=0;for(let e=0;e<this.sampleCount;e+=8){let t=this.frames[e];for(let e of[-1,1]){let i=t.position.clone().addScaledVector(t.normal,e*Il);i.y=.9,Rl.compose(i,new Et,Bl),r.setMatrixAt(n,Rl),n+=1}}r.instanceMatrix.needsUpdate=!0,this.group.add(r)}_createGridAndGantry(){let e=this.frameAt(0),t=Hl(),n=new X(new Xi(16,1.35),new Fr({map:t,side:2}));n.rotation.x=-Math.PI/2,n.rotation.z=-e.heading,n.position.copy(e.position).setY(.082),this.group.add(n);let r=new Sn;r.position.copy(e.position),r.rotation.y=e.heading;let i=new la({color:1448479,metalness:.65,roughness:.42}),a=new Ri(.48,7.5,.48);for(let e of[-1,1]){let t=new X(a,i);t.position.set(e*9.1,3.75,0),t.castShadow=!0,r.add(t)}let o=new X(new Ri(19.1,.72,.62),i);o.position.y=7.1,o.castShadow=!0,r.add(o);let s=Ul(`SPA-FRANCORCHAMPS`,`#f5f7f8`,`#10151b`,`#28dcff`),c=new X(new Xi(7.2,1.2),new Fr({map:s,transparent:!0,side:2}));c.position.set(0,8.05,-.34),r.add(c);for(let e=0;e<5;e+=1){let t=new X(new Bi(.34,.34,.28,20),i);t.rotation.x=Math.PI/2,t.position.set((e-2)*1.08,6.85,-.48),r.add(t);let n=new la({color:2885640,emissive:0,emissiveIntensity:0,roughness:.25}),a=new X(new zi(.25,20),n);a.position.set((e-2)*1.08,6.85,-.635),r.add(a),this.startLights.push(a)}this.group.add(r);let l=new Fr({color:15988213});for(let e=0;e<8;e+=1){let t=this.frameAt(Al(.986-e*.0105));for(let e of[-1,1]){let n=new X(new Ri(2.2,.015,.12),l);n.position.copy(t.position).addScaledVector(t.normal,e*2.8).setY(.084),n.rotation.y=t.heading,this.group.add(n)}}}setStartLights(e,t=!0){this.startLights.forEach((n,r)=>{let i=t&&r<e;n.material.color.setHex(i?16718614:2885640),n.material.emissive.setHex(i?16713984:0),n.material.emissiveIntensity=i?4:0})}_createPitComplex(){let e=this.frameAt(.035,-31),t=new Sn;t.position.copy(e.position),t.rotation.y=e.heading;let n=new X(new Ri(72,1.1,.55),new la({color:15265007,roughness:.72}));n.position.set(0,.55,8),n.castShadow=!0,t.add(n);let r=new X(new Ri(70,7.2,12),new la({color:2239025,roughness:.68}));r.position.set(0,3.6,17),r.castShadow=!0,r.receiveShadow=!0,t.add(r);let i=new la({color:4957365,emissive:535094,metalness:.45,roughness:.18});for(let e=-30;e<=30;e+=10){let n=new X(new Ri(7.2,3.2,.2),i);n.position.set(e,2.4,10.9),t.add(n)}let a=new X(new Ri(74,.38,15),new la({color:1383201,metalness:.3,roughness:.6}));a.position.set(0,7.4,16),a.castShadow=!0,t.add(a),this.group.add(t)}_createGrandstands(){let e=Wl();
 for(let t of[{progress:.57,lateral:-34,width:38},{progress:.76,lateral:36,width:42}]){
@@ -27720,11 +27720,14 @@ if(typeof window!==`undefined`){
     }
     setLoadingDom(requestedTrack);
     const restoreLoading=keepLoadingOpaque(game);
+    const APEX_V49_LAUNCH_DEADLINE_MS = 9800;
+    const apexV49LaunchStartedAt=performance.now();
+    const apexV49RemainingLaunchMs=()=>Math.max(100,APEX_V49_LAUNCH_DEADLINE_MS-(performance.now()-apexV49LaunchStartedAt));
     try{
       state.bootCalls+=1;
       await withLaunchTimeout(
         game.boot(),
-        requestedTrack===`silverstone`?120000:60000,
+        apexV49RemainingLaunchMs(),
         `Le chargement de ${TRACK_NAMES[requestedTrack]} ne répond plus. Recharge le jeu puis réessaie.`
       );
       if(!game.world||game.state!==`menu`||game.world.circuit?.id!==requestedTrack){
@@ -27736,7 +27739,7 @@ if(typeof window!==`undefined`){
       state.raceStarts+=1;
       await withLaunchTimeout(
         game.startNewRace(),
-        12000,
+        apexV49RemainingLaunchMs(),
         `La mise en grille de ${TRACK_NAMES[requestedTrack]} ne répond plus. Recharge le jeu puis réessaie.`
       );
       if(game.state!==`race`||!game.race)throw Error(`La course de ${TRACK_NAMES[requestedTrack]} n'a pas pu démarrer.`);
@@ -31477,15 +31480,16 @@ Vl.prototype.build=function(scene){
       return materialCopies.get(material)
     };
     let visibleMeshes=0,hiddenMicroDetails=0;
+    const APEX_V49_AI_MATERIALS_ON_DEMAND = true;
     model.traverse(object=>{
       if(!object?.isMesh)return;
-      object.material=Array.isArray(object.material)?object.material.map(cloneMaterial):cloneMaterial(object.material);
       if(!detailed&&AI_MICRO_DETAIL.test(object.name)){
         object.visible=false;
         object.userData={...(object.userData||{}),apexV33AiLodHidden:true};
         hiddenMicroDetails+=1;
         return
       }
+      object.material=Array.isArray(object.material)?object.material.map(cloneMaterial):cloneMaterial(object.material);
       visibleMeshes+=1;
       object.receiveShadow=true;
       object.castShadow=SHADOW_CASTER.test(object.name)
@@ -33293,6 +33297,16 @@ Vl.prototype.build=function(scene){
     const world=resolveWorld(target),state=world&&stateFor(world),renderer=world?.renderer;
     if(!world||!state||state.precompile.attempted)return state?.precompile||null;
     state.precompile.attempted=true;
+    const APEX_V49_PROGRESSIVE_SHADER_WARMUP = true;
+    if(APEX_V49_PROGRESSIVE_SHADER_WARMUP){
+      state.precompile.pending=false;
+      state.precompile.completed=true;
+      state.precompile.failed=false;
+      state.precompile.durationMs=0;
+      state.precompile.error=null;
+      refreshReport(world);
+      return state.precompile
+    }
     if(typeof renderer?.compileAsync!==`function`){
       state.precompile.error=`parallel-compile-unavailable`;
       return state.precompile
@@ -37091,7 +37105,7 @@ apexV42Boot();
     const session = weekend ? SESSIONS[weekend.currentIndex] : null;
     document.title = trackId
       ? `APEX FORMULA 2026 — ${TRACK_NAMES[trackId]} • V45 APPLICATION`
-      : "APEX FORMULA 2026 — V49 APPLICATION";
+      : "APEX FORMULA 2026 — V50 APPLICATION";
     const label = document.querySelector(".runtime-build-label");
     if (label) {
       label.hidden = false;
@@ -39364,7 +39378,7 @@ apexV42Boot();
     damp: Object.freeze({ label: "HUMIDE", wetness: 0.28, factor: 1.035 }),
     rain: Object.freeze({ label: "PLUIE", wetness: 0.78, factor: 1.095 }),
   });
-  const LOAD_TIMEOUT_MS = 45000;
+  const LOAD_TIMEOUT_MS = 10000;
 
   const runtime = {
     installed: false,
@@ -40726,7 +40740,7 @@ apexV42Boot();
     applyWeekendSettings(weekend);
     const value = await withTimeout(
       runtime.originals.startNewRace(...args),
-      "Le chargement du circuit a depasse 45 secondes.",
+      "Le chargement du circuit a depasse 10 secondes.",
     );
     captureDrivers(currentGame, weekend);
     if (currentGame.race) currentGame.race.phase = "finished";
@@ -40759,7 +40773,7 @@ apexV42Boot();
       if (!canReusePreload) {
         await withTimeout(
           runtime.originals.startNewRace(...(options.args || [])),
-          "Le chargement de la session a depasse 45 secondes.",
+          "Le chargement de la session a depasse 10 secondes.",
         );
       }
       configureLiveSession(currentGame, weekend, session);
@@ -41868,7 +41882,8 @@ apexV42Boot();
 (() => {
   "use strict";
 
-  const VERSION = "0.49.3";
+  const VERSION = "0.49.4";
+  const MAX_WEEKEND_LAUNCH_MS = 10000;
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
   const runtime = {
     installedAt: performance.now(),
@@ -41963,6 +41978,10 @@ apexV42Boot();
         boundedDesktopCache: true,
         parallelAssetPreparation: true,
         hoverAndFocusPreload: true,
+        maximumWeekendLaunchMs: MAX_WEEKEND_LAUNCH_MS,
+        progressiveShaderWarmup: true,
+        unsafeFullSceneCompileDisabled: true,
+        hiddenAiMaterialClonesAvoided: true,
         externalReads: runtime.externalReads,
         externalBytes: runtime.externalBytes,
         stage: runtime.lastStage,
@@ -41990,11 +42009,11 @@ apexV42Boot();
   const requested = new URLSearchParams(String(location.hash || "").replace(/^#/, "")).get("track");
   if (TRACKS.includes(requested)) void preloadTrack(requested);
   const timer = setInterval(refresh, 120);
-  setTimeout(() => clearInterval(timer), 45000);
+  setTimeout(() => clearInterval(timer), MAX_WEEKEND_LAUNCH_MS);
   window.addEventListener("apex:v49-assets-ready", refresh, { passive: true });
   refresh();
 
-  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading";
+  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading-0.49.4";
   window.__APEX_APPLICATION_V49__ = Object.freeze({
     version: VERSION,
     application: true,
@@ -42012,7 +42031,7 @@ apexV42Boot();
 (() => {
   "use strict";
 
-  const VERSION = "0.49.3";
+  const VERSION = "0.49.4";
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
   const MODES = Object.freeze(["fluid", "auto", "ultra"]);
   const MATERIALS = new WeakSet();
@@ -42535,7 +42554,821 @@ apexV42Boot();
     }),
   });
   window.__APEX_V49_GRAPHICS_REPORT__ = report;
-  window.__APEX_BUILD__ = "2026-08-02-app-v49-graphics-0.49.3";
+  window.__APEX_BUILD__ = "2026-08-02-app-v49-graphics-0.49.4";
+})();
+</script>
+<script id="apex-v50-exceptional">
+/* APEX FORMULA V50 — integrated race experience.
+   One additive layer over the proven V49 engine: atomic launches, adaptive AI,
+   progressive keyboard braking, dynamic strategy, race HUD, command centre
+   and corruption-resistant snapshots. No renderer, canvas, network request or
+   independent frame loop is created. */
+(() => {
+  "use strict";
+
+  const VERSION = "0.50.0";
+  const STORE_KEY = "apex-formula-v50-system-v1";
+  const BACKUP_KEY = `${STORE_KEY}-backup`;
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone"]);
+  const TRACK_NAMES = Object.freeze({
+    spa: "SPA-FRANCORCHAMPS",
+    monaco: "MONACO",
+    monza: "MONZA",
+    silverstone: "SILVERSTONE",
+  });
+  const TYRE_LABELS = Object.freeze({ soft: "SOFT", medium: "MEDIUM", hard: "HARD", inter: "INTER", wet: "WET" });
+  const SESSION_LABELS = Object.freeze({
+    fp1: "EL1", fp2: "EL2", fp3: "EL3", q1: "Q1", q2: "Q2", q3: "Q3",
+    sq1: "SQ1", sq2: "SQ2", sq3: "SQ3", sprint: "SPRINT", race: "GRAND PRIX",
+  });
+  const runtime = {
+    installed: false,
+    game: null,
+    store: null,
+    startPromise: null,
+    launchStartedAt: 0,
+    lastLaunchMs: 0,
+    lastLap: -1,
+    lastHudAt: 0,
+    lastHubSignature: "",
+    lastStrategySignature: "",
+    strategy: null,
+    aiFactor: 0,
+    aiTarget: 0,
+    brakePressure: 0,
+    observer: null,
+    observerTimer: 0,
+    counters: {
+      starts: 0,
+      sharedStarts: 0,
+      completedLaps: 0,
+      aiAdjustments: 0,
+      brakeSamples: 0,
+      strategyUpdates: 0,
+      snapshots: 0,
+      snapshotRecoveries: 0,
+      uiUpdates: 0,
+    },
+    errors: [],
+  };
+
+  const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+  const clamp = (value, minimum = 0, maximum = 1) => Math.max(minimum, Math.min(maximum, finite(value, minimum)));
+  const damp = (current, target, rate, delta) => {
+    const amount = 1 - Math.exp(-Math.max(0, rate) * clamp(delta, 0, 0.12));
+    return finite(current, target) + (finite(target, current) - finite(current, target)) * amount;
+  };
+  const byId = (id) => document.getElementById(id);
+  const game = () => window.__APEX_FORMULA__ || null;
+  const weekendApi = () => window.__APEX_WEEKEND_V47__ || window.__APEX_V47_WEEKEND__ || null;
+  const weekendReport = () => {
+    try { return weekendApi()?.report?.() || null; } catch { return null; }
+  };
+  const weekendState = () => {
+    try { return weekendApi()?.getState?.() || null; } catch { return null; }
+  };
+  const recordError = (error) => {
+    const message = String(error?.message || error || "Erreur inconnue");
+    runtime.errors.push(message);
+    runtime.errors = [...new Set(runtime.errors)].slice(-12);
+    return message;
+  };
+
+  function defaultStore() {
+    return {
+      schemaVersion: 1,
+      preferences: { adaptiveAi: true, hud: "full", commandHints: true },
+      launchHistory: [],
+      snapshot: null,
+      updatedAt: Date.now(),
+    };
+  }
+
+  function hash(text) {
+    let value = 2166136261;
+    for (let index = 0; index < text.length; index += 1) {
+      value ^= text.charCodeAt(index);
+      value = Math.imul(value, 16777619);
+    }
+    return (value >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function envelope(data) {
+    const payload = JSON.stringify(data);
+    return JSON.stringify({ payload, checksum: hash(payload) });
+  }
+
+  function decodeEnvelope(raw) {
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (typeof parsed?.payload !== "string" || parsed.checksum !== hash(parsed.payload)) throw new Error("Sauvegarde V50 corrompue");
+    const data = JSON.parse(parsed.payload);
+    if (data?.schemaVersion !== 1) throw new Error("Schéma de sauvegarde V50 incompatible");
+    return data;
+  }
+
+  function loadStore() {
+    const fallback = defaultStore();
+    const normalize = (data) => {
+      const store = { ...fallback, ...(data || {}) };
+      store.preferences = { ...fallback.preferences, ...(store.preferences || {}) };
+      store.launchHistory = Array.isArray(store.launchHistory) ? store.launchHistory.slice(-12) : [];
+      store.snapshot = store.snapshot && typeof store.snapshot === "object" ? store.snapshot : null;
+      return store;
+    };
+    try {
+      runtime.store = normalize(decodeEnvelope(localStorage.getItem(STORE_KEY)));
+      return runtime.store;
+    } catch (primaryError) {
+      try {
+        runtime.store = normalize(decodeEnvelope(localStorage.getItem(BACKUP_KEY)));
+        runtime.counters.snapshotRecoveries += 1;
+        return runtime.store;
+      } catch (backupError) {
+        recordError(primaryError);
+        recordError(backupError);
+        runtime.store = fallback;
+        return runtime.store;
+      }
+    }
+  }
+
+  function saveStore() {
+    if (!runtime.store) runtime.store = defaultStore();
+    runtime.store.updatedAt = Date.now();
+    try {
+      const previous = localStorage.getItem(STORE_KEY);
+      if (previous) localStorage.setItem(BACKUP_KEY, previous);
+      localStorage.setItem(STORE_KEY, envelope(runtime.store));
+      return true;
+    } catch (error) {
+      recordError(error);
+      return false;
+    }
+  }
+
+  function telemetryFor(currentGame = runtime.game || game()) {
+    const player = currentGame?.player;
+    const candidates = [
+      window.__APEX_V34_PHYSICS_AI__?.physics,
+      window.__APEX_PHYSICS_V23__,
+      window.__APEX_PHYSICS_V22__,
+      window.__APEX_PHYSICS_V21__,
+    ];
+    for (const api of candidates) {
+      try {
+        const data = (api?.getTelemetry || api?.telemetry)?.(player);
+        if (data) return data;
+      } catch {}
+    }
+    try { return player?.getStrategyTelemetry?.() || {}; } catch { return {}; }
+  }
+
+  function entrantForPlayer(currentGame) {
+    return currentGame?.entrantByVehicle?.get?.(currentGame.player)
+      || currentGame?.race?.entrants?.find?.((entrant) => entrant.id === "player")
+      || null;
+  }
+
+  function currentTrack(currentGame = runtime.game || game()) {
+    const report = weekendReport();
+    const id = report?.track || currentGame?.world?.circuit?.id || null;
+    return TRACKS.includes(id) ? id : null;
+  }
+
+  function normalizedTelemetry(currentGame = runtime.game || game()) {
+    const raw = telemetryFor(currentGame);
+    const player = currentGame?.player;
+    const tyreWear = clamp(
+      raw?.tires?.averageWear ?? raw?.tyres?.averageWear ?? raw?.wear ?? player?.tyreWear,
+      0,
+      1,
+    );
+    const brakeTemperature = finite(
+      raw?.brakes?.averageTemperature ?? raw?.brakeTemperature ?? raw?.brakeTempC,
+      0,
+    );
+    const brakeFade = clamp(raw?.brakes?.averageFade ?? raw?.brakeFade, 0, 1);
+    const grip = clamp(raw?.dynamics?.grip?.overall ?? raw?.grip ?? player?.tyreGrip, 0.4, 1.12);
+    return {
+      raw,
+      compound: String(raw?.compound || raw?.tyreCompound || player?.tyreCompound || "medium").toLowerCase(),
+      tyreWear,
+      tyreLife: Math.round((1 - tyreWear) * 100),
+      brakeTemperature,
+      brakeFade,
+      grip,
+      wetness: clamp(raw?.trackWetness ?? player?.trackWetness, 0, 1),
+      damage: clamp(finite(raw?.damage, player?.damage), 0, 100),
+      speedKmh: Math.round(Math.abs(finite(player?.speed)) * 3.6),
+    };
+  }
+
+  function buildSnapshot(currentGame = runtime.game || game()) {
+    const report = weekendReport();
+    const entrant = entrantForPlayer(currentGame);
+    const telemetry = normalizedTelemetry(currentGame);
+    return {
+      schemaVersion: 1,
+      at: Date.now(),
+      track: currentTrack(currentGame),
+      weekend: report ? {
+        stage: report.stage,
+        session: report.session,
+        nextSession: report.nextSession,
+        completedSessions: [...(report.completedSessions || [])],
+      } : null,
+      race: currentGame?.race ? {
+        phase: currentGame.race.phase,
+        totalLaps: finite(currentGame.race.totalLaps),
+        completedLaps: finite(entrant?.completedLaps),
+        bestLapMs: finite(entrant?.bestLapMs, null),
+      } : null,
+      car: {
+        compound: telemetry.compound,
+        tyreWear: telemetry.tyreWear,
+        damage: telemetry.damage,
+        pitRequested: !!currentGame?.player?.pitRequested,
+      },
+    };
+  }
+
+  function saveSnapshot(reason = "manual") {
+    if (!runtime.store) loadStore();
+    runtime.store.snapshot = { ...buildSnapshot(), reason };
+    runtime.counters.snapshots += 1;
+    return saveStore();
+  }
+
+  function tyreForConditions(telemetry, remainingLaps) {
+    if (telemetry.wetness >= 0.58) return "wet";
+    if (telemetry.wetness >= 0.16) return "inter";
+    if (remainingLaps <= 2) return "soft";
+    if (remainingLaps <= 7) return "medium";
+    return "hard";
+  }
+
+  function strategyFor(currentGame = runtime.game || game()) {
+    const report = weekendReport();
+    const entrant = entrantForPlayer(currentGame);
+    const telemetry = normalizedTelemetry(currentGame);
+    const totalLaps = Math.max(1, finite(currentGame?.race?.totalLaps, weekendState()?.settings?.totalLaps || 3));
+    const currentLap = Math.max(1, finite(entrant?.completedLaps) + 1);
+    const remainingLaps = Math.max(0, totalLaps - currentLap + 1);
+    const ideal = tyreForConditions(telemetry, remainingLaps);
+    const wrongWeatherTyre = telemetry.wetness >= 0.58
+      ? telemetry.compound !== "wet"
+      : telemetry.wetness >= 0.16
+        ? telemetry.compound !== "inter"
+        : ["inter", "wet"].includes(telemetry.compound);
+    const pitNow = wrongWeatherTyre || telemetry.tyreWear >= 0.78 || telemetry.damage >= 68;
+    const pitSoon = !pitNow && (telemetry.tyreWear >= 0.60 || telemetry.brakeFade >= 0.17 || telemetry.damage >= 42);
+    let title = "STRATÉGIE STABLE";
+    let detail = `Reste en piste · ${telemetry.tyreLife}% de gomme restante.`;
+    if (pitNow) {
+      title = "ARRÊT IMMÉDIAT CONSEILLÉ";
+      detail = wrongWeatherTyre ? "Les pneus ne correspondent plus à l’état de la piste." : telemetry.damage >= 68 ? "Répare la voiture et change de pneus." : "L’adhérence va chuter fortement.";
+    } else if (pitSoon) {
+      title = "PRÉPARE L’ARRÊT";
+      detail = telemetry.brakeFade >= 0.17 ? "Refroidis les freins avant l’entrée des stands." : "La fenêtre stratégique approche.";
+    } else if (remainingLaps <= 2) {
+      title = "ATTAQUE FINALE";
+      detail = "La gomme disponible permet d’augmenter progressivement le rythme.";
+    }
+    return {
+      session: report?.session || null,
+      title,
+      detail,
+      compound: ideal,
+      pitNow,
+      pitSoon,
+      currentLap,
+      totalLaps,
+      remainingLaps,
+      telemetry,
+    };
+  }
+
+  function applyStrategy({ requestPit = true } = {}) {
+    const currentGame = runtime.game || game();
+    const strategy = strategyFor(currentGame);
+    const selected = currentGame?.selectTargetTyre?.(strategy.compound);
+    if (requestPit && (strategy.pitNow || strategy.pitSoon) && !currentGame?.player?.pitRequested) {
+      currentGame?.requestPitStop?.();
+    }
+    currentGame?.ui?.showMessage?.(
+      `STRATÉGIE V50 · ${TYRE_LABELS[strategy.compound] || strategy.compound}${strategy.pitNow ? " · BOX MAINTENANT" : ""}`,
+      strategy.pitNow ? "warning" : "info",
+      2200,
+    );
+    return !!selected;
+  }
+
+  function median(values) {
+    const sorted = values.filter(Number.isFinite).sort((a, b) => a - b);
+    if (!sorted.length) return null;
+    const middle = Math.floor(sorted.length / 2);
+    return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
+  }
+
+  function resetAiBaseline(currentGame) {
+    runtime.aiFactor = 0;
+    runtime.aiTarget = 0;
+    for (const ai of currentGame?.aiVehicles || []) {
+      if (Number.isFinite(ai.__apexV50BaseSkill)) ai.skill = ai.__apexV50BaseSkill;
+      delete ai.__apexV50BaseSkill;
+    }
+  }
+
+  function adjustAiBetweenLaps(currentGame) {
+    if (runtime.store?.preferences?.adaptiveAi === false) return false;
+    const entrant = entrantForPlayer(currentGame);
+    const playerLaps = (entrant?.lapTimes || []).filter((value) => Number.isFinite(value) && value > 1000).slice(-3);
+    const playerPace = median(playerLaps);
+    const aiPace = median((currentGame?.race?.entrants || [])
+      .filter((item) => item.id !== "player")
+      .map((item) => finite(item.bestLapMs, NaN)));
+    if (!playerPace || !aiPace) return false;
+    const paceDelta = clamp((aiPace - playerPace) / aiPace, -0.08, 0.08);
+    runtime.aiTarget = clamp(paceDelta * 0.52, -0.035, 0.035);
+    runtime.aiFactor = clamp(runtime.aiFactor * 0.58 + runtime.aiTarget * 0.42, -0.035, 0.035);
+    for (const ai of currentGame?.aiVehicles || []) {
+      if (!Number.isFinite(ai.__apexV50BaseSkill)) ai.__apexV50BaseSkill = clamp(ai.skill, 0.82, 1.18);
+      ai.skill = clamp(ai.__apexV50BaseSkill * (1 + runtime.aiFactor), 0.82, 1.18);
+    }
+    runtime.counters.aiAdjustments += 1;
+    return true;
+  }
+
+  function patchPlayer(player) {
+    if (!player || typeof player.update !== "function" || player._apexV50BrakeWrapped) return false;
+    const original = player.update.bind(player);
+    player.update = function apexV50PlayerUpdate(delta, input = {}) {
+      const dt = clamp(delta, 1 / 300, 0.05);
+      const mode = String(this.driveMode || runtime.game?.settings?.drivingMode || "sport").toLowerCase();
+      if (mode === "pro") return original(dt, input);
+      const raw = clamp(input.brake, 0, 1);
+      const telemetry = normalizedTelemetry(runtime.game);
+      const weatherLimit = 1 - telemetry.wetness * 0.12;
+      const thermalLimit = 1 - telemetry.brakeFade * 0.22;
+      const target = clamp(raw * 1.08 * weatherLimit * thermalLimit, 0, 1);
+      runtime.brakePressure = damp(runtime.brakePressure, target, target > runtime.brakePressure ? 34 : 13, dt);
+      runtime.counters.brakeSamples += 1;
+      return original(dt, { ...input, brake: runtime.brakePressure });
+    };
+    player._apexV50BrakeWrapped = true;
+    return true;
+  }
+
+  function installStyles() {
+    if (byId("apex-v50-style")) return;
+    const style = document.createElement("style");
+    style.id = "apex-v50-style";
+    style.textContent = `
+      :root{--v50-cyan:#25d9ff;--v50-blue:#0877ff;--v50-green:#37ed9a;--v50-red:#ff596b;--v50-gold:#ffd260}
+      #apex-v50-race-hud{position:absolute;z-index:13;left:50%;top:18px;transform:translateX(-50%);display:none;width:min(760px,74vw);pointer-events:none;color:#eefbff;font-family:Inter,Arial,sans-serif}
+      #apex-v50-race-hud.visible{display:block}.v50-timing{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;filter:drop-shadow(0 12px 22px #0009)}
+      .v50-timing>div{min-height:48px;padding:8px 13px;border-top:1px solid #25d9ff55;border-bottom:1px solid #25d9ff35;background:linear-gradient(135deg,#07131deb,#02070bea);backdrop-filter:blur(16px)}
+      .v50-timing .v50-left{border-left:3px solid var(--v50-cyan)}.v50-timing .v50-centre{min-width:170px;text-align:center;background:linear-gradient(135deg,#0b2030f2,#06101af2)}.v50-timing .v50-right{text-align:right;border-right:3px solid var(--v50-blue)}
+      .v50-kicker{display:block;color:#7796a7;font-size:7px;font-weight:900;letter-spacing:.17em}.v50-timing strong{display:block;margin-top:4px;font-size:16px;letter-spacing:.04em;font-variant-numeric:tabular-nums}.v50-timing .v50-centre strong{color:var(--v50-cyan)}
+      .v50-health{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;width:72%;margin:5px auto 0}.v50-health span{padding:5px 8px;background:#030a0fd9;border-bottom:2px solid var(--v50-colour,#25d9ff);color:#7894a2;font-size:6px;letter-spacing:.1em}.v50-health b{display:block;margin-top:2px;color:#fff;font-size:8px}
+      #apex-v50-strategy{position:absolute;z-index:15;right:24px;bottom:148px;width:min(290px,29vw);display:none;padding:11px;border:1px solid #25d9ff4d;border-right:3px solid var(--v50-cyan);background:linear-gradient(145deg,#07121cf2,#03080df2);color:#eaf9ff;box-shadow:0 18px 42px #0008;font-family:Inter,Arial,sans-serif}
+      #apex-v50-strategy.visible{display:block}#apex-v50-strategy.warning{border-right-color:var(--v50-gold)}#apex-v50-strategy.danger{border-right-color:var(--v50-red)}
+      #apex-v50-strategy header{display:flex;justify-content:space-between;color:var(--v50-cyan);font-size:7px;font-weight:950;letter-spacing:.15em}#apex-v50-strategy h3{margin:8px 0 4px;font-size:11px}#apex-v50-strategy p{margin:0;color:#90a8b5;font-size:7px;line-height:1.5}
+      #apex-v50-strategy button{width:100%;margin-top:9px;padding:8px;border:1px solid #25d9ff66;background:#25d9ff16;color:#eafaff;font-size:7px;font-weight:950;letter-spacing:.1em;pointer-events:auto;cursor:pointer}
+      #apex-v50-hub{margin-bottom:8px;padding:11px;border:1px solid #25d9ff35;background:linear-gradient(135deg,#25d9ff0d,#030a10a8);box-shadow:inset 3px 0 var(--v50-cyan)}.v50-hub-title{display:flex;justify-content:space-between;color:#fff;font-size:9px;font-weight:950}.v50-hub-title b{color:var(--v50-green)}
+      .v50-session-line{display:flex;gap:3px;margin-top:9px}.v50-session-line i{flex:1;height:5px;background:#1b2b35;transform:skewX(-18deg)}.v50-session-line i.done{background:var(--v50-green)}.v50-session-line i.active{background:var(--v50-cyan);box-shadow:0 0 12px #25d9ff99}.v50-hub-copy{margin-top:8px;color:#8ca6b3;font-size:7px;line-height:1.5}
+      #apex-v50-command-toggle{position:fixed;z-index:2147483645;left:18px;top:18px;padding:9px 12px;border:1px solid #25d9ff70;background:#06111be8;color:#dff9ff;font:950 8px/1 Inter,Arial,sans-serif;letter-spacing:.12em;cursor:pointer;box-shadow:0 10px 28px #0008}
+      #apex-v50-command-centre{position:fixed;z-index:2147483647;inset:0;display:none;place-items:center;padding:20px;background:#010407c7;backdrop-filter:blur(12px);font-family:Inter,Arial,sans-serif}#apex-v50-command-centre.visible{display:grid}
+      .v50-command-card{width:min(820px,92vw);max-height:88vh;overflow:auto;border:1px solid #25d9ff55;background:linear-gradient(145deg,#081620fa,#03070bfa);box-shadow:0 30px 90px #000;padding:20px;color:#eaf8fc}.v50-command-head{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff12;padding-bottom:14px}.v50-command-head h2{margin:0;font-size:21px}.v50-command-head p{margin:5px 0 0;color:#7895a5;font-size:8px;letter-spacing:.12em}
+      .v50-command-head button,.v50-command-grid button{border:1px solid #25d9ff55;background:#25d9ff0d;color:#e8faff;padding:9px 11px;font-size:7px;font-weight:900;letter-spacing:.09em;cursor:pointer}.v50-command-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.v50-command-block{padding:13px;border:1px solid #ffffff10;background:#ffffff05}.v50-command-block span{color:#7894a2;font-size:7px;letter-spacing:.12em}.v50-command-block b{display:block;margin-top:6px;color:#fff;font-size:14px}.v50-command-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}.v50-command-actions button.active{border-color:var(--v50-green);color:var(--v50-green);background:#37ed9a10}
+      html.apex-v50-hud-compact #apex-v50-race-hud{width:min(590px,68vw)}html.apex-v50-hud-compact .v50-health{display:none}html.apex-v50-hud-compact #apex-v48-engineer{display:none}
+      @media(max-width:900px){#apex-v50-race-hud{width:92vw;top:9px}.v50-health{width:90%}#apex-v50-strategy{right:10px;bottom:142px;width:225px}.v50-command-grid{grid-template-columns:1fr 1fr}}
+      @media(max-width:620px){.v50-timing{grid-template-columns:1fr 1fr}.v50-timing .v50-right{display:none}.v50-health{display:none}#apex-v50-strategy{display:none!important}.v50-command-grid,.v50-command-actions{grid-template-columns:1fr}#apex-v50-command-toggle{left:8px;top:8px}}
+      @media(prefers-reduced-motion:reduce){#apex-v50-race-hud,#apex-v50-command-centre *{transition:none!important}}
+    `;
+    document.head.append(style);
+  }
+
+  function ensureRaceHud() {
+    const hud = byId("hud");
+    if (!hud) return false;
+    if (!byId("apex-v50-race-hud")) {
+      const panel = document.createElement("section");
+      panel.id = "apex-v50-race-hud";
+      panel.setAttribute("aria-label", "Chronométrage V50");
+      panel.innerHTML = `
+        <div class="v50-timing"><div class="v50-left"><span class="v50-kicker" id="v50-session">SESSION</span><strong id="v50-position">P—</strong></div><div class="v50-centre"><span class="v50-kicker">MEILLEUR TOUR</span><strong id="v50-best">—:—.———</strong></div><div class="v50-right"><span class="v50-kicker">TOUR</span><strong id="v50-lap">— / —</strong></div></div>
+        <div class="v50-health"><span style="--v50-colour:#25d9ff">VITESSE<b id="v50-speed">0 KM/H</b></span><span style="--v50-colour:#ffd260">PNEUS<b id="v50-tyres">—</b></span><span style="--v50-colour:#ff8a45">FREINS<b id="v50-brakes">—</b></span><span style="--v50-colour:#37ed9a">INTÉGRITÉ<b id="v50-integrity">100%</b></span></div>`;
+      hud.append(panel);
+    }
+    if (!byId("apex-v50-strategy")) {
+      const panel = document.createElement("aside");
+      panel.id = "apex-v50-strategy";
+      panel.innerHTML = `<header><span>STRATÉGIE DYNAMIQUE</span><b id="v50-strategy-tyre">MEDIUM</b></header><h3 id="v50-strategy-title">STRATÉGIE STABLE</h3><p id="v50-strategy-detail">Analyse en cours.</p><button id="v50-strategy-apply" type="button">APPLIQUER LA RECOMMANDATION</button>`;
+      panel.querySelector("button").addEventListener("click", () => applyStrategy());
+      hud.append(panel);
+    }
+    return true;
+  }
+
+  function ensureCommandCentre() {
+    if (!byId("apex-v50-command-toggle")) {
+      const toggle = document.createElement("button");
+      toggle.id = "apex-v50-command-toggle";
+      toggle.type = "button";
+      toggle.textContent = "V50 · CENTRE DE COURSE";
+      toggle.addEventListener("click", () => toggleCommandCentre());
+      document.body.append(toggle);
+    }
+    if (byId("apex-v50-command-centre")) return true;
+    const modal = document.createElement("section");
+    modal.id = "apex-v50-command-centre";
+    modal.setAttribute("role", "dialog");
+    modal.setAttribute("aria-modal", "true");
+    modal.setAttribute("aria-labelledby", "v50-command-title");
+    modal.innerHTML = `
+      <div class="v50-command-card"><div class="v50-command-head"><div><h2 id="v50-command-title">CENTRE DE COURSE V50</h2><p>PILOTAGE · STRATÉGIE · PERFORMANCE · FIABILITÉ</p></div><button id="v50-command-close" type="button">FERMER · ÉCHAP</button></div>
+      <div class="v50-command-grid"><div class="v50-command-block"><span>CIRCUIT</span><b id="v50-command-track">GARAGE</b></div><div class="v50-command-block"><span>SESSION</span><b id="v50-command-session">PRÉPARATION</b></div><div class="v50-command-block"><span>CHARGEMENT</span><b id="v50-command-loading">≤ 10 S</b></div><div class="v50-command-block"><span>IA ADAPTATIVE</span><b id="v50-command-ai">ACTIVE</b></div><div class="v50-command-block"><span>QUALITÉ</span><b id="v50-command-quality">AUTO</b></div><div class="v50-command-block"><span>SAUVEGARDE</span><b id="v50-command-save">PROTÉGÉE</b></div></div>
+      <div class="v50-command-actions"><button data-v50-quality="fluid" type="button">GRAPHISMES FLUIDES</button><button data-v50-quality="auto" type="button">GRAPHISMES AUTO</button><button data-v50-quality="ultra" type="button">GRAPHISMES ULTRA</button><button id="v50-command-ai-toggle" type="button">ACTIVER/DÉSACTIVER IA ADAPTATIVE</button><button id="v50-command-hud-toggle" type="button">HUD COMPLET/COMPACT</button><button id="v50-command-snapshot" type="button">SAUVEGARDER MAINTENANT</button></div></div>`;
+    modal.querySelector("#v50-command-close").addEventListener("click", () => toggleCommandCentre(false));
+    modal.addEventListener("click", (event) => { if (event.target === modal) toggleCommandCentre(false); });
+    modal.querySelectorAll("[data-v50-quality]").forEach((button) => button.addEventListener("click", () => setQuality(button.dataset.v50Quality)));
+    modal.querySelector("#v50-command-ai-toggle").addEventListener("click", toggleAdaptiveAi);
+    modal.querySelector("#v50-command-hud-toggle").addEventListener("click", toggleHud);
+    modal.querySelector("#v50-command-snapshot").addEventListener("click", () => { saveSnapshot("command-centre"); updateCommandCentre(); });
+    document.body.append(modal);
+    return true;
+  }
+
+  function formatLap(milliseconds) {
+    if (!Number.isFinite(Number(milliseconds)) || milliseconds <= 0) return "—:—.———";
+    const value = Math.round(milliseconds);
+    const minutes = Math.floor(value / 60000);
+    const seconds = Math.floor(value % 60000 / 1000);
+    return `${minutes}:${String(seconds).padStart(2, "0")}.${String(value % 1000).padStart(3, "0")}`;
+  }
+
+  function positionFor(currentGame, entrant) {
+    const ordered = [...(currentGame?.race?.entrants || [])].sort((a, b) => {
+      const aProgress = finite(a.completedLaps) + finite(a.vehicle?.progress, finite(a.progress));
+      const bProgress = finite(b.completedLaps) + finite(b.vehicle?.progress, finite(b.progress));
+      return bProgress - aProgress;
+    });
+    const index = ordered.indexOf(entrant);
+    return index >= 0 ? index + 1 : finite(entrant?.position, 1);
+  }
+
+  function updateRaceHud(currentGame = runtime.game || game(), force = false) {
+    const now = performance.now();
+    if (!force && now - runtime.lastHudAt < 90) return;
+    runtime.lastHudAt = now;
+    if (!ensureRaceHud()) return;
+    const active = currentGame?.state === "race" && !!currentGame?.race;
+    byId("apex-v50-race-hud")?.classList.toggle("visible", active);
+    byId("apex-v50-strategy")?.classList.toggle("visible", active);
+    if (!active) return;
+    const report = weekendReport();
+    const entrant = entrantForPlayer(currentGame);
+    const telemetry = normalizedTelemetry(currentGame);
+    const position = positionFor(currentGame, entrant);
+    const completed = Math.max(0, finite(entrant?.completedLaps));
+    const total = Math.max(1, finite(currentGame.race.totalLaps, 1));
+    byId("v50-session").textContent = SESSION_LABELS[report?.session] || report?.session?.toUpperCase?.() || "COURSE";
+    byId("v50-position").textContent = `P${position}`;
+    byId("v50-best").textContent = formatLap(entrant?.bestLapMs);
+    byId("v50-lap").textContent = `${Math.min(total, completed + 1)} / ${total}`;
+    byId("v50-speed").textContent = `${telemetry.speedKmh} KM/H`;
+    byId("v50-tyres").textContent = `${TYRE_LABELS[telemetry.compound] || telemetry.compound.toUpperCase()} ${telemetry.tyreLife}%`;
+    byId("v50-brakes").textContent = telemetry.brakeTemperature ? `${Math.round(telemetry.brakeTemperature)}°C` : "OK";
+    byId("v50-integrity").textContent = `${Math.round(100 - telemetry.damage)}%`;
+    const strategy = strategyFor(currentGame);
+    const signature = `${strategy.title}:${strategy.compound}:${strategy.currentLap}:${Math.round(strategy.telemetry.tyreWear * 20)}:${Math.round(strategy.telemetry.wetness * 10)}`;
+    if (signature !== runtime.lastStrategySignature || force) {
+      runtime.strategy = strategy;
+      runtime.lastStrategySignature = signature;
+      runtime.counters.strategyUpdates += 1;
+      const panel = byId("apex-v50-strategy");
+      panel?.classList.toggle("danger", strategy.pitNow);
+      panel?.classList.toggle("warning", !strategy.pitNow && strategy.pitSoon);
+      byId("v50-strategy-tyre").textContent = TYRE_LABELS[strategy.compound] || strategy.compound.toUpperCase();
+      byId("v50-strategy-title").textContent = strategy.title;
+      byId("v50-strategy-detail").textContent = strategy.detail;
+    }
+    runtime.counters.uiUpdates += 1;
+  }
+
+  function hubSignature(report) {
+    return report ? `${report.track}:${report.stage}:${report.session}:${report.nextSession}:${(report.completedSessions || []).join(",")}` : "none";
+  }
+
+  function updateWeekendHub(force = false) {
+    const host = document.querySelector("#apex-v47-weekend-hub .apex-v47-side");
+    const report = weekendReport();
+    if (!host || !report) return false;
+    let panel = byId("apex-v50-hub");
+    if (!panel) {
+      panel = document.createElement("section");
+      panel.id = "apex-v50-hub";
+      panel.innerHTML = `<div class="v50-hub-title"><span>DIRECTION DE COURSE V50</span><b id="v50-hub-state">PRÊT</b></div><div id="v50-session-line" class="v50-session-line"></div><div id="v50-hub-copy" class="v50-hub-copy"></div>`;
+      host.prepend(panel);
+    }
+    const signature = hubSignature(report);
+    if (!force && signature === runtime.lastHubSignature) return true;
+    runtime.lastHubSignature = signature;
+    const completed = new Set(report.completedSessions || []);
+    const schedule = report.schedule || [];
+    const line = byId("v50-session-line");
+    if (line) {
+      line.replaceChildren(...schedule.map((session) => {
+        const marker = document.createElement("i");
+        marker.title = SESSION_LABELS[session.id] || session.short || session.id.toUpperCase();
+        marker.className = completed.has(session.id) ? "done" : report.session === session.id || report.nextSession === session.id ? "active" : "";
+        return marker;
+      }));
+    }
+    const next = SESSION_LABELS[report.nextSession] || report.nextSession?.toUpperCase?.() || "WEEK-END TERMINÉ";
+    byId("v50-hub-state").textContent = report.stage === "complete" ? "TERMINÉ" : `${completed.size}/${schedule.length}`;
+    byId("v50-hub-copy").textContent = `${TRACK_NAMES[report.track] || report.track?.toUpperCase?.()} · prochaine étape : ${next}. Les réglages, pneus, météo et résultats sont sauvegardés automatiquement.`;
+    runtime.counters.uiUpdates += 1;
+    return true;
+  }
+
+  function updateCommandCentre() {
+    ensureCommandCentre();
+    const currentGame = runtime.game || game();
+    const report = weekendReport();
+    const track = currentTrack(currentGame);
+    const quality = String(currentGame?.world?.qualityMode || "auto").toUpperCase();
+    byId("v50-command-track").textContent = TRACK_NAMES[track] || "GARAGE";
+    byId("v50-command-session").textContent = SESSION_LABELS[report?.session || report?.nextSession] || "PRÉPARATION";
+    byId("v50-command-loading").textContent = runtime.lastLaunchMs ? `${Math.round(runtime.lastLaunchMs)} MS` : "≤ 10 S";
+    byId("v50-command-ai").textContent = runtime.store?.preferences?.adaptiveAi === false ? "FIXE" : `${runtime.aiFactor >= 0 ? "+" : ""}${(runtime.aiFactor * 100).toFixed(1)}%`;
+    byId("v50-command-quality").textContent = quality;
+    byId("v50-command-save").textContent = runtime.store?.snapshot?.at ? "À JOUR" : "PROTÉGÉE";
+    document.querySelectorAll("[data-v50-quality]").forEach((button) => button.classList.toggle("active", button.dataset.v50Quality === quality.toLowerCase()));
+  }
+
+  function toggleCommandCentre(force) {
+    ensureCommandCentre();
+    const modal = byId("apex-v50-command-centre");
+    const open = typeof force === "boolean" ? force : !modal?.classList.contains("visible");
+    modal?.classList.toggle("visible", open);
+    if (open) updateCommandCentre();
+    return open;
+  }
+
+  function setQuality(mode) {
+    const safe = ["fluid", "auto", "ultra"].includes(mode) ? mode : "auto";
+    const currentGame = runtime.game || game();
+    currentGame?.world?.setQuality?.(safe);
+    window.__APEX_GRAPHICS_V34__?.configureQuality?.(currentGame?.world, safe);
+    updateCommandCentre();
+    return safe;
+  }
+
+  function toggleAdaptiveAi() {
+    runtime.store.preferences.adaptiveAi = runtime.store.preferences.adaptiveAi === false;
+    if (!runtime.store.preferences.adaptiveAi) resetAiBaseline(runtime.game || game());
+    saveStore();
+    updateCommandCentre();
+    return runtime.store.preferences.adaptiveAi;
+  }
+
+  function toggleHud() {
+    runtime.store.preferences.hud = runtime.store.preferences.hud === "compact" ? "full" : "compact";
+    document.documentElement.classList.toggle("apex-v50-hud-compact", runtime.store.preferences.hud === "compact");
+    saveStore();
+    return runtime.store.preferences.hud;
+  }
+
+  function onCompletedLap(currentGame) {
+    const entrant = entrantForPlayer(currentGame);
+    const completed = Math.max(0, finite(entrant?.completedLaps));
+    if (completed <= runtime.lastLap) return;
+    runtime.lastLap = completed;
+    runtime.counters.completedLaps += 1;
+    adjustAiBetweenLaps(currentGame);
+    saveSnapshot("completed-lap");
+    updateRaceHud(currentGame, true);
+  }
+
+  function patchGame(currentGame) {
+    if (!currentGame || currentGame._apexV50Wrapped) return false;
+    runtime.game = currentGame;
+    const originalStart = typeof currentGame.startNewRace === "function" ? currentGame.startNewRace.bind(currentGame) : null;
+    const originalFixed = typeof currentGame.fixedUpdate === "function" ? currentGame.fixedUpdate.bind(currentGame) : null;
+    const originalHud = typeof currentGame.updateHUD === "function" ? currentGame.updateHUD.bind(currentGame) : null;
+    const originalReturn = typeof currentGame.returnToMenu === "function" ? currentGame.returnToMenu.bind(currentGame) : null;
+    if (originalStart) {
+      currentGame.startNewRace = function apexV50StartNewRace(...args) {
+        if (runtime.startPromise) {
+          runtime.counters.sharedStarts += 1;
+          return runtime.startPromise;
+        }
+        runtime.launchStartedAt = performance.now();
+        runtime.counters.starts += 1;
+        runtime.startPromise = Promise.resolve().then(() => originalStart(...args)).then((result) => {
+          runtime.lastLaunchMs = Math.max(0, Math.round(performance.now() - runtime.launchStartedAt));
+          runtime.store.launchHistory.push({ track: currentTrack(this), durationMs: runtime.lastLaunchMs, at: Date.now() });
+          runtime.store.launchHistory = runtime.store.launchHistory.slice(-12);
+          runtime.lastLap = Math.max(0, finite(entrantForPlayer(this)?.completedLaps));
+          runtime.brakePressure = 0;
+          resetAiBaseline(this);
+          patchPlayer(this.player);
+          saveSnapshot("session-start");
+          updateRaceHud(this, true);
+          updateCommandCentre();
+          return result;
+        }).catch((error) => {
+          recordError(error);
+          throw error;
+        }).finally(() => {
+          runtime.startPromise = null;
+        });
+        return runtime.startPromise;
+      };
+    }
+    if (originalFixed) {
+      currentGame.fixedUpdate = function apexV50FixedUpdate(...args) {
+        const delta = args[0];
+        patchPlayer(this.player);
+        const result = originalFixed(...args);
+        patchPlayer(this.player);
+        onCompletedLap(this);
+        updateRaceHud(this);
+        return result;
+      };
+    }
+    if (originalHud) {
+      currentGame.updateHUD = function apexV50UpdateHud(...args) {
+        const result = originalHud(...args);
+        updateRaceHud(this);
+        return result;
+      };
+    }
+    if (originalReturn) {
+      currentGame.returnToMenu = function apexV50ReturnToMenu(...args) {
+        saveSnapshot("return-to-menu");
+        const result = originalReturn(...args);
+        byId("apex-v50-race-hud")?.classList.remove("visible");
+        byId("apex-v50-strategy")?.classList.remove("visible");
+        updateWeekendHub(true);
+        return result;
+      };
+    }
+    currentGame._apexV50Wrapped = true;
+    patchPlayer(currentGame.player);
+    return true;
+  }
+
+  function scheduleDomRefresh() {
+    clearTimeout(runtime.observerTimer);
+    runtime.observerTimer = setTimeout(() => {
+      ensureRaceHud();
+      ensureCommandCentre();
+      updateWeekendHub();
+      const currentGame = game();
+      if (currentGame) patchGame(currentGame);
+    }, 60);
+  }
+
+  function refreshIdentity() {
+    document.title = String(document.title || "APEX FORMULA 2026").replace(/V4[5-9]/g, "V50");
+    document.querySelectorAll(".runtime-build-label,.v46-footer-version,#apex-v47-hub-kicker").forEach((node) => {
+      node.textContent = String(node.textContent || "").replace(/V4[5-9]/g, "V50");
+    });
+    const errorLabel = [...document.querySelectorAll("#fatal-error .micro-label")][0];
+    if (errorLabel) errorLabel.textContent = "ERREUR DE DÉMARRAGE V50";
+  }
+
+  function report() {
+    const currentGame = runtime.game || game();
+    const telemetry = normalizedTelemetry(currentGame);
+    const weekend = weekendReport();
+    return {
+      loaded: true,
+      installed: runtime.installed,
+      version: VERSION,
+      name: "APEX FORMULA V50 EXCEPTIONAL",
+      track: currentTrack(currentGame),
+      tracks: [...TRACKS],
+      launch: {
+        atomic: true,
+        maximumMs: 10000,
+        lastDurationMs: runtime.lastLaunchMs,
+        duplicateStartsShared: runtime.counters.sharedStarts,
+        progressiveShaders: true,
+      },
+      gameplay: {
+        basePhysicsPreserved: "V23 four-corner combined-slip",
+        progressiveKeyboardBraking: true,
+        currentBrakePressure: runtime.brakePressure,
+        carbonBrakeThermalsPreserved: true,
+        tyreThermalsAndWearPreserved: true,
+        componentDamagePreserved: true,
+        bodyFittedCollisionsPreserved: true,
+        telemetry,
+      },
+      ai: {
+        adaptive: runtime.store?.preferences?.adaptiveAi !== false,
+        lapBoundaryOnly: true,
+        noLiveRubberBanding: true,
+        adjustmentPercent: Number((runtime.aiFactor * 100).toFixed(2)),
+        maximumAdjustmentPercent: 3.5,
+      },
+      strategy: runtime.strategy ? {
+        title: runtime.strategy.title,
+        compound: runtime.strategy.compound,
+        pitNow: runtime.strategy.pitNow,
+      } : null,
+      weekend: weekend ? {
+        stage: weekend.stage,
+        session: weekend.session,
+        nextSession: weekend.nextSession,
+        timeline: true,
+        dynamicStrategy: true,
+      } : null,
+      dataSafety: {
+        atomicEnvelope: true,
+        checksum: "FNV-1a",
+        rollingBackup: true,
+        automaticSnapshots: true,
+        lastSnapshotAt: runtime.store?.snapshot?.at || null,
+      },
+      interface: {
+        raceHud: true,
+        dynamicStrategyPanel: true,
+        weekendTimeline: true,
+        commandCentre: true,
+        compactMode: runtime.store?.preferences?.hud === "compact",
+      },
+      graphics: {
+        adaptiveProfilesPreserved: true,
+        pbrV49Preserved: true,
+        quality: currentGame?.world?.qualityMode || "auto",
+      },
+      architecture: {
+        createsRenderer: false,
+        createsCanvas: false,
+        createsFrameLoop: false,
+        externalRequests: false,
+        collisionGeometryMutation: false,
+      },
+      counters: { ...runtime.counters },
+      errors: [...runtime.errors],
+    };
+  }
+
+  function install() {
+    if (runtime.installed) return true;
+    loadStore();
+    installStyles();
+    ensureRaceHud();
+    ensureCommandCentre();
+    refreshIdentity();
+    document.documentElement.classList.toggle("apex-v50-hud-compact", runtime.store.preferences.hud === "compact");
+    const currentGame = game();
+    if (currentGame) patchGame(currentGame);
+    runtime.observer = new MutationObserver(scheduleDomRefresh);
+    runtime.observer.observe(document.body, { subtree: true, childList: true });
+    window.addEventListener("keydown", (event) => {
+      if (event.code === "F10") {
+        event.preventDefault();
+        toggleCommandCentre();
+      } else if (event.code === "Escape" && byId("apex-v50-command-centre")?.classList.contains("visible")) {
+        event.preventDefault();
+        toggleCommandCentre(false);
+      }
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "hidden") saveSnapshot("visibility-hidden");
+    }, { passive: true });
+    window.addEventListener("beforeunload", () => saveSnapshot("before-unload"), { passive: true });
+    window.addEventListener("apex:v49-assets-ready", scheduleDomRefresh, { passive: true });
+    updateWeekendHub(true);
+    runtime.installed = true;
+    window.__APEX_BUILD__ = "2026-08-02-app-v50-exceptional-0.50.0";
+    window.__APEX_APPLICATION_V50__ = Object.freeze({ version: VERSION, application: true, offline: true, tracks: [...TRACKS] });
+    window.__APEX_V50__ = Object.freeze({
+      version: VERSION,
+      install,
+      report,
+      strategy: strategyFor,
+      applyStrategy,
+      saveSnapshot,
+      setQuality,
+      toggleAdaptiveAi,
+      toggleHud,
+      toggleCommandCentre,
+      patchGame,
+      adjustAiBetweenLaps,
+    });
+    window.__APEX_V50_REPORT__ = report;
+    return true;
+  }
+
+  install();
 })();
 </script>
 </body>

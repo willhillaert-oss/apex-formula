@@ -70,7 +70,7 @@
     damp: Object.freeze({ label: "HUMIDE", wetness: 0.28, factor: 1.035 }),
     rain: Object.freeze({ label: "PLUIE", wetness: 0.78, factor: 1.095 }),
   });
-  const LOAD_TIMEOUT_MS = 45000;
+  const LOAD_TIMEOUT_MS = 10000;
 
   const runtime = {
     installed: false,
@@ -1432,7 +1432,7 @@
     applyWeekendSettings(weekend);
     const value = await withTimeout(
       runtime.originals.startNewRace(...args),
-      "Le chargement du circuit a depasse 45 secondes.",
+      "Le chargement du circuit a depasse 10 secondes.",
     );
     captureDrivers(currentGame, weekend);
     if (currentGame.race) currentGame.race.phase = "finished";
@@ -1465,7 +1465,7 @@
       if (!canReusePreload) {
         await withTimeout(
           runtime.originals.startNewRace(...(options.args || [])),
-          "Le chargement de la session a depasse 45 secondes.",
+          "Le chargement de la session a depasse 10 secondes.",
         );
       }
       configureLiveSession(currentGame, weekend, session);
