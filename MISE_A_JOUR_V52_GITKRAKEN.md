@@ -1,4 +1,4 @@
-# Installer et publier APEX FORMULA V52
+# Installer et publier APEX FORMULA V52.1
 
 La V52 garde le même identifiant Windows que les versions précédentes. Elle
 remplace donc l’application installée sans désinstallation et conserve les
@@ -22,7 +22,7 @@ Ne copie pas le ZIP dans le dépôt et ne copie jamais `node_modules`.
 
 1. Reviens dans GitKraken et attends la fin de l’analyse des fichiers.
 2. Clique sur **Stage all changes**.
-3. Saisis le message `APEX FORMULA V52 - Menu et garage`.
+3. Saisis le message `APEX FORMULA V52.1 - Livrees et optimisation`.
 4. Clique sur **Commit changes**.
 5. Clique sur **Push**.
 
@@ -32,9 +32,9 @@ Ne copie pas le ZIP dans le dépôt et ne copie jamais `node_modules`.
 2. Va dans **Actions**.
 3. Ouvre **Construire et publier APEX FORMULA**.
 4. Clique sur **Run workflow**.
-5. Saisis exactement `0.52.0`.
+5. Saisis exactement `0.52.1`.
 6. Confirme et attends que toutes les étapes deviennent vertes.
-7. La Release `v0.52.0` contiendra le nouvel installateur Windows.
+7. La Release `v0.52.1` contiendra le nouvel installateur Windows.
 
 Dans une ancienne version déjà installée, ouvre ensuite le système de mise à
 jour, télécharge la V52 et choisis **Redémarrer et installer**. Il ne faut pas
@@ -48,8 +48,9 @@ Avec Node.js installé, ouvre un terminal à la racine du projet et exécute :
 npm ci
 npm run sync:patches
 npm run verify
+npm run test:v52:assets
 npm run test:v52
 ```
 
-Le dernier message doit confirmer le menu premium, les cinq circuits et le
-garage partagé sans second moteur 3D.
+Le dernier message doit confirmer les livrées appliquées, les modèles allégés,
+le garage optimisé et les cinq circuits complets.

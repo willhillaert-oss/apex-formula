@@ -8,7 +8,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
     <meta name="description" content="APEX FORMULA V46 — application de course avec nouvelle interface, garage 3D, cinq circuits et week-end complet." />
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIxODIxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyMDYwOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY3lhbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MmVmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBhOWU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik04MiAzODIgMjIxIDEwMmgxMDNMMTg0IDM4MloiIGZpbGw9InVybCgjY3lhbikiLz4KICA8cGF0aCBkPSJtMjQ5IDM4MiAxMzAtMjgwaDYyTDMxMCAzODJaIiBmaWxsPSIjZWRmYWZmIi8+CiAgPHBhdGggZD0iTTY3IDQxMWgzNzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1ZDlmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" />
-    <title>APEX FORMULA 2026 — V52 APPLICATION</title>
+    <title>APEX FORMULA 2026 — V52.1 APPLICATION</title>
     
     <!-- Modèle APEX Formula 2026 intégré : aucune requête réseau au démarrage. -->
     
@@ -159,7 +159,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 
       <section id="loading-screen" class="overlay-screen loading-screen is-visible" role="status" aria-live="polite" aria-busy="true">
         <div class="loading-mark"><span></span><span></span><span></span></div>
-        <p id="loading-status">DÉMARRAGE DE L’APPLICATION — APEX V52</p>
+        <p id="loading-status">DÉMARRAGE DE L’APPLICATION — APEX V52.1</p>
       </section>
 
       <section id="menu-screen" class="overlay-screen menu-screen" aria-labelledby="game-title">
@@ -452,7 +452,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 
       <section id="fatal-error" class="overlay-screen error-screen" role="alertdialog" aria-modal="true" aria-labelledby="fatal-error-title" aria-describedby="fatal-error-message" tabindex="-1">
         <div class="glass-panel">
-          <span class="micro-label">ERREUR DE DÉMARRAGE V52</span>
+          <span class="micro-label">ERREUR DE DÉMARRAGE V52.1</span>
           <h2 id="fatal-error-title">LE JEU N'A PAS PU DÉMARRER</h2>
           <p id="fatal-error-message">Vérifie que l'accélération matérielle WebGL est activée dans ton navigateur.</p>
           <pre id="fatal-error-details" class="fatal-error-details" aria-label="Diagnostic détaillé"></pre>
@@ -478,25 +478,25 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
         </div>
       </div>
     </main>
-    <script id="apex-formula-2026-model" type="application/octet-stream" data-original-bytes="34539384" data-original-sha256="5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd" data-version="33" data-asset-kind="binary" data-load="always" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="34539384" data-source-sha256="5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd" data-packed-bytes="25520438" data-packed-sha256="c9be3115a41479bbdf747daa00d29cc5c28d5422606119f3cf218de7153547e6" data-label="MONOPLACE 2026" data-external-asset="apex-formula-2026-model" data-external-file="assets-runtime/apex-formula-2026-model.bin" data-external-bytes="34539384"></script>
+    <script id="apex-formula-2026-model" type="application/octet-stream" data-original-bytes="17927044" data-original-sha256="d681562c276ab245c3c5e4b96b99bab398450b21142fb0cbc6c77e2fa85b2f3a" data-version="34" data-asset-kind="binary" data-load="always" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="17927044" data-source-sha256="d681562c276ab245c3c5e4b96b99bab398450b21142fb0cbc6c77e2fa85b2f3a" data-packed-bytes="0" data-label="MONOPLACE 2026 OPTIMISÉE" data-external-asset="apex-formula-2026-model" data-external-file="assets-runtime/apex-formula-2026-model.bin" data-external-bytes="17927044"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("CHARGEMENT DE L’APPLICATION — 7 %"));</script>
-<script id="spa-francorchamps-model" type="application/octet-stream" data-original-bytes="49041700" data-original-sha256="9376602e584e6886f3ebbd2c369822f12b93660c9b18bc3b98f651260d8bdf87" data-version="13" data-asset-kind="binary" data-track="spa" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="49041700" data-source-sha256="9376602e584e6886f3ebbd2c369822f12b93660c9b18bc3b98f651260d8bdf87" data-packed-bytes="40863947" data-packed-sha256="951cb53e0aa9cd95449e65365e0cef4b6798e8162a90489fb69e8ee05ad07ed8" data-label="SPA" data-external-asset="spa-francorchamps-model" data-external-file="assets-runtime/spa-francorchamps-model.bin" data-external-bytes="49041700"></script>
+<script id="spa-francorchamps-model" type="application/octet-stream" data-original-bytes="21886484" data-original-sha256="69e47fbe0116a1bb52a5bed02880966f876866c9c0af0b0d430e46ab62d6d037" data-version="14" data-asset-kind="binary" data-track="spa" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="21886484" data-source-sha256="69e47fbe0116a1bb52a5bed02880966f876866c9c0af0b0d430e46ab62d6d037" data-packed-bytes="0" data-label="SPA OPTIMISÉ" data-external-asset="spa-francorchamps-model" data-external-file="assets-runtime/spa-francorchamps-model.bin" data-external-bytes="21886484"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("LECTURE DU HTML AUTONOME — 14 %"));</script>
 <script id="spa-francorchamps-centerline" type="application/octet-stream" data-asset-kind="binary" data-track="spa" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="140080" data-source-sha256="7b09f54211aa4e617055a31ade0772d16aaeab2a7d5741095130c8688baf0686" data-packed-bytes="127003" data-packed-sha256="b3b8aad27c207e157b8ae6cfd68da8867d795b5311cddf929d63908ad814c5a8" data-label="SPA" data-external-asset="spa-francorchamps-centerline" data-external-file="assets-runtime/spa-francorchamps-centerline.bin" data-external-bytes="140080"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("LECTURE DU HTML AUTONOME — 21 %"));</script>
-<script id="monaco-circuit-model" type="model/gltf-binary" data-asset-kind="binary" data-track="monaco" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="16892900" data-source-sha256="0bc3ab3e1aa085efa202b05396d272f8a776ffc5bfad6fe9fe73c71593699371" data-packed-bytes="5963391" data-packed-sha256="001330241db66e990bff37b6f1bb5e59af16eb9f05f933ad41a3553f558f95fd" data-label="MONACO" data-external-asset="monaco-circuit-model" data-external-file="assets-runtime/monaco-circuit-model.bin" data-external-bytes="16892900"></script>
+<script id="monaco-circuit-model" type="model/gltf-binary" data-asset-kind="binary" data-track="monaco" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="12086468" data-source-sha256="824ca7de0f5729a3e2fc753701e398b3b5549efac0d84a8b5302e0b3bc7823a3" data-packed-bytes="0" data-label="MONACO OPTIMISÉ" data-external-asset="monaco-circuit-model" data-external-file="assets-runtime/monaco-circuit-model.bin" data-external-bytes="12086468"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("LECTURE DU HTML AUTONOME — 29 %"));</script>
 <script id="monaco-centerline" type="application/octet-stream" data-samples="3337" data-asset-kind="binary" data-track="monaco" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="66740" data-source-sha256="7ab675987b9446fb8b11f00579ee09f8d7bc8f39fbba4382175bef35ba730643" data-packed-bytes="50149" data-packed-sha256="29255081bc0a7e32121d4b5ff1954b3f69c36e336a8029deb7a1736082424af8" data-label="MONACO" data-external-asset="monaco-centerline" data-external-file="assets-runtime/monaco-centerline.bin" data-external-bytes="66740"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("LECTURE DU HTML AUTONOME — 36 %"));</script>
 <script id="monaco-pitline" type="application/octet-stream" data-samples="333" data-asset-kind="binary" data-track="monaco" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="3996" data-source-sha256="556367cf2ceadf0bcb3ee6692c9543789ee0ffa0404cf6f80f122b028d4ab692" data-packed-bytes="3670" data-packed-sha256="0ad62ff85022512f418d6e3fded8cec9e2e874a63faf235b72ee18b83b906c9a" data-label="MONACO" data-external-asset="monaco-pitline" data-external-file="assets-runtime/monaco-pitline.bin" data-external-bytes="3996"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("LECTURE DU HTML AUTONOME — 43 %"));</script>
-<script id="monza-circuit-model" type="model/gltf-binary" data-asset-kind="binary" data-track="monza" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="20386292" data-source-sha256="f4f4289acbaf2afd9c500aeec8d1bf10f293e169a2deddc8b8af9ab22957f823" data-packed-bytes="8776335" data-packed-sha256="ed0ec028699d303d2811decf5afa3a57cf05c795bf3f28cf767584616357ca5a" data-label="MONZA" data-external-asset="monza-circuit-model" data-external-file="assets-runtime/monza-circuit-model.bin" data-external-bytes="20386292"></script>
+<script id="monza-circuit-model" type="model/gltf-binary" data-asset-kind="binary" data-track="monza" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="13888552" data-source-sha256="d19fad4c087f2367f763f7c77c389c558c1c3fab2473e41b2239529b50aae730" data-packed-bytes="0" data-label="MONZA OPTIMISÉ" data-external-asset="monza-circuit-model" data-external-file="assets-runtime/monza-circuit-model.bin" data-external-bytes="13888552"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("LECTURE DU HTML AUTONOME — 50 %"));</script>
 <script id="monza-centerline" type="application/octet-stream" data-samples="5793" data-asset-kind="binary" data-track="monza" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="115860" data-source-sha256="9939b16ca64f59be20331f6473c5bd3247f62f2cb6afb4f795c3e5c8d5b149c9" data-packed-bytes="87274" data-packed-sha256="cd1eb3987db3dee54340d8956d21f793f13b34fd9253f5a7ccad1f27764e2fe8" data-label="MONZA" data-external-asset="monza-centerline" data-external-file="assets-runtime/monza-centerline.bin" data-external-bytes="115860"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("LECTURE DU HTML AUTONOME — 57 %"));</script>
 <script id="monza-pitline" type="application/octet-stream" data-samples="743" data-asset-kind="binary" data-track="monza" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="8916" data-source-sha256="8cc608b9815a0cb409481ed51fe14e5ee3e4f5f0a2877f561c8ff346cbc122dd" data-packed-bytes="8094" data-packed-sha256="90d204dd24cb1309979f9b0b30b0983ec366cadebc398ddac1e6becb85315eca" data-label="MONZA" data-external-asset="monza-pitline" data-external-file="assets-runtime/monza-pitline.bin" data-external-bytes="8916"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("LECTURE DU HTML AUTONOME — 64 %"));</script>
-<script id="silverstone-circuit-model-gzip" type="application/gzip" data-original-bytes="62126944" data-original-sha256="a82e6e4ad893d48bce0f0aa0539d8c83f0e152276e883a8f897d866b969940bf" data-compressed-bytes="23703157" data-compressed-sha256="ce7da86dbbc6649960aa4d465eef3bb71b4a08e6f21511d1407ec374c449c2ea" data-version="33" data-asset-kind="binary" data-track="silverstone" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="23703157" data-source-sha256="ce7da86dbbc6649960aa4d465eef3bb71b4a08e6f21511d1407ec374c449c2ea" data-packed-bytes="20002657" data-packed-sha256="a2bccb52cba888451f4187e8bd913873dd0fae6e2871e4b1c09dff45a0f74c1c" data-label="SILVERSTONE" data-external-asset="silverstone-circuit-model-gzip" data-external-file="assets-runtime/silverstone-circuit-model-gzip.bin" data-external-bytes="23703157"></script>
+<script id="silverstone-circuit-model-gzip" type="application/gzip" data-original-bytes="44971424" data-original-sha256="53f68aafb086ce86a757ddcffaf67014766019e29325da58de26d178cc7bf7f3" data-compressed-bytes="18985019" data-compressed-sha256="aaec39527e56ab4df1f817406533dce4888a144b8a01bdb8adfa54bcb18bb387" data-version="34" data-asset-kind="binary" data-track="silverstone" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="18985019" data-source-sha256="aaec39527e56ab4df1f817406533dce4888a144b8a01bdb8adfa54bcb18bb387" data-packed-bytes="0" data-label="SILVERSTONE OPTIMISÉ" data-external-asset="silverstone-circuit-model-gzip" data-external-file="assets-runtime/silverstone-circuit-model-gzip.bin" data-external-bytes="18985019"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("CHARGEMENT DE L’APPLICATION — 71 %"));</script>
 <script id="silverstone-centerline" type="application/octet-stream" data-samples="5891" data-stride="5" data-asset-kind="binary" data-track="silverstone" data-encoding="base64+gzip" data-apex-packed="gzip-base64" data-source-bytes="117820" data-source-sha256="06d94c3607660b39b4347aa3815a14dbef89d2e65df4ee9f227d9a5f05fabdbb" data-packed-bytes="89902" data-packed-sha256="e29fd7a3af0f89bc1946adedfc04fc0011da5ac31d63ff10b83d64aa0fadd4b6" data-label="SILVERSTONE" data-external-asset="silverstone-centerline" data-external-file="assets-runtime/silverstone-centerline.bin" data-external-bytes="117820"></script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("CHARGEMENT DE L’APPLICATION — 79 %"));</script>
@@ -911,7 +911,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 <script id="apex-v15-license-manifest" type="application/json" data-asset-kind="text" data-load="always" data-encoding="utf8" data-source-bytes="984" data-source-sha256="2ecccdd7421ac881ad785b72e8a864180a84fd144e1dfdd2f90b63d1bfb21ec1">{"version":29,"monaco":{"openStreetMap":"OpenStreetMap contributors — Open Database License (ODbL) 1.0","elevation":"Copernicus WorldDEM-30 © DLR e.V. 2010-2014 et © Airbus Defence and Space GmbH 2014-2018, fourni sous COPERNICUS par l'Union européenne et l'ESA ; tous droits réservés","tum":"Aucune donnée TUM utilisée : Monaco est absent de la base TUMFTM vérifiée le 2026-07-22"},"monza":{"openStreetMap":"OpenStreetMap contributors — ODbL 1.0","elevation":"Regione Lombardia — CC BY 4.0","widths":"TUMFTM racetrack-database — LGPL-3.0"},"spa":{"openStreetMap":"OpenStreetMap contributors — ODbL 1.0","elevation":"Service public de Wallonie — CC BY 4.0","widths":"TUMFTM racetrack-database — LGPL-3.0"},"silverstone":{"openStreetMap":"OpenStreetMap contributors — ODbL 1.0","elevation":"Environment Agency LIDAR Composite DTM — Open Government Licence v3.0","precision":"Reconstruction métrique haute fidélité, non issue d'un plan CAO sous licence"}}
 </script>
 <script>document.getElementById("loading-status")?.replaceChildren(document.createTextNode("CHARGEMENT DE L’APPLICATION — 100 %"));</script>
-<script id="zandvoort-circuit-model-gzip" type="application/gzip" data-asset-kind="binary" data-track="zandvoort" data-load="on-demand" data-encoding="gzip" data-apex-packed="gzip-base64" data-source-bytes="82706525" data-source-sha256="e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4" data-packed-bytes="0" data-label="ZANDVOORT 3D" data-external-asset="zandvoort-circuit-model-gzip" data-external-file="assets-runtime/zandvoort-circuit-model-gzip.bin" data-external-bytes="82706525"></script>
+<script id="zandvoort-circuit-model-gzip" type="application/gzip" data-asset-kind="binary" data-track="zandvoort" data-load="on-demand" data-encoding="gzip" data-apex-packed="gzip-base64" data-source-bytes="34942594" data-source-sha256="c964203bf54cc2ef11a95adb39ba4eda376f3b5a88b0ff66b8680f0ff4f92ede" data-packed-bytes="0" data-label="ZANDVOORT 3D" data-external-asset="zandvoort-circuit-model-gzip" data-external-file="assets-runtime/zandvoort-circuit-model-gzip.bin" data-external-bytes="34942594"></script>
 <script id="zandvoort-centerline" type="application/octet-stream" data-asset-kind="binary" data-track="zandvoort" data-load="on-demand" data-encoding="float32-le" data-apex-packed="gzip-base64" data-source-bytes="85180" data-source-sha256="a1601cb21aa145e1847c7b988918e0ac311dcafc3ec19d4dbbc915813b78809b" data-packed-bytes="0" data-samples="4259" data-stride="5" data-label="TRAJECTOIRE ZANDVOORT" data-external-asset="zandvoort-centerline" data-external-file="assets-runtime/zandvoort-centerline.bin" data-external-bytes="85180"></script>
 <script id="zandvoort-pitline" type="application/octet-stream" data-asset-kind="binary" data-track="zandvoort" data-load="on-demand" data-encoding="float32-le" data-apex-packed="gzip-base64" data-source-bytes="9108" data-source-sha256="d2348940fc1ffa1232be61a4a571ee9a86faece1617b04a72ac933e7e465ad1c" data-packed-bytes="0" data-samples="759" data-stride="3" data-label="PIT-LANE ZANDVOORT" data-external-asset="zandvoort-pitline" data-external-file="assets-runtime/zandvoort-pitline.bin" data-external-bytes="9108"></script>
 <script id="apex-v42-build-manifest" type="application/json">{"name":"APEX FORMULA","version":"0.42.0","build":"2026-07-29-html-v42","format":"single-self-contained-html","offline":true,"launch":"double-click","tracks":["spa","monaco","monza","silverstone","zandvoort"],"assets":[{"id":"apex-formula-2026-model","kind":"binary","track":null,"sourceBytes":34539384,"sourceSha256":"5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd","packedBytes":25520438,"packedSha256":"c9be3115a41479bbdf747daa00d29cc5c28d5422606119f3cf218de7153547e6"},{"id":"spa-francorchamps-model","kind":"binary","track":"spa","sourceBytes":49041700,"sourceSha256":"9376602e584e6886f3ebbd2c369822f12b93660c9b18bc3b98f651260d8bdf87","packedBytes":40863947,"packedSha256":"951cb53e0aa9cd95449e65365e0cef4b6798e8162a90489fb69e8ee05ad07ed8"},{"id":"spa-francorchamps-centerline","kind":"binary","track":"spa","sourceBytes":140080,"sourceSha256":"7b09f54211aa4e617055a31ade0772d16aaeab2a7d5741095130c8688baf0686","packedBytes":127003,"packedSha256":"b3b8aad27c207e157b8ae6cfd68da8867d795b5311cddf929d63908ad814c5a8"},{"id":"monaco-circuit-model","kind":"binary","track":"monaco","sourceBytes":16892900,"sourceSha256":"0bc3ab3e1aa085efa202b05396d272f8a776ffc5bfad6fe9fe73c71593699371","packedBytes":5963391,"packedSha256":"001330241db66e990bff37b6f1bb5e59af16eb9f05f933ad41a3553f558f95fd"},{"id":"monaco-centerline","kind":"binary","track":"monaco","sourceBytes":66740,"sourceSha256":"7ab675987b9446fb8b11f00579ee09f8d7bc8f39fbba4382175bef35ba730643","packedBytes":50149,"packedSha256":"29255081bc0a7e32121d4b5ff1954b3f69c36e336a8029deb7a1736082424af8"},{"id":"monaco-pitline","kind":"binary","track":"monaco","sourceBytes":3996,"sourceSha256":"556367cf2ceadf0bcb3ee6692c9543789ee0ffa0404cf6f80f122b028d4ab692","packedBytes":3670,"packedSha256":"0ad62ff85022512f418d6e3fded8cec9e2e874a63faf235b72ee18b83b906c9a"},{"id":"monza-circuit-model","kind":"binary","track":"monza","sourceBytes":20386292,"sourceSha256":"f4f4289acbaf2afd9c500aeec8d1bf10f293e169a2deddc8b8af9ab22957f823","packedBytes":8776335,"packedSha256":"ed0ec028699d303d2811decf5afa3a57cf05c795bf3f28cf767584616357ca5a"},{"id":"monza-centerline","kind":"binary","track":"monza","sourceBytes":115860,"sourceSha256":"9939b16ca64f59be20331f6473c5bd3247f62f2cb6afb4f795c3e5c8d5b149c9","packedBytes":87274,"packedSha256":"cd1eb3987db3dee54340d8956d21f793f13b34fd9253f5a7ccad1f27764e2fe8"},{"id":"monza-pitline","kind":"binary","track":"monza","sourceBytes":8916,"sourceSha256":"8cc608b9815a0cb409481ed51fe14e5ee3e4f5f0a2877f561c8ff346cbc122dd","packedBytes":8094,"packedSha256":"90d204dd24cb1309979f9b0b30b0983ec366cadebc398ddac1e6becb85315eca"},{"id":"silverstone-circuit-model-gzip","kind":"binary","track":"silverstone","sourceBytes":23703157,"sourceSha256":"ce7da86dbbc6649960aa4d465eef3bb71b4a08e6f21511d1407ec374c449c2ea","packedBytes":20002657,"packedSha256":"a2bccb52cba888451f4187e8bd913873dd0fae6e2871e4b1c09dff45a0f74c1c"},{"id":"silverstone-centerline","kind":"binary","track":"silverstone","sourceBytes":117820,"sourceSha256":"06d94c3607660b39b4347aa3815a14dbef89d2e65df4ee9f227d9a5f05fabdbb","packedBytes":89902,"packedSha256":"e29fd7a3af0f89bc1946adedfc04fc0011da5ac31d63ff10b83d64aa0fadd4b6"},{"id":"silverstone-pitline","kind":"binary","track":"silverstone","sourceBytes":13572,"sourceSha256":"b16bf788b22dbcd9635ebf896ea8e5d29549e089ea72d661db06dc8a53e25146","packedBytes":12625,"packedSha256":"45608b28b526c668079793f950b189692743a8bda3f59ee02228f2af8de89f4a"},{"id":"silverstone-circuit-metadata","kind":"text","track":"silverstone","sourceBytes":8759,"sourceSha256":"1320d756d735e425aad7fa27b9e4ee1a32c10ace03cac38c0c03b69a98ffb776","packedBytes":null,"packedSha256":null},{"id":"apex-v15-license-manifest","kind":"text","track":null,"sourceBytes":984,"sourceSha256":"2ecccdd7421ac881ad785b72e8a864180a84fd144e1dfdd2f90b63d1bfb21ec1","packedBytes":null,"packedSha256":null}],"modules":[{"id":"physics","file":"v37-physics.js","label":"PHYSIQUE","bytes":19020,"sha256":"74f6d1246bb7729eb15ece01e4f2c333a1cac196622160761efc617f97f1e1a7"},{"id":"data-safety","file":"v40-data-safety.js","label":"SAUVEGARDES","bytes":7403,"sha256":"704ed6a68473d98418a4e27932c34af1fab20aaa2fc6d0b20827cdbda785739b"},{"id":"game","file":"game.js","label":"MOTEUR 3D","bytes":2788911,"sha256":"879b4073346b490a807b4b0957e55257dda38c5e0179aa773a4d9ebc174efc09"},{"id":"foundation","file":"v37-foundation.js","label":"FONDATIONS","bytes":6887,"sha256":"cdd3924932666189bcd806be3e7df5ba6cdc90c1ff0f11c926d805859cd786a5"},{"id":"runtime","file":"v39-runtime.js","label":"GAMEPLAY","bytes":6294,"sha256":"249e39e0687b2f20caff5183888219f3cd57d215f4d9adbaf7ebdcc7bef3e877"},{"id":"performance","file":"v40-adaptive-performance.js","label":"GRAPHISMES ADAPTATIFS","bytes":5769,"sha256":"0e732e4a49035803eb212a078a9f41ee30426274fb4009b66864692e248f26a5"},{"id":"telemetry","file":"v40-session-telemetry.js","label":"TÉLÉMÉTRIE","bytes":4243,"sha256":"d5a36cdb3e75f8f4d54e9f4f74635035d52ce9f2246feb55e98a4232d6b1c785"},{"id":"core","file":"v41-core.js","label":"VÉRIFICATION FINALE","bytes":14170,"sha256":"e28b27121bdb369a84b98a7b08c86c4cd9eb813d96bda427971a3df9fa04b920"}]}</script>
@@ -9080,7 +9080,7 @@ function apexV19ConcreteTexture(){
   context.putImageData(image,0,0);const texture=new Pi(canvas);texture.name=`APEX_V19_AGED_CONCRETE`,texture.needsUpdate=true;return texture
 }
 function apexV19BannerTexture(trackId){
-  const label={spa:`SPA • ARDENNES`,monaco:`MONACO • GRAND PRIX`,monza:`MONZA • PARCO REALE`,silverstone:`SILVERSTONE • GREAT BRITAIN`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`}[trackId]||`APEX FORMULA`;
+  const label={spa:`SPA • ARDENNES`,monaco:`MONACO • GRAND PRIX`,monza:`MONZA • PARCO REALE`,silverstone:`SILVERSTONE • GREAT BRITAIN`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`}[trackId]||`APEX FORMULA`;
   const canvas=document.createElement(`canvas`);canvas.width=512,canvas.height=128;const context=canvas.getContext(`2d`);
   context.fillStyle=`#ecebe5`,context.fillRect(0,0,512,128),context.fillStyle=`#c7222f`,context.fillRect(0,0,512,17),context.fillRect(0,111,512,17),context.fillStyle=`#111820`,context.font=`900 38px system-ui,sans-serif`,context.textAlign=`center`,context.textBaseline=`middle`,context.fillText(label,256,55),context.font=`700 18px system-ui,sans-serif`,context.fillStyle=`#39434a`,context.fillText(`APEX RACING • 2026`,256,91);
   const texture=new Pi(canvas);texture.name=`APEX_V19_${trackId.toUpperCase()}_BANNER`,texture.needsUpdate=true;return texture
@@ -27957,6 +27957,42 @@ if(typeof window!==`undefined`){
       length:`4,259 KM`,
       turns:`14 VIRAGES`,
       color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
     })
   });
 
@@ -27986,6 +28022,9 @@ if(typeof window!==`undefined`){
       monaco:Object.freeze({"x":973,"y":398.5}),
       monza:Object.freeze({"x":994.7,"y":367.5}),
       silverstone:Object.freeze({"x":874.3,"y":252.5}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
@@ -28351,7 +28390,7 @@ if(typeof window!==`undefined`){
                   <div class="v30-season-stat"><strong>05</strong><span>DESTINATIONS<br>EUROPÉENNES</span></div>
                   <div class="v30-track-mini-list" aria-hidden="true">
                     <i style="--mini:#35dfff"></i><i style="--mini:#ff596b"></i>
-                    <i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i>
+                    <i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i>
                   </div>
                 </section>
               </aside>
@@ -35327,6 +35366,9 @@ Vl.prototype.build=function(scene){
 
 
 
+
+
+
 /* APEX V51 ZANDVOORT CORE BEGIN */
 ((root)=>{
   "use strict";
@@ -37326,7 +37368,7 @@ apexV42Boot();
     const session = weekend ? SESSIONS[weekend.currentIndex] : null;
     document.title = trackId
       ? `APEX FORMULA 2026 — ${TRACK_NAMES[trackId]} • V45 APPLICATION`
-      : "APEX FORMULA 2026 — V52 APPLICATION";
+      : "APEX FORMULA 2026 — V52.1 APPLICATION";
     const label = document.querySelector(".runtime-build-label");
     if (label) {
       label.hidden = false;
@@ -42115,7 +42157,7 @@ apexV42Boot();
 (() => {
   "use strict";
 
-  const VERSION = "0.49.4";
+  const VERSION = "0.49.5";
   const MAX_WEEKEND_LAUNCH_MS = 10000;
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const runtime = {
@@ -42161,18 +42203,21 @@ apexV42Boot();
     if (document.documentElement.dataset.apexV49Preload === "true") return;
     document.documentElement.dataset.apexV49Preload = "true";
     let timer = 0;
-    const findTrack = (target) => target?.closest?.(
-      '.v30-map-marker[data-track],button[data-track],a[data-track],[role="button"][data-track],[data-v46-track]',
-    )?.dataset?.track;
-    const schedule = (event, immediate = false) => {
+    const findTrack = (target) => {
+      const item = target?.closest?.(
+        '.v30-map-marker[data-track],button[data-track],a[data-track],[role="button"][data-track],[data-v46-track],[data-v52-track]',
+      );
+      return item?.dataset?.track || item?.dataset?.v46Track || item?.dataset?.v52Track;
+    };
+    const schedule = (event) => {
       const track = findTrack(event.target);
       if (!TRACKS.includes(track)) return;
       clearTimeout(timer);
-      timer = setTimeout(() => void preloadTrack(track), immediate ? 0 : 140);
+      // Only the lightweight centerline/pit-line data is prepared. Large GLB
+      // files are read once, at the moment the selected race actually starts.
+      timer = setTimeout(() => void preloadTrack(track), 0);
     };
-    document.addEventListener("pointerover", (event) => schedule(event), { passive: true });
-    document.addEventListener("focusin", (event) => schedule(event), { passive: true });
-    document.addEventListener("pointerdown", (event) => schedule(event, true), { passive: true });
+    document.addEventListener("pointerdown", schedule, { passive: true });
   }
 
   function refresh() {
@@ -42210,7 +42255,9 @@ apexV42Boot();
         duplicateCarDecompressionRemoved: true,
         boundedDesktopCache: true,
         parallelAssetPreparation: true,
-        hoverAndFocusPreload: true,
+        hoverAndFocusPreload: false,
+        selectionPreloadOnly: true,
+        largeModelsDeferredUntilLaunch: true,
         maximumWeekendLaunchMs: MAX_WEEKEND_LAUNCH_MS,
         progressiveShaderWarmup: true,
         unsafeFullSceneCompileDisabled: true,
@@ -42246,7 +42293,7 @@ apexV42Boot();
   window.addEventListener("apex:v49-assets-ready", refresh, { passive: true });
   refresh();
 
-  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading-0.49.4";
+  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading-0.49.5";
   window.__APEX_APPLICATION_V49__ = Object.freeze({
     version: VERSION,
     application: true,
@@ -43605,7 +43652,6 @@ apexV42Boot();
   install();
 })();
 </script>
-
 <script id="apex-v52-menu-garage">
 /* APEX FORMULA V52 — premium menu and garage experience.
    This additive interface reuses the canonical V30 navigation, V20 garage,
@@ -43614,7 +43660,7 @@ apexV42Boot();
 (() => {
   "use strict";
 
-  const VERSION = "0.52.0";
+  const VERSION = "0.52.1";
   const TRACKS = Object.freeze({
     spa: Object.freeze({
       name: "SPA-FRANCORCHAMPS", short: "SPA", country: "BELGIQUE", code: "BE",
@@ -43666,9 +43712,24 @@ apexV42Boot();
     trackSelections: 0,
     installAttempts: 0,
     activeCamera: "threequarter",
+    liveryFixInstalled: false,
+    garagePerformanceInstalled: false,
+    garageShadowBudget: 0,
     lastError: "",
     observer: null,
   };
+
+  const PERFORMANCE = (() => {
+    const memory = Number(navigator?.deviceMemory) || 8;
+    const cores = Number(navigator?.hardwareConcurrency) || 8;
+    const constrained = memory <= 4 || cores <= 4;
+    return Object.freeze({
+      memory,
+      cores,
+      constrained,
+      garageShadowSize: constrained ? 512 : 1024,
+    });
+  })();
 
   const byId = (id) => document.getElementById(id);
   const query = (selector, parent = document) => parent?.querySelector?.(selector) || null;
@@ -43680,6 +43741,83 @@ apexV42Boot();
     } catch (_error) {
       return null;
     }
+  }
+
+  function liveryState() {
+    try {
+      return typeof APEX_V20_LIVERY_STATE === "object" ? APEX_V20_LIVERY_STATE : null;
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function selectedLiveryId() {
+    return query("#livery-options [data-value].selected")?.dataset?.value || "crimson";
+  }
+
+  function persistLiveryChoice() {
+    try {
+      if (typeof apexV20LiveryPersist === "function") apexV20LiveryPersist();
+    } catch (_error) {
+      // The built-in livery still applies for the current session.
+    }
+  }
+
+  function runWithoutCustomOverlay(callback) {
+    const custom = liveryState();
+    const builtInSelected = Boolean(LIVERIES[selectedLiveryId()]);
+    const previousActive = custom?.active;
+    if (custom && builtInSelected) custom.active = false;
+    try {
+      return callback();
+    } finally {
+      if (custom && builtInSelected) custom.active = previousActive;
+    }
+  }
+
+  function tuneGarageShadows(manager) {
+    manager?.scene?.traverse?.((object) => {
+      const shadow = object?.shadow;
+      if (!shadow?.mapSize || shadow.mapSize.x <= PERFORMANCE.garageShadowSize) return;
+      shadow.map?.dispose?.();
+      shadow.map = null;
+      shadow.mapSize.set(PERFORMANCE.garageShadowSize, PERFORMANCE.garageShadowSize);
+    });
+    state.garageShadowBudget = PERFORMANCE.garageShadowSize;
+  }
+
+  function installGarageRuntimeFixes() {
+    const manager = garageManager();
+    if (!manager) return false;
+
+    if (!manager.__apexV521LiveryFix) {
+      for (const method of ["_createPreview", "_settingsChanged"]) {
+        const original = manager[method];
+        if (typeof original !== "function") continue;
+        manager[method] = function apexV521BuiltInLiveryGuard(...args) {
+          return runWithoutCustomOverlay(() => original.apply(this, args));
+        };
+      }
+      manager.__apexV521LiveryFix = true;
+    }
+
+    if (!manager.__apexV521GarageBudget) {
+      const originalBuild = manager._buildScene;
+      if (typeof originalBuild === "function") {
+        manager._buildScene = function apexV521BuildLightGarage(...args) {
+          const result = originalBuild.apply(this, args);
+          tuneGarageShadows(this);
+          return result;
+        };
+      }
+      manager.__apexV521GarageBudget = true;
+    }
+
+    state.liveryFixInstalled = manager.__apexV521LiveryFix === true;
+    state.garagePerformanceInstalled = manager.__apexV521GarageBudget === true;
+    tuneGarageShadows(manager);
+    document.documentElement.classList.toggle("apex-v521-lite", PERFORMANCE.constrained);
+    return state.liveryFixInstalled && state.garagePerformanceInstalled;
   }
 
   function selectedTrack() {
@@ -43771,6 +43909,14 @@ apexV42Boot();
       @media(max-width:520px){.v52-nav button i{display:none}.v52-nav button{font-size:7px}.v52-hero h2{font-size:39px}.v52-hero p{font-size:9px}.v52-weekend-flow{grid-template-columns:repeat(4,1fr)}.v52-session{min-height:44px}.v52-track-list{grid-template-columns:1fr}.v52-track-card:last-child{grid-column:auto}.v52-track-card{min-height:64px}.v52-circuit-art{top:15%;width:100%}.v52-selection span{display:none}.v52-viewbar{left:10px;right:10px;top:45px;justify-content:center}.v52-viewbar button{min-width:0;flex:1}.v52-stage-data span:nth-child(n+2){display:none}#garage-screen.v52-garage .v20-garage-layout{grid-template-rows:47vh auto}}
       @media(prefers-reduced-motion:reduce){.v52-track-card,.v52-grand-prix,.v52-nav button,.v52-nav button::after{transition:none!important}}
     `;
+    style.textContent += `
+      html.apex-v521-lite .v52-card,html.apex-v521-lite .v52-track-section,
+      html.apex-v521-lite #garage-screen.v52-garage .v20-garage-panel,
+      html.apex-v521-lite #garage-screen.v52-garage .v20-garage-topbar,
+      html.apex-v521-lite .v52-viewbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+      html.apex-v521-lite .v52-route-shadow,html.apex-v521-lite .v52-car-shadow{filter:none!important}
+      html.apex-v521-lite .v52-track-card{transition:border-color .12s,background .12s!important}
+    `;
     document.head.appendChild(style);
   }
 
@@ -43792,7 +43938,7 @@ apexV42Boot();
     ready.innerHTML = "<i></i> SYSTÈMES PRÊTS";
     const build = document.createElement("span");
     build.className = "v52-build-chip";
-    build.textContent = "V52";
+    build.textContent = "V52.1";
     topActions.prepend(ready, build);
 
     const hero = document.createElement("header");
@@ -43843,6 +43989,7 @@ apexV42Boot();
   }
 
   function ensureGarageInterface() {
+    installGarageRuntimeFixes();
     const screen = byId("garage-screen");
     const topbar = query(".v20-garage-topbar", screen);
     const stage = query(".v20-garage-stage", screen);
@@ -43934,6 +44081,7 @@ apexV42Boot();
           new Promise((_, reject) => window.setTimeout(() => reject(Error("Le garage met trop de temps à répondre.")), 8000)),
         ]);
       }
+      installGarageRuntimeFixes();
       const api = window.__APEX_GARAGE_V20__;
       if (typeof api?.open !== "function") throw Error("Le module Garage 3D n'est pas disponible.");
       api.open();
@@ -44013,14 +44161,20 @@ apexV42Boot();
   function applyBuiltInLivery(id) {
     const option = query(`#livery-options [data-value="${id}"]`);
     if (!option || !LIVERIES[id]) return false;
+    installGarageRuntimeFixes();
     option.click();
     queryAll("#livery-options [data-value]").forEach((entry) => {
       const active = entry.dataset.value === id;
       entry.classList.toggle("selected", active);
       entry.setAttribute("aria-checked", active ? "true" : "false");
     });
-    garageManager()?._createPreview?.();
-    garageManager()?._syncInterface?.();
+    const custom = liveryState();
+    if (custom) custom.selected = false;
+    persistLiveryChoice();
+    const manager = garageManager();
+    manager?._createPreview?.();
+    manager?._syncInterface?.();
+    manager?._setStatus?.(`${LIVERIES[id].name} APPLIQUÉE À LA VOITURE · GARAGE ET COURSE`, "success");
     queryAll("[data-v52-livery]").forEach((button) => button.classList.toggle("is-selected", button.dataset.v52Livery === id));
     updateGarageSummary(LIVERIES[id].name);
     return true;
@@ -44130,11 +44284,11 @@ apexV42Boot();
   }
 
   function refreshIdentity() {
-    document.title = "APEX FORMULA 2026 — V52 APPLICATION";
+    document.title = "APEX FORMULA 2026 — V52.1 APPLICATION";
     const label = query(".runtime-build-label");
-    if (label) label.textContent = "APEX V52 · MENU PREMIUM · GARAGE PERFORMANCE · 5 CIRCUITS";
+    if (label) label.textContent = "APEX V52.1 · LIVRÉES ACTIVES · MODE ALLÉGÉ · 5 CIRCUITS";
     const footer = query("#v30-footer .v30-footer-build");
-    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52</span> · HORS LIGNE · MISES À JOUR ACTIVES`;
+    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52.1</span> · HORS LIGNE · MÉMOIRE OPTIMISÉE`;
   }
 
   function install() {
@@ -44147,6 +44301,7 @@ apexV42Boot();
       const shell = byId("v30-home-shell");
       if (!menu || !shell || !byId("v30-open-grand-prix") || !byId("v30-garage-slot") || !byId("garage-screen")) return false;
       installStyles();
+      installGarageRuntimeFixes();
       if (!rebuildMenu()) return false;
       ensureGarageInterface();
       menu.classList.add("v52-menu-screen");
@@ -44193,8 +44348,10 @@ apexV42Boot();
         bootMode: boot.mode || null,
         viewPresets: queryAll("[data-v52-view]").length,
         liveryPresets: queryAll("[data-v52-livery]").length,
+        builtInLiveryAppliedToCar: state.liveryFixInstalled,
         perfectFit: !!byId("v52-perfect-fit"),
         persistentImport: typeof window.__APEX_GARAGE_V20__?.importFile === "function",
+        shadowMapSize: state.garageShadowBudget || PERFORMANCE.garageShadowSize,
       },
       preservation: {
         circuits: 5,
@@ -44210,6 +44367,8 @@ apexV42Boot();
         createsAnimationLoop: false,
         externalRequests: false,
         circuitPreload: false,
+        lightweightAssetCache: true,
+        constrainedDeviceProfile: PERFORMANCE.constrained,
       },
       counters: {
         installAttempts: state.installAttempts,
@@ -44228,12 +44387,13 @@ apexV42Boot();
     openGarage,
     openMap,
     selectTrack,
+    applyBuiltInLivery,
     applyPerfectFit,
     applyCameraPreset,
     report,
   });
-  window.__APEX_BUILD__ = "2026-08-02-v52-menu-garage";
-  window.__APEX_APPLICATION_V52__ = Object.freeze({ version: VERSION, tracks: Object.keys(TRACKS), menu: "premium", garage: "performance" });
+  window.__APEX_BUILD__ = "2026-08-02-v52.1-liveries-lightweight";
+  window.__APEX_APPLICATION_V52__ = Object.freeze({ version: VERSION, tracks: Object.keys(TRACKS), menu: "premium", garage: "performance", lightweight: true });
   window.__APEX_MENU_GARAGE_V52__ = api;
   window.__APEX_V52_REPORT__ = report;
 

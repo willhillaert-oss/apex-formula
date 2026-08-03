@@ -50,6 +50,8 @@ const required = [
   "scripts/test-v50.cjs",
   "scripts/test-v51.cjs",
   "scripts/test-v52.cjs",
+  "scripts/test-v52-assets.cjs",
+  "scripts/test-v52-livery-electron.cjs",
   "scripts/smoke-v49-electron.cjs",
   "game/assets-runtime/manifest.json",
   "MISE_A_JOUR_V49_GITKRAKEN.md",
@@ -156,8 +158,11 @@ if (fs.existsSync(assetManifestPath)) {
   if (assetManifest.transport !== "external-binary-on-demand-v49") {
     errors.push("Le transport local V49 des circuits n’est pas configuré.");
   }
-  if (Number(assetManifest.totalBytes) < 180 * 1024 * 1024) {
+  if (Number(assetManifest.totalBytes) < 110 * 1024 * 1024) {
     errors.push("Les ressources externes V49 semblent incomplètes.");
+  }
+  if (Number(assetManifest.totalBytes) > 125 * 1024 * 1024) {
+    errors.push("Les modèles 3D optimisés V52.1 dépassent le budget de 125 Mio.");
   }
   for (const id of requiredAssetIds) {
     if (!assetManifest.assets?.[id]) errors.push(`Ressource V49 absente : ${id}.`);
@@ -273,7 +278,9 @@ if (fs.existsSync(gamePath)) {
   }
   if (!html.includes("VALIDER ET RETOURNER AU MENU") ||
       !html.includes("RÉGLAGE PERFECT FIT") ||
-      !html.includes("GARAGE PERFORMANCE")) {
+      !html.includes("GARAGE PERFORMANCE") ||
+      !html.includes("runWithoutCustomOverlay") ||
+      !html.includes("lightweightAssetCache: true")) {
     errors.push("Les améliorations du garage V52 sont incomplètes.");
   }
 }

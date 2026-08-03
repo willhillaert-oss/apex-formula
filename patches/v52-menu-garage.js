@@ -5,7 +5,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.52.0";
+  const VERSION = "0.52.1";
   const TRACKS = Object.freeze({
     spa: Object.freeze({
       name: "SPA-FRANCORCHAMPS", short: "SPA", country: "BELGIQUE", code: "BE",
@@ -57,9 +57,24 @@
     trackSelections: 0,
     installAttempts: 0,
     activeCamera: "threequarter",
+    liveryFixInstalled: false,
+    garagePerformanceInstalled: false,
+    garageShadowBudget: 0,
     lastError: "",
     observer: null,
   };
+
+  const PERFORMANCE = (() => {
+    const memory = Number(navigator?.deviceMemory) || 8;
+    const cores = Number(navigator?.hardwareConcurrency) || 8;
+    const constrained = memory <= 4 || cores <= 4;
+    return Object.freeze({
+      memory,
+      cores,
+      constrained,
+      garageShadowSize: constrained ? 512 : 1024,
+    });
+  })();
 
   const byId = (id) => document.getElementById(id);
   const query = (selector, parent = document) => parent?.querySelector?.(selector) || null;
@@ -71,6 +86,83 @@
     } catch (_error) {
       return null;
     }
+  }
+
+  function liveryState() {
+    try {
+      return typeof APEX_V20_LIVERY_STATE === "object" ? APEX_V20_LIVERY_STATE : null;
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function selectedLiveryId() {
+    return query("#livery-options [data-value].selected")?.dataset?.value || "crimson";
+  }
+
+  function persistLiveryChoice() {
+    try {
+      if (typeof apexV20LiveryPersist === "function") apexV20LiveryPersist();
+    } catch (_error) {
+      // The built-in livery still applies for the current session.
+    }
+  }
+
+  function runWithoutCustomOverlay(callback) {
+    const custom = liveryState();
+    const builtInSelected = Boolean(LIVERIES[selectedLiveryId()]);
+    const previousActive = custom?.active;
+    if (custom && builtInSelected) custom.active = false;
+    try {
+      return callback();
+    } finally {
+      if (custom && builtInSelected) custom.active = previousActive;
+    }
+  }
+
+  function tuneGarageShadows(manager) {
+    manager?.scene?.traverse?.((object) => {
+      const shadow = object?.shadow;
+      if (!shadow?.mapSize || shadow.mapSize.x <= PERFORMANCE.garageShadowSize) return;
+      shadow.map?.dispose?.();
+      shadow.map = null;
+      shadow.mapSize.set(PERFORMANCE.garageShadowSize, PERFORMANCE.garageShadowSize);
+    });
+    state.garageShadowBudget = PERFORMANCE.garageShadowSize;
+  }
+
+  function installGarageRuntimeFixes() {
+    const manager = garageManager();
+    if (!manager) return false;
+
+    if (!manager.__apexV521LiveryFix) {
+      for (const method of ["_createPreview", "_settingsChanged"]) {
+        const original = manager[method];
+        if (typeof original !== "function") continue;
+        manager[method] = function apexV521BuiltInLiveryGuard(...args) {
+          return runWithoutCustomOverlay(() => original.apply(this, args));
+        };
+      }
+      manager.__apexV521LiveryFix = true;
+    }
+
+    if (!manager.__apexV521GarageBudget) {
+      const originalBuild = manager._buildScene;
+      if (typeof originalBuild === "function") {
+        manager._buildScene = function apexV521BuildLightGarage(...args) {
+          const result = originalBuild.apply(this, args);
+          tuneGarageShadows(this);
+          return result;
+        };
+      }
+      manager.__apexV521GarageBudget = true;
+    }
+
+    state.liveryFixInstalled = manager.__apexV521LiveryFix === true;
+    state.garagePerformanceInstalled = manager.__apexV521GarageBudget === true;
+    tuneGarageShadows(manager);
+    document.documentElement.classList.toggle("apex-v521-lite", PERFORMANCE.constrained);
+    return state.liveryFixInstalled && state.garagePerformanceInstalled;
   }
 
   function selectedTrack() {
@@ -162,6 +254,14 @@
       @media(max-width:520px){.v52-nav button i{display:none}.v52-nav button{font-size:7px}.v52-hero h2{font-size:39px}.v52-hero p{font-size:9px}.v52-weekend-flow{grid-template-columns:repeat(4,1fr)}.v52-session{min-height:44px}.v52-track-list{grid-template-columns:1fr}.v52-track-card:last-child{grid-column:auto}.v52-track-card{min-height:64px}.v52-circuit-art{top:15%;width:100%}.v52-selection span{display:none}.v52-viewbar{left:10px;right:10px;top:45px;justify-content:center}.v52-viewbar button{min-width:0;flex:1}.v52-stage-data span:nth-child(n+2){display:none}#garage-screen.v52-garage .v20-garage-layout{grid-template-rows:47vh auto}}
       @media(prefers-reduced-motion:reduce){.v52-track-card,.v52-grand-prix,.v52-nav button,.v52-nav button::after{transition:none!important}}
     `;
+    style.textContent += `
+      html.apex-v521-lite .v52-card,html.apex-v521-lite .v52-track-section,
+      html.apex-v521-lite #garage-screen.v52-garage .v20-garage-panel,
+      html.apex-v521-lite #garage-screen.v52-garage .v20-garage-topbar,
+      html.apex-v521-lite .v52-viewbar{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+      html.apex-v521-lite .v52-route-shadow,html.apex-v521-lite .v52-car-shadow{filter:none!important}
+      html.apex-v521-lite .v52-track-card{transition:border-color .12s,background .12s!important}
+    `;
     document.head.appendChild(style);
   }
 
@@ -183,7 +283,7 @@
     ready.innerHTML = "<i></i> SYSTÈMES PRÊTS";
     const build = document.createElement("span");
     build.className = "v52-build-chip";
-    build.textContent = "V52";
+    build.textContent = "V52.1";
     topActions.prepend(ready, build);
 
     const hero = document.createElement("header");
@@ -234,6 +334,7 @@
   }
 
   function ensureGarageInterface() {
+    installGarageRuntimeFixes();
     const screen = byId("garage-screen");
     const topbar = query(".v20-garage-topbar", screen);
     const stage = query(".v20-garage-stage", screen);
@@ -325,6 +426,7 @@
           new Promise((_, reject) => window.setTimeout(() => reject(Error("Le garage met trop de temps à répondre.")), 8000)),
         ]);
       }
+      installGarageRuntimeFixes();
       const api = window.__APEX_GARAGE_V20__;
       if (typeof api?.open !== "function") throw Error("Le module Garage 3D n'est pas disponible.");
       api.open();
@@ -404,14 +506,20 @@
   function applyBuiltInLivery(id) {
     const option = query(`#livery-options [data-value="${id}"]`);
     if (!option || !LIVERIES[id]) return false;
+    installGarageRuntimeFixes();
     option.click();
     queryAll("#livery-options [data-value]").forEach((entry) => {
       const active = entry.dataset.value === id;
       entry.classList.toggle("selected", active);
       entry.setAttribute("aria-checked", active ? "true" : "false");
     });
-    garageManager()?._createPreview?.();
-    garageManager()?._syncInterface?.();
+    const custom = liveryState();
+    if (custom) custom.selected = false;
+    persistLiveryChoice();
+    const manager = garageManager();
+    manager?._createPreview?.();
+    manager?._syncInterface?.();
+    manager?._setStatus?.(`${LIVERIES[id].name} APPLIQUÉE À LA VOITURE · GARAGE ET COURSE`, "success");
     queryAll("[data-v52-livery]").forEach((button) => button.classList.toggle("is-selected", button.dataset.v52Livery === id));
     updateGarageSummary(LIVERIES[id].name);
     return true;
@@ -521,11 +629,11 @@
   }
 
   function refreshIdentity() {
-    document.title = "APEX FORMULA 2026 — V52 APPLICATION";
+    document.title = "APEX FORMULA 2026 — V52.1 APPLICATION";
     const label = query(".runtime-build-label");
-    if (label) label.textContent = "APEX V52 · MENU PREMIUM · GARAGE PERFORMANCE · 5 CIRCUITS";
+    if (label) label.textContent = "APEX V52.1 · LIVRÉES ACTIVES · MODE ALLÉGÉ · 5 CIRCUITS";
     const footer = query("#v30-footer .v30-footer-build");
-    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52</span> · HORS LIGNE · MISES À JOUR ACTIVES`;
+    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52.1</span> · HORS LIGNE · MÉMOIRE OPTIMISÉE`;
   }
 
   function install() {
@@ -538,6 +646,7 @@
       const shell = byId("v30-home-shell");
       if (!menu || !shell || !byId("v30-open-grand-prix") || !byId("v30-garage-slot") || !byId("garage-screen")) return false;
       installStyles();
+      installGarageRuntimeFixes();
       if (!rebuildMenu()) return false;
       ensureGarageInterface();
       menu.classList.add("v52-menu-screen");
@@ -584,8 +693,10 @@
         bootMode: boot.mode || null,
         viewPresets: queryAll("[data-v52-view]").length,
         liveryPresets: queryAll("[data-v52-livery]").length,
+        builtInLiveryAppliedToCar: state.liveryFixInstalled,
         perfectFit: !!byId("v52-perfect-fit"),
         persistentImport: typeof window.__APEX_GARAGE_V20__?.importFile === "function",
+        shadowMapSize: state.garageShadowBudget || PERFORMANCE.garageShadowSize,
       },
       preservation: {
         circuits: 5,
@@ -601,6 +712,8 @@
         createsAnimationLoop: false,
         externalRequests: false,
         circuitPreload: false,
+        lightweightAssetCache: true,
+        constrainedDeviceProfile: PERFORMANCE.constrained,
       },
       counters: {
         installAttempts: state.installAttempts,
@@ -619,12 +732,13 @@
     openGarage,
     openMap,
     selectTrack,
+    applyBuiltInLivery,
     applyPerfectFit,
     applyCameraPreset,
     report,
   });
-  window.__APEX_BUILD__ = "2026-08-02-v52-menu-garage";
-  window.__APEX_APPLICATION_V52__ = Object.freeze({ version: VERSION, tracks: Object.keys(TRACKS), menu: "premium", garage: "performance" });
+  window.__APEX_BUILD__ = "2026-08-02-v52.1-liveries-lightweight";
+  window.__APEX_APPLICATION_V52__ = Object.freeze({ version: VERSION, tracks: Object.keys(TRACKS), menu: "premium", garage: "performance", lightweight: true });
   window.__APEX_MENU_GARAGE_V52__ = api;
   window.__APEX_V52_REPORT__ = report;
 

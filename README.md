@@ -1,13 +1,31 @@
-# APEX FORMULA 2026 V52 — application Windows
+# APEX FORMULA 2026 V52.1 — application Windows
 
-Révision actuelle : **0.52.0**. Cette V52 améliore profondément le menu et le
-garage sans alourdir le moteur de course. La V51 reste conservée séparément et
-peut toujours être réinstallée.
+Révision actuelle : **0.52.1**. Cette correction applique réellement chaque
+livrée proposée à la voiture et réduit fortement le poids disque, la mémoire
+vive et la mémoire vidéo. La V51 reste conservée séparément et peut toujours
+être réinstallée.
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
+
+## Correction V52.1 : livrées fiables et jeu beaucoup plus léger
+
+- choisir Crimson, Azure, Volt ou Violet remplace immédiatement l’apparence de
+  la voiture dans le garage, au menu et en course ;
+- une ancienne livrée personnalisée reste sauvegardée mais ne recouvre plus la
+  livrée officielle sélectionnée ;
+- modèles 3D ramenés d’environ **228 Mo à 120 Mo** sans supprimer la piste, les
+  bâtiments, les tribunes ou les pièces de carrosserie ;
+- textures très coûteuses limitées à 1K et géométrie stockée avec une précision
+  compacte standard glTF ;
+- cache de modèles réduit de 128 Mio à 36 Mio, avec refus de conserver les gros
+  circuits dans le processus principal ;
+- plus aucun gros modèle chargé au survol du menu : seules les petites
+  trajectoires sont préparées, puis le circuit choisi est lu une fois au départ ;
+- ombres du garage limitées à 1024 px, ou 512 px sur un ordinateur modeste, et
+  effets de flou d’interface désactivés automatiquement sur ce profil.
 
 ## Nouveauté V52 : menu premium et garage performance
 

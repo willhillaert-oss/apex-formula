@@ -26,7 +26,7 @@ expect(html.includes("`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`"), "Inven
 expect(!html.includes("(spa|monaco|monza|silverstone)(?:&|$)"), "Le routeur refuse encore Zandvoort.");
 
 const expected = {
-  "zandvoort-circuit-model-gzip": [82706525, "e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4"],
+  "zandvoort-circuit-model-gzip": [34942594, "c964203bf54cc2ef11a95adb39ba4eda376f3b5a88b0ff66b8680f0ff4f92ede"],
   "zandvoort-centerline": [85180, "a1601cb21aa145e1847c7b988918e0ac311dcafc3ec19d4dbbc915813b78809b"],
   "zandvoort-pitline": [9108, "d2348940fc1ffa1232be61a4a571ee9a86faece1617b04a72ac933e7e465ad1c"],
 };
@@ -54,7 +54,7 @@ expect(minWidth >= 10, `Piste trop étroite : ${minWidth.toFixed(2)} m.`);
 
 const packed = fs.readFileSync(path.join(root, "game", "assets-runtime", "zandvoort-circuit-model-gzip.bin"));
 const glb = zlib.gunzipSync(packed);
-expect(glb.length === 143317556, "GLB Zandvoort décompressé incomplet.");
+expect(glb.length === 75938380, "GLB Zandvoort optimisé décompressé incomplet.");
 expect(glb.toString("ascii", 0, 4) === "glTF" && glb.readUInt32LE(4) === 2, "GLB Zandvoort 2.0 invalide.");
 const jsonLength = glb.readUInt32LE(12);
 const gltf = JSON.parse(glb.subarray(20, 20 + jsonLength).toString("utf8"));

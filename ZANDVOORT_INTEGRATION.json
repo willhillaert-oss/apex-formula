@@ -8,9 +8,11 @@
   },
   "model": {
     "file": "zandvoort-circuit-model-gzip.bin",
-    "bytes": 82706525,
-    "sha256": "e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4",
-    "originalBytes": 143317556
+    "bytes": 34942594,
+    "sha256": "c964203bf54cc2ef11a95adb39ba4eda376f3b5a88b0ff66b8680f0ff4f92ede",
+    "originalBytes": 75938380,
+    "originalSha256": "69be67dd4164dec2977d815a18e2231e1910bdec8fce8c7ffd72ea12f104c3f3",
+    "optimization": "textures-1k-and-khr-mesh-quantization"
   },
   "centerline": {
     "file": "zandvoort-centerline.bin",

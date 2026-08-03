@@ -1,7 +1,7 @@
 {
   "name": "apex-formula",
-  "version": "0.52.0",
-  "description": "APEX FORMULA 2026 V52 — menu premium, garage performance, cinq circuits et week-end professionnel",
+  "version": "0.52.1",
+  "description": "APEX FORMULA 2026 V52.1 — livrées appliquées, modèles optimisés et mémoire allégée",
   "main": "main.cjs",
   "author": "William",
   "license": "UNLICENSED",
@@ -22,9 +22,11 @@
     "test:v50:electron": "electron scripts/smoke-v49-electron.cjs",
     "test:v51": "node scripts/test-v51.cjs",
     "test:v52": "node scripts/test-v52.cjs",
+    "test:v52:assets": "node scripts/test-v52-assets.cjs",
+    "test:v52:electron": "electron scripts/test-v52-livery-electron.cjs",
     "configure:publish": "node scripts/configure-github-publish.cjs",
     "set-version": "node scripts/set-version.cjs",
-    "dist:win": "npm run prepare:game && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && npm run test:v52 && electron-builder --win nsis"
+    "dist:win": "npm run prepare:game && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && npm run test:v52:assets && npm run test:v52 && electron-builder --win nsis"
   },
   "dependencies": {
     "electron-updater": "6.8.9"

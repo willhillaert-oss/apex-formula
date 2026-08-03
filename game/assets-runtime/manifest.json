@@ -1,27 +1,27 @@
 {
   "format": 1,
   "transport": "external-binary-on-demand-v49",
-  "generatedAt": "2026-08-02T10:05:22.148Z",
+  "generatedAt": "2026-08-02T17:02:00.502Z",
   "assets": {
     "apex-formula-2026-model": {
       "id": "apex-formula-2026-model",
       "file": "apex-formula-2026-model.bin",
       "relativeFile": "assets-runtime/apex-formula-2026-model.bin",
-      "bytes": 34539384,
-      "sha256": "5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd",
+      "bytes": 17927044,
+      "sha256": "d681562c276ab245c3c5e4b96b99bab398450b21142fb0cbc6c77e2fa85b2f3a",
       "track": null,
       "load": "always",
-      "label": "MONOPLACE 2026"
+      "label": "MONOPLACE 2026 OPTIMISÉE"
     },
     "spa-francorchamps-model": {
       "id": "spa-francorchamps-model",
       "file": "spa-francorchamps-model.bin",
       "relativeFile": "assets-runtime/spa-francorchamps-model.bin",
-      "bytes": 49041700,
-      "sha256": "9376602e584e6886f3ebbd2c369822f12b93660c9b18bc3b98f651260d8bdf87",
+      "bytes": 21886484,
+      "sha256": "69e47fbe0116a1bb52a5bed02880966f876866c9c0af0b0d430e46ab62d6d037",
       "track": "spa",
       "load": "on-demand",
-      "label": "SPA"
+      "label": "SPA OPTIMISÉ"
     },
     "spa-francorchamps-centerline": {
       "id": "spa-francorchamps-centerline",
@@ -37,11 +37,11 @@
       "id": "monaco-circuit-model",
       "file": "monaco-circuit-model.bin",
       "relativeFile": "assets-runtime/monaco-circuit-model.bin",
-      "bytes": 16892900,
-      "sha256": "0bc3ab3e1aa085efa202b05396d272f8a776ffc5bfad6fe9fe73c71593699371",
+      "bytes": 12086468,
+      "sha256": "824ca7de0f5729a3e2fc753701e398b3b5549efac0d84a8b5302e0b3bc7823a3",
       "track": "monaco",
       "load": "on-demand",
-      "label": "MONACO"
+      "label": "MONACO OPTIMISÉ"
     },
     "monaco-centerline": {
       "id": "monaco-centerline",
@@ -67,11 +67,11 @@
       "id": "monza-circuit-model",
       "file": "monza-circuit-model.bin",
       "relativeFile": "assets-runtime/monza-circuit-model.bin",
-      "bytes": 20386292,
-      "sha256": "f4f4289acbaf2afd9c500aeec8d1bf10f293e169a2deddc8b8af9ab22957f823",
+      "bytes": 13888552,
+      "sha256": "d19fad4c087f2367f763f7c77c389c558c1c3fab2473e41b2239529b50aae730",
       "track": "monza",
       "load": "on-demand",
-      "label": "MONZA"
+      "label": "MONZA OPTIMISÉ"
     },
     "monza-centerline": {
       "id": "monza-centerline",
@@ -97,11 +97,11 @@
       "id": "silverstone-circuit-model-gzip",
       "file": "silverstone-circuit-model-gzip.bin",
       "relativeFile": "assets-runtime/silverstone-circuit-model-gzip.bin",
-      "bytes": 23703157,
-      "sha256": "ce7da86dbbc6649960aa4d465eef3bb71b4a08e6f21511d1407ec374c449c2ea",
+      "bytes": 18985019,
+      "sha256": "aaec39527e56ab4df1f817406533dce4888a144b8a01bdb8adfa54bcb18bb387",
       "track": "silverstone",
       "load": "on-demand",
-      "label": "SILVERSTONE"
+      "label": "SILVERSTONE OPTIMISÉ"
     },
     "silverstone-centerline": {
       "id": "silverstone-centerline",
@@ -127,8 +127,8 @@
       "id": "zandvoort-circuit-model-gzip",
       "file": "zandvoort-circuit-model-gzip.bin",
       "relativeFile": "assets-runtime/zandvoort-circuit-model-gzip.bin",
-      "bytes": 82706525,
-      "sha256": "e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4",
+      "bytes": 34942594,
+      "sha256": "c964203bf54cc2ef11a95adb39ba4eda376f3b5a88b0ff66b8680f0ff4f92ede",
       "track": "zandvoort",
       "load": "on-demand",
       "label": "ZANDVOORT 3D"
@@ -154,5 +154,5 @@
       "label": "PIT-LANE ZANDVOORT"
     }
   },
-  "totalBytes": 227831230
+  "totalBytes": 120277433
 }

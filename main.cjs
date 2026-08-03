@@ -24,9 +24,12 @@ let gameAssetManifest = null;
 const gameAssetCache = new Map();
 const gameAssetInflight = new Map();
 let gameAssetCacheBytes = 0;
-// Keeps the shared car plus Zandvoort's compressed model hot during the first
-// launch while the renderer releases the decompressed GLB after construction.
-const GAME_ASSET_CACHE_LIMIT = 128 * 1024 * 1024;
+// V52.1 keeps only small, recently used resources in the Node process. Large
+// GLB payloads are handed to the renderer once and are then eligible for GC.
+// This avoids keeping a circuit, its IPC copy and the decoded scene in memory
+// at the same time on machines with limited RAM.
+const GAME_ASSET_CACHE_LIMIT = 36 * 1024 * 1024;
+const GAME_ASSET_CACHE_ITEM_LIMIT = 24 * 1024 * 1024;
 let updateState = {
   state: "idle",
   message: "Mises à jour prêtes.",
@@ -168,16 +171,31 @@ function gameAssetEntry(assetId) {
 }
 
 function cacheGameAsset(id, data) {
-  if (gameAssetCache.has(id)) return;
-  const protectedId = "apex-formula-2026-model";
+  if (!data || data.byteLength > GAME_ASSET_CACHE_ITEM_LIMIT) return false;
+  if (gameAssetCache.has(id)) {
+    const previous = gameAssetCache.get(id);
+    gameAssetCache.delete(id);
+    gameAssetCacheBytes -= previous.byteLength;
+  }
   for (const [cachedId, cachedData] of gameAssetCache) {
     if (gameAssetCacheBytes + data.byteLength <= GAME_ASSET_CACHE_LIMIT) break;
-    if (cachedId === protectedId) continue;
     gameAssetCache.delete(cachedId);
     gameAssetCacheBytes -= cachedData.byteLength;
   }
+  if (gameAssetCacheBytes + data.byteLength > GAME_ASSET_CACHE_LIMIT) return false;
   gameAssetCache.set(id, data);
   gameAssetCacheBytes += data.byteLength;
+  return true;
+}
+
+function gameAssetCacheReport() {
+  return {
+    bytes: gameAssetCacheBytes,
+    limitBytes: GAME_ASSET_CACHE_LIMIT,
+    itemLimitBytes: GAME_ASSET_CACHE_ITEM_LIMIT,
+    assets: [...gameAssetCache.keys()],
+    inflight: [...gameAssetInflight.keys()],
+  };
 }
 
 async function loadGameAssetBuffer(assetId) {
@@ -214,21 +232,31 @@ async function loadGameAssetBuffer(assetId) {
 
 async function readGameAsset(assetId) {
   const data = await loadGameAssetBuffer(assetId);
-  return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
+  // fs.readFile() normally owns its complete ArrayBuffer. Reusing it avoids a
+  // second full-size copy before Electron serializes the payload for the game.
+  return data.byteOffset === 0 && data.byteLength === data.buffer.byteLength
+    ? data.buffer
+    : data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
 }
 
 async function preloadGameAssets(trackId = null) {
   const track = trackId == null ? null : String(trackId).toLowerCase();
   const allowed = new Set(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   if (track && !allowed.has(track)) throw new Error(`Circuit inconnu : ${track}.`);
-  const entries = Object.values(readGameAssetManifest().assets)
+  const candidates = Object.values(readGameAssetManifest().assets)
     .filter((entry) => entry.load === "always" ||
       (track && (entry.track === track || entry.id === "spa-francorchamps-centerline")));
+  // Preload only tiny driving guides. Loading a 20–80 MiB model from a hover
+  // event made the menu stutter and duplicated memory before the race began.
+  const entries = candidates.filter((entry) => !String(entry.id).includes("model"));
+  const deferred = candidates.filter((entry) => String(entry.id).includes("model"));
   await Promise.all(entries.map((entry) => loadGameAssetBuffer(entry.id)));
   return {
     track,
     assets: entries.map((entry) => entry.id),
     bytes: entries.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0),
+    deferred: deferred.map((entry) => entry.id),
+    deferredBytes: deferred.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0),
     cacheBytes: gameAssetCacheBytes,
   };
 }
@@ -347,7 +375,6 @@ function createMainWindow() {
     mainWindow.show();
   });
 
-  void preloadGameAssets(null).catch((error) => console.error("APEX asset prewarm:", error));
   mainWindow.loadFile(GAME_FILE).catch((error) => {
     offerApplicationRecovery(
       "Démarrage APEX FORMULA",
@@ -370,6 +397,7 @@ ipcMain.handle("apex:app-info", () => ({
 
 ipcMain.handle("apex:read-game-asset", (_event, assetId) => readGameAsset(assetId));
 ipcMain.handle("apex:preload-track-assets", (_event, trackId) => preloadGameAssets(trackId));
+ipcMain.handle("apex:asset-cache-report", () => gameAssetCacheReport());
 
 ipcMain.handle("apex:check-update", () => checkForUpdates({ silent: false }));
 

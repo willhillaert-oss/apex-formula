@@ -19,10 +19,10 @@ const safeBoundary = boundary >= 0 ? boundary : html.length;
 let head = html.slice(0, safeBoundary);
 const tail = html.slice(safeBoundary);
 head = head
-  .replaceAll("APEX FORMULA 2026 — V51 APPLICATION", "APEX FORMULA 2026 — V52 APPLICATION")
-  .replaceAll("DÉMARRAGE DE L’APPLICATION — APEX V51", "DÉMARRAGE DE L’APPLICATION — APEX V52")
-  .replaceAll("ERREUR DE DÉMARRAGE V51", "ERREUR DE DÉMARRAGE V52")
-  .replaceAll("APEX FORMULA V51 · APPLICATION 0.51.0", "APEX FORMULA V52 · APPLICATION 0.52.0");
+  .replace(/APEX FORMULA 2026 — V(?:51|52(?:\.1)?) APPLICATION/g, "APEX FORMULA 2026 — V52.1 APPLICATION")
+  .replace(/DÉMARRAGE DE L’APPLICATION — APEX V(?:51|52(?:\.1)?)/g, "DÉMARRAGE DE L’APPLICATION — APEX V52.1")
+  .replace(/ERREUR DE DÉMARRAGE V(?:51|52(?:\.1)?)/g, "ERREUR DE DÉMARRAGE V52.1")
+  .replace(/APEX FORMULA V(?:51|52(?:\.1)?) · APPLICATION 0\.(?:51\.0|52\.[01])/g, "APEX FORMULA V52.1 · APPLICATION 0.52.1");
 html = `${head}${tail}`;
 
 const block = `${marker}\n${source}\n</script>\n`;

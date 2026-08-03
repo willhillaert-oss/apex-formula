@@ -15,10 +15,10 @@ if (!allowedTracks.has(track)) throw new Error(`Circuit de test invalide : ${tra
 app.setPath("userData", path.join(require("os").tmpdir(), "apex-formula-v50-smoke"));
 
 ipcMain.handle("apex:app-info", () => ({
-  appVersion: "0.50.0",
+  appVersion: "0.52.1",
   packaged: false,
   platform: process.platform,
-  updateState: { state: "development", message: "Test V50", progress: 0 },
+  updateState: { state: "development", message: "Test V52.1", progress: 0 },
 }));
 ipcMain.handle("apex:read-game-asset", async (_event, id) => {
   const entry = manifest.assets?.[String(id || "")];
@@ -27,6 +27,21 @@ ipcMain.handle("apex:read-game-asset", async (_event, id) => {
   if (data.byteLength !== entry.bytes) throw new Error(`Ressource incomplète : ${id}`);
   return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
 });
+ipcMain.handle("apex:preload-track-assets", async (_event, selectedTrack) => ({
+  track: selectedTrack,
+  assets: [],
+  bytes: 0,
+  deferred: [],
+  deferredBytes: 0,
+  cacheBytes: 0,
+}));
+ipcMain.handle("apex:asset-cache-report", async () => ({
+  bytes: 0,
+  limitBytes: 36 * 1024 * 1024,
+  itemLimitBytes: 24 * 1024 * 1024,
+  assets: [],
+  inflight: [],
+}));
 
 let finished = false;
 function finish(code, message) {
@@ -64,7 +79,7 @@ app.whenReady().then(async () => {
       if (!report?.durationMs) return finish(1, "Le démarrage V50 a dépassé 10 secondes.");
       const required = ["apex-formula-2026-model", "spa-francorchamps-centerline"];
       if (track === "spa") required.push("spa-francorchamps-model");
-      else required.push(`${track}-circuit-model${track === "silverstone" ? "-gzip" : ""}`);
+      else required.push(`${track}-circuit-model${["silverstone", "zandvoort"].includes(track) ? "-gzip" : ""}`);
       for (const id of required) {
         if (!report.loaded.includes(id)) return finish(1, `Ressource attendue non chargée : ${id}`);
       }
@@ -77,7 +92,7 @@ app.whenReady().then(async () => {
       }
       finish(
         0,
-        `Test Electron V50 réussi : ${track}, ${report.loaded.length} ressources, ${report.bytes} octets, ${report.durationMs} ms.`,
+        `Test Electron V52.1 réussi : ${track}, ${report.loaded.length} ressources, ${report.bytes} octets, ${report.durationMs} ms.`,
       );
     } catch (error) {
       clearInterval(timer);
