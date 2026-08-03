@@ -1,13 +1,38 @@
-# APEX FORMULA 2026 V52 — application Windows
+# APEX FORMULA 2026 V52.2 — application Windows
 
-Révision actuelle : **0.52.0**. Cette V52 améliore profondément le menu et le
-garage sans alourdir le moteur de course. La V51 reste conservée séparément et
-peut toujours être réinstallée.
+Révision actuelle : **0.52.2**. Cette version repart strictement de la V52
+d’origine. Les 15 ressources binaires, les cinq circuits et la voiture 3D sont
+conservés octet par octet ; seuls le chargement, la mémoire et le paquet Windows
+sont allégés.
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
+
+## Nouveauté V52.2 : V52 originale, mémoire allégée
+
+- voiture 3D originale protégée : **34 539 384 octets**, SHA-256
+  `5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd` ;
+- aucun modèle, matériau, maillage, texture ou circuit recompressé ou dégradé ;
+- préchauffage lourd de la voiture supprimé au démarrage : 34,5 Mo lus en
+  avance auparavant, 0 octet désormais ;
+- cache du processus principal réduit de 128 Mio à 4 Mio, avec refus de mettre
+  en cache un modèle de plus de 1 Mio ;
+- modèles de voiture et de circuit différés jusqu’au moment où le moteur les
+  demande réellement ; seules les petites trajectoires peuvent être préparées ;
+- préchargement au simple survol supprimé : la sélection d’un circuit ne
+  déclenche plus la lecture prématurée de dizaines de mégaoctets ;
+- suppression d’une copie complète d’ArrayBuffer lorsque le fichier lu peut
+  être transmis directement au renderer ;
+- livrées proposées corrigées : une livrée officielle sélectionnée remplace
+  bien l’aperçu personnalisé dans le garage et reste la livrée utilisée en
+  course ;
+- application Windows limitée aux fichiers nécessaires au runtime, avec
+  sources, tests, documentation, cartes source et locales inutiles exclus de
+  l’installateur ;
+- garde automatique qui refuse la construction si un seul octet de la voiture
+  ou d’un circuit diffère de la V52 originale.
 
 ## Nouveauté V52 : menu premium et garage performance
 
@@ -216,13 +241,13 @@ Les références officielles et les adaptations réalisées sont détaillées da
 - pause sûre en cas de perte de focus et HUD complet/essentiel avec `V` ;
 - chargement protégé, diagnostic et mise à jour automatique.
 
-Pour passer à la V52, commence par
-[MISE_A_JOUR_V52_GITKRAKEN.md](MISE_A_JOUR_V52_GITKRAKEN.md).
+Pour passer à la V52.2, commence par
+[MISE_A_JOUR_V52_2_GITKRAKEN.md](MISE_A_JOUR_V52_2_GITKRAKEN.md).
 
 ## Architecture du dépôt
 
 ```text
-APEX_FORMULA_APPLICATION_V52/
+APEX_FORMULA_APPLICATION_V52_2/
 ├── .github/workflows/build-windows.yml
 ├── assets/
 │   ├── icon.ico

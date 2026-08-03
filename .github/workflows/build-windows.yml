@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Nouvelle révision V52, par exemple 0.52.0"
+        description: "Nouvelle révision V52, par exemple 0.52.2"
         required: true
-        default: "0.52.0"
+        default: "0.52.2"
 
 permissions:
   contents: write
@@ -35,7 +35,7 @@ jobs:
         run: |
           $version = "${{ inputs.version }}".Trim().TrimStart("v")
           if ($version -notmatch '^\d+\.\d+\.\d+$') {
-            throw "Version invalide. Exemple attendu : 0.52.0"
+            throw "Version invalide. Exemple attendu : 0.52.2"
           }
           $packageVersion = (Get-Content package.json -Raw | ConvertFrom-Json).version
           $manifestVersion = (Get-Content game-parts/manifest.json -Raw | ConvertFrom-Json).applicationVersion

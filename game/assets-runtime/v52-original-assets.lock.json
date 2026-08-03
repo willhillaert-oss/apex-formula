@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "guard": "APEX_FORMULA_V52_ORIGINAL_ASSETS_BYTE_LOCK",
+  "baseline": {
+    "applicationVersion": "0.52.0",
+    "archive": "APEX_FORMULA_APPLICATION_V52.zip",
+    "archiveBytes": 181163462,
+    "archiveSha256": "5a6f5264326a80e577809683110a73735c29044e8eb1313177bee8ec3f1098dc"
+  },
+  "policy": {
+    "mustRemainByteIdentical": true,
+    "binaryAssetAdditionsAllowed": false,
+    "binaryAssetRemovalsAllowed": false,
+    "carReplacementAllowed": false,
+    "carAssetId": "apex-formula-2026-model"
+  },
+  "circuits": [
+    "spa",
+    "monaco",
+    "monza",
+    "silverstone",
+    "zandvoort"
+  ],
+  "totalStoredBytes": 227831230,
+  "assets": {
+    "apex-formula-2026-model": {
+      "file": "apex-formula-2026-model.bin",
+      "role": "vehicle-model",
+      "circuit": null,
+      "format": "glb-2",
+      "bytes": 34539384,
+      "sha256": "5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd",
+      "glb": {
+        "version": 2,
+        "jsonChunkBytes": 430964,
+        "binaryChunkBytes": 34108392,
+        "nodes": 564,
+        "meshes": 543,
+        "materials": 25,
+        "textures": 26,
+        "images": 18
+      }
+    },
+    "spa-francorchamps-model": {
+      "file": "spa-francorchamps-model.bin",
+      "role": "circuit-model",
+      "circuit": "spa",
+      "format": "glb-2",
+      "bytes": 49041700,
+      "sha256": "9376602e584e6886f3ebbd2c369822f12b93660c9b18bc3b98f651260d8bdf87",
+      "glb": {
+        "version": 2,
+        "jsonChunkBytes": 228136,
+        "binaryChunkBytes": 48813536,
+        "nodes": 343,
+        "meshes": 261,
+        "materials": 62,
+        "textures": 17,
+        "images": 19
+      }
+    },
+    "spa-francorchamps-centerline": {
+      "file": "spa-francorchamps-centerline.bin",
+      "role": "centerline",
+      "circuit": "spa",
+      "format": "float32-le",
+      "bytes": 140080,
+      "sha256": "7b09f54211aa4e617055a31ade0772d16aaeab2a7d5741095130c8688baf0686",
+      "floatCount": 35020
+    },
+    "monaco-circuit-model": {
+      "file": "monaco-circuit-model.bin",
+      "role": "circuit-model",
+      "circuit": "monaco",
+      "format": "glb-2",
+      "bytes": 16892900,
+      "sha256": "0bc3ab3e1aa085efa202b05396d272f8a776ffc5bfad6fe9fe73c71593699371",
+      "glb": {
+        "version": 2,
+        "jsonChunkBytes": 62048,
+        "binaryChunkBytes": 16830824,
+        "nodes": 49,
+        "meshes": 49,
+        "materials": 31,
+        "textures": 2,
+        "images": 2
+      }
+    },
+    "monaco-centerline": {
+      "file": "monaco-centerline.bin",
+      "role": "centerline",
+      "circuit": "monaco",
+      "format": "float32-le",
+      "bytes": 66740,
+      "sha256": "7ab675987b9446fb8b11f00579ee09f8d7bc8f39fbba4382175bef35ba730643",
+      "floatCount": 16685
+    },
+    "monaco-pitline": {
+      "file": "monaco-pitline.bin",
+      "role": "pitline",
+      "circuit": "monaco",
+      "format": "float32-le",
+      "bytes": 3996,
+      "sha256": "556367cf2ceadf0bcb3ee6692c9543789ee0ffa0404cf6f80f122b028d4ab692",
+      "floatCount": 999
+    },
+    "monza-circuit-model": {
+      "file": "monza-circuit-model.bin",
+      "role": "circuit-model",
+      "circuit": "monza",
+      "format": "glb-2",
+      "bytes": 20386292,
+      "sha256": "f4f4289acbaf2afd9c500aeec8d1bf10f293e169a2deddc8b8af9ab22957f823",
+      "glb": {
+        "version": 2,
+        "jsonChunkBytes": 62916,
+        "binaryChunkBytes": 20323348,
+        "nodes": 49,
+        "meshes": 49,
+        "materials": 28,
+        "textures": 3,
+        "images": 3
+      }
+    },
+    "monza-centerline": {
+      "file": "monza-centerline.bin",
+      "role": "centerline",
+      "circuit": "monza",
+      "format": "float32-le",
+      "bytes": 115860,
+      "sha256": "9939b16ca64f59be20331f6473c5bd3247f62f2cb6afb4f795c3e5c8d5b149c9",
+      "floatCount": 28965
+    },
+    "monza-pitline": {
+      "file": "monza-pitline.bin",
+      "role": "pitline",
+      "circuit": "monza",
+      "format": "float32-le",
+      "bytes": 8916,
+      "sha256": "8cc608b9815a0cb409481ed51fe14e5ee3e4f5f0a2877f561c8ff346cbc122dd",
+      "floatCount": 2229
+    },
+    "silverstone-circuit-model-gzip": {
+      "file": "silverstone-circuit-model-gzip.bin",
+      "role": "circuit-model",
+      "circuit": "silverstone",
+      "format": "gzip-glb-2",
+      "bytes": 23703157,
+      "sha256": "ce7da86dbbc6649960aa4d465eef3bb71b4a08e6f21511d1407ec374c449c2ea",
+      "decodedBytes": 62126944,
+      "decodedSha256": "a82e6e4ad893d48bce0f0aa0539d8c83f0e152276e883a8f897d866b969940bf",
+      "glb": {
+        "version": 2,
+        "jsonChunkBytes": 370676,
+        "binaryChunkBytes": 61756240,
+        "nodes": 214,
+        "meshes": 201,
+        "materials": 75,
+        "textures": 49,
+        "images": 49
+      }
+    },
+    "silverstone-centerline": {
+      "file": "silverstone-centerline.bin",
+      "role": "centerline",
+      "circuit": "silverstone",
+      "format": "float32-le",
+      "bytes": 117820,
+      "sha256": "06d94c3607660b39b4347aa3815a14dbef89d2e65df4ee9f227d9a5f05fabdbb",
+      "floatCount": 29455
+    },
+    "silverstone-pitline": {
+      "file": "silverstone-pitline.bin",
+      "role": "pitline",
+      "circuit": "silverstone",
+      "format": "float32-le",
+      "bytes": 13572,
+      "sha256": "b16bf788b22dbcd9635ebf896ea8e5d29549e089ea72d661db06dc8a53e25146",
+      "floatCount": 3393
+    },
+    "zandvoort-circuit-model-gzip": {
+      "file": "zandvoort-circuit-model-gzip.bin",
+      "role": "circuit-model",
+      "circuit": "zandvoort",
+      "format": "gzip-glb-2",
+      "bytes": 82706525,
+      "sha256": "e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4",
+      "decodedBytes": 143317556,
+      "decodedSha256": "3110c6f2d3e98b4bd19b8222e96e8d871bdf7678d31be6af86a92c133a624c50",
+      "glb": {
+        "version": 2,
+        "jsonChunkBytes": 262600,
+        "binaryChunkBytes": 143054928,
+        "nodes": 242,
+        "meshes": 191,
+        "materials": 62,
+        "textures": 46,
+        "images": 46
+      }
+    },
+    "zandvoort-centerline": {
+      "file": "zandvoort-centerline.bin",
+      "role": "centerline",
+      "circuit": "zandvoort",
+      "format": "float32-le",
+      "bytes": 85180,
+      "sha256": "a1601cb21aa145e1847c7b988918e0ac311dcafc3ec19d4dbbc915813b78809b",
+      "floatCount": 21295
+    },
+    "zandvoort-pitline": {
+      "file": "zandvoort-pitline.bin",
+      "role": "pitline",
+      "circuit": "zandvoort",
+      "format": "float32-le",
+      "bytes": 9108,
+      "sha256": "d2348940fc1ffa1232be61a4a571ee9a86faece1617b04a72ac933e7e465ad1c",
+      "floatCount": 2277
+    }
+  }
+}

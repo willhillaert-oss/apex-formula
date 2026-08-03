@@ -6,6 +6,7 @@ const desktopApi = {
   getInfo: () => ipcRenderer.invoke("apex:app-info"),
   readGameAsset: (assetId) => ipcRenderer.invoke("apex:read-game-asset", assetId),
   preloadTrackAssets: (trackId) => ipcRenderer.invoke("apex:preload-track-assets", trackId),
+  getAssetCacheReport: () => ipcRenderer.invoke("apex:asset-cache-report"),
   checkForUpdate: () => ipcRenderer.invoke("apex:check-update"),
   downloadUpdate: () => ipcRenderer.invoke("apex:download-update"),
   installUpdate: () => ipcRenderer.invoke("apex:install-update"),
@@ -56,7 +57,7 @@ function injectUpdaterInterface() {
   const openButton = document.createElement("button");
   openButton.id = "apex-desktop-update-button";
   openButton.type = "button";
-  openButton.textContent = "APPLICATION V50";
+  openButton.textContent = "APPLICATION V52.2";
   openButton.setAttribute("aria-controls", "apex-desktop-update-panel");
   openButton.setAttribute("aria-expanded", "false");
 
@@ -97,7 +98,7 @@ function injectUpdaterInterface() {
       ? "MISE À JOUR PRÊTE"
       : payload.state === "available"
         ? "MISE À JOUR"
-        : "APPLICATION V50";
+        : "APPLICATION V52.2";
     downloadButton.hidden = payload.state !== "available";
     installButton.hidden = payload.state !== "downloaded";
     checkButton.disabled = ["checking", "downloading"].includes(payload.state);

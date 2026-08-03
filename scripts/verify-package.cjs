@@ -50,12 +50,16 @@ const required = [
   "scripts/test-v50.cjs",
   "scripts/test-v51.cjs",
   "scripts/test-v52.cjs",
+  "scripts/test-v52-original-assets.cjs",
+  "scripts/audit-packaged-runtime.cjs",
   "scripts/smoke-v49-electron.cjs",
   "game/assets-runtime/manifest.json",
+  "game/assets-runtime/v52-original-assets.lock.json",
   "MISE_A_JOUR_V49_GITKRAKEN.md",
   "MISE_A_JOUR_V50_GITKRAKEN.md",
   "MISE_A_JOUR_V51_GITKRAKEN.md",
   "MISE_A_JOUR_V52_GITKRAKEN.md",
+  "MISE_A_JOUR_V52_2_GITKRAKEN.md",
   "SOURCES_WEEKEND_V48.md",
 ];
 

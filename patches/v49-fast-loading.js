@@ -4,7 +4,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.49.4";
+  const VERSION = "0.49.5";
   const MAX_WEEKEND_LAUNCH_MS = 10000;
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const runtime = {
@@ -49,19 +49,15 @@
   function bindPreloadHints() {
     if (document.documentElement.dataset.apexV49Preload === "true") return;
     document.documentElement.dataset.apexV49Preload = "true";
-    let timer = 0;
     const findTrack = (target) => target?.closest?.(
-      '.v30-map-marker[data-track],button[data-track],a[data-track],[role="button"][data-track],[data-v46-track]',
-    )?.dataset?.track;
-    const schedule = (event, immediate = false) => {
+      '.v30-map-marker[data-track],button[data-track],a[data-track],[role="button"][data-track],[data-v46-track],[data-v52-track]',
+    )?.dataset?.track || target?.closest?.("[data-v52-track]")?.dataset?.v52Track;
+    const schedule = (event) => {
       const track = findTrack(event.target);
       if (!TRACKS.includes(track)) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => void preloadTrack(track), immediate ? 0 : 140);
+      void preloadTrack(track);
     };
-    document.addEventListener("pointerover", (event) => schedule(event), { passive: true });
-    document.addEventListener("focusin", (event) => schedule(event), { passive: true });
-    document.addEventListener("pointerdown", (event) => schedule(event, true), { passive: true });
+    document.addEventListener("pointerdown", schedule, { passive: true });
   }
 
   function refresh() {
@@ -99,7 +95,9 @@
         duplicateCarDecompressionRemoved: true,
         boundedDesktopCache: true,
         parallelAssetPreparation: true,
-        hoverAndFocusPreload: true,
+        hoverAndFocusPreload: false,
+        selectionPreloadOnly: true,
+        largeModelsDeferredUntilLaunch: true,
         maximumWeekendLaunchMs: MAX_WEEKEND_LAUNCH_MS,
         progressiveShaderWarmup: true,
         unsafeFullSceneCompileDisabled: true,
@@ -135,7 +133,7 @@
   window.addEventListener("apex:v49-assets-ready", refresh, { passive: true });
   refresh();
 
-  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading-0.49.4";
+  window.__APEX_BUILD__ = "2026-08-03-app-v49-fast-loading-0.49.5";
   window.__APEX_APPLICATION_V49__ = Object.freeze({
     version: VERSION,
     application: true,

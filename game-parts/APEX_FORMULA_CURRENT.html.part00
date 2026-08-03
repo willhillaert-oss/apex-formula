@@ -8,7 +8,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
     <meta name="description" content="APEX FORMULA V46 — application de course avec nouvelle interface, garage 3D, cinq circuits et week-end complet." />
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIxODIxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyMDYwOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY3lhbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MmVmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBhOWU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik04MiAzODIgMjIxIDEwMmgxMDNMMTg0IDM4MloiIGZpbGw9InVybCgjY3lhbikiLz4KICA8cGF0aCBkPSJtMjQ5IDM4MiAxMzAtMjgwaDYyTDMxMCAzODJaIiBmaWxsPSIjZWRmYWZmIi8+CiAgPHBhdGggZD0iTTY3IDQxMWgzNzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1ZDlmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" />
-    <title>APEX FORMULA 2026 — V52 APPLICATION</title>
+    <title>APEX FORMULA 2026 — V52.2 APPLICATION</title>
     
     <!-- Modèle APEX Formula 2026 intégré : aucune requête réseau au démarrage. -->
     
@@ -159,7 +159,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 
       <section id="loading-screen" class="overlay-screen loading-screen is-visible" role="status" aria-live="polite" aria-busy="true">
         <div class="loading-mark"><span></span><span></span><span></span></div>
-        <p id="loading-status">DÉMARRAGE DE L’APPLICATION — APEX V52</p>
+        <p id="loading-status">DÉMARRAGE DE L’APPLICATION — APEX V52.2</p>
       </section>
 
       <section id="menu-screen" class="overlay-screen menu-screen" aria-labelledby="game-title">
@@ -452,7 +452,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 
       <section id="fatal-error" class="overlay-screen error-screen" role="alertdialog" aria-modal="true" aria-labelledby="fatal-error-title" aria-describedby="fatal-error-message" tabindex="-1">
         <div class="glass-panel">
-          <span class="micro-label">ERREUR DE DÉMARRAGE V52</span>
+          <span class="micro-label">ERREUR DE DÉMARRAGE V52.2</span>
           <h2 id="fatal-error-title">LE JEU N'A PAS PU DÉMARRER</h2>
           <p id="fatal-error-message">Vérifie que l'accélération matérielle WebGL est activée dans ton navigateur.</p>
           <pre id="fatal-error-details" class="fatal-error-details" aria-label="Diagnostic détaillé"></pre>
@@ -9080,7 +9080,7 @@ function apexV19ConcreteTexture(){
   context.putImageData(image,0,0);const texture=new Pi(canvas);texture.name=`APEX_V19_AGED_CONCRETE`,texture.needsUpdate=true;return texture
 }
 function apexV19BannerTexture(trackId){
-  const label={spa:`SPA • ARDENNES`,monaco:`MONACO • GRAND PRIX`,monza:`MONZA • PARCO REALE`,silverstone:`SILVERSTONE • GREAT BRITAIN`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`}[trackId]||`APEX FORMULA`;
+  const label={spa:`SPA • ARDENNES`,monaco:`MONACO • GRAND PRIX`,monza:`MONZA • PARCO REALE`,silverstone:`SILVERSTONE • GREAT BRITAIN`,zandvoort:`ZANDVOORT • PAYS-BAS`}[trackId]||`APEX FORMULA`;
   const canvas=document.createElement(`canvas`);canvas.width=512,canvas.height=128;const context=canvas.getContext(`2d`);
   context.fillStyle=`#ecebe5`,context.fillRect(0,0,512,128),context.fillStyle=`#c7222f`,context.fillRect(0,0,512,17),context.fillRect(0,111,512,17),context.fillStyle=`#111820`,context.font=`900 38px system-ui,sans-serif`,context.textAlign=`center`,context.textBaseline=`middle`,context.fillText(label,256,55),context.font=`700 18px system-ui,sans-serif`,context.fillStyle=`#39434a`,context.fillText(`APEX RACING • 2026`,256,91);
   const texture=new Pi(canvas);texture.name=`APEX_V19_${trackId.toUpperCase()}_BANNER`,texture.needsUpdate=true;return texture
@@ -27897,66 +27897,6 @@ if(typeof window!==`undefined`){
       length:`4,259 KM`,
       turns:`14 VIRAGES`,
       color:`#ff9a38`
-    }),
-    zandvoort:Object.freeze({
-      id:`zandvoort`,
-      name:`ZANDVOORT`,
-      short:`ZAN`,
-      country:`PAYS-BAS`,
-      countryCode:`NL`,
-      latitude:52.3888,
-      longitude:4.5409,
-      length:`4,259 KM`,
-      turns:`14 VIRAGES`,
-      color:`#ff9a38`
-    }),
-    zandvoort:Object.freeze({
-      id:`zandvoort`,
-      name:`ZANDVOORT`,
-      short:`ZAN`,
-      country:`PAYS-BAS`,
-      countryCode:`NL`,
-      latitude:52.3888,
-      longitude:4.5409,
-      length:`4,259 KM`,
-      turns:`14 VIRAGES`,
-      color:`#ff9a38`
-    }),
-    zandvoort:Object.freeze({
-      id:`zandvoort`,
-      name:`ZANDVOORT`,
-      short:`ZAN`,
-      country:`PAYS-BAS`,
-      countryCode:`NL`,
-      latitude:52.3888,
-      longitude:4.5409,
-      length:`4,259 KM`,
-      turns:`14 VIRAGES`,
-      color:`#ff9a38`
-    }),
-    zandvoort:Object.freeze({
-      id:`zandvoort`,
-      name:`ZANDVOORT`,
-      short:`ZAN`,
-      country:`PAYS-BAS`,
-      countryCode:`NL`,
-      latitude:52.3888,
-      longitude:4.5409,
-      length:`4,259 KM`,
-      turns:`14 VIRAGES`,
-      color:`#ff9a38`
-    }),
-    zandvoort:Object.freeze({
-      id:`zandvoort`,
-      name:`ZANDVOORT`,
-      short:`ZAN`,
-      country:`PAYS-BAS`,
-      countryCode:`NL`,
-      latitude:52.3888,
-      longitude:4.5409,
-      length:`4,259 KM`,
-      turns:`14 VIRAGES`,
-      color:`#ff9a38`
     })
   });
 
@@ -27986,11 +27926,6 @@ if(typeof window!==`undefined`){
       monaco:Object.freeze({"x":973,"y":398.5}),
       monza:Object.freeze({"x":994.7,"y":367.5}),
       silverstone:Object.freeze({"x":874.3,"y":252.5}),
-      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
-      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
-      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
-      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
-      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7})
     })
   });
@@ -28351,7 +28286,7 @@ if(typeof window!==`undefined`){
                   <div class="v30-season-stat"><strong>05</strong><span>DESTINATIONS<br>EUROPÉENNES</span></div>
                   <div class="v30-track-mini-list" aria-hidden="true">
                     <i style="--mini:#35dfff"></i><i style="--mini:#ff596b"></i>
-                    <i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i>
+                    <i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i>
                   </div>
                 </section>
               </aside>
@@ -35322,11 +35257,6 @@ Vl.prototype.build=function(scene){
 })(typeof window!==`undefined`?window:globalThis);
 /* APEX V35 LAUNCH RECOVERY END */
 
-
-
-
-
-
 /* APEX V51 ZANDVOORT CORE BEGIN */
 ((root)=>{
   "use strict";
@@ -37326,7 +37256,7 @@ apexV42Boot();
     const session = weekend ? SESSIONS[weekend.currentIndex] : null;
     document.title = trackId
       ? `APEX FORMULA 2026 — ${TRACK_NAMES[trackId]} • V45 APPLICATION`
-      : "APEX FORMULA 2026 — V52 APPLICATION";
+      : "APEX FORMULA 2026 — V52.2 APPLICATION";
     const label = document.querySelector(".runtime-build-label");
     if (label) {
       label.hidden = false;
@@ -42115,7 +42045,7 @@ apexV42Boot();
 (() => {
   "use strict";
 
-  const VERSION = "0.49.4";
+  const VERSION = "0.49.5";
   const MAX_WEEKEND_LAUNCH_MS = 10000;
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const runtime = {
@@ -42160,19 +42090,15 @@ apexV42Boot();
   function bindPreloadHints() {
     if (document.documentElement.dataset.apexV49Preload === "true") return;
     document.documentElement.dataset.apexV49Preload = "true";
-    let timer = 0;
     const findTrack = (target) => target?.closest?.(
-      '.v30-map-marker[data-track],button[data-track],a[data-track],[role="button"][data-track],[data-v46-track]',
-    )?.dataset?.track;
-    const schedule = (event, immediate = false) => {
+      '.v30-map-marker[data-track],button[data-track],a[data-track],[role="button"][data-track],[data-v46-track],[data-v52-track]',
+    )?.dataset?.track || target?.closest?.("[data-v52-track]")?.dataset?.v52Track;
+    const schedule = (event) => {
       const track = findTrack(event.target);
       if (!TRACKS.includes(track)) return;
-      clearTimeout(timer);
-      timer = setTimeout(() => void preloadTrack(track), immediate ? 0 : 140);
+      void preloadTrack(track);
     };
-    document.addEventListener("pointerover", (event) => schedule(event), { passive: true });
-    document.addEventListener("focusin", (event) => schedule(event), { passive: true });
-    document.addEventListener("pointerdown", (event) => schedule(event, true), { passive: true });
+    document.addEventListener("pointerdown", schedule, { passive: true });
   }
 
   function refresh() {
@@ -42210,7 +42136,9 @@ apexV42Boot();
         duplicateCarDecompressionRemoved: true,
         boundedDesktopCache: true,
         parallelAssetPreparation: true,
-        hoverAndFocusPreload: true,
+        hoverAndFocusPreload: false,
+        selectionPreloadOnly: true,
+        largeModelsDeferredUntilLaunch: true,
         maximumWeekendLaunchMs: MAX_WEEKEND_LAUNCH_MS,
         progressiveShaderWarmup: true,
         unsafeFullSceneCompileDisabled: true,
@@ -42246,7 +42174,7 @@ apexV42Boot();
   window.addEventListener("apex:v49-assets-ready", refresh, { passive: true });
   refresh();
 
-  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading-0.49.4";
+  window.__APEX_BUILD__ = "2026-08-03-app-v49-fast-loading-0.49.5";
   window.__APEX_APPLICATION_V49__ = Object.freeze({
     version: VERSION,
     application: true,
@@ -43605,16 +43533,15 @@ apexV42Boot();
   install();
 })();
 </script>
-
 <script id="apex-v52-menu-garage">
-/* APEX FORMULA V52 — premium menu and garage experience.
+/* APEX FORMULA V52.2 — premium menu and garage experience.
    This additive interface reuses the canonical V30 navigation, V20 garage,
    V32 shared renderer and every existing race/weekend control. It creates no
    WebGL renderer, canvas, animation loop, network request or circuit object. */
 (() => {
   "use strict";
 
-  const VERSION = "0.52.0";
+  const VERSION = "0.52.2";
   const TRACKS = Object.freeze({
     spa: Object.freeze({
       name: "SPA-FRANCORCHAMPS", short: "SPA", country: "BELGIQUE", code: "BE",
@@ -43666,6 +43593,8 @@ apexV42Boot();
     trackSelections: 0,
     installAttempts: 0,
     activeCamera: "threequarter",
+    garageRuntimePatched: false,
+    builtInLiveryApplied: "crimson",
     lastError: "",
     observer: null,
   };
@@ -43680,6 +43609,57 @@ apexV42Boot();
     } catch (_error) {
       return null;
     }
+  }
+
+  function customLiveryState() {
+    try {
+      return typeof APEX_V20_LIVERY_STATE !== "undefined" ? APEX_V20_LIVERY_STATE : null;
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function selectedLivery() {
+    return query("#livery-options [data-value].selected")?.dataset?.value || "crimson";
+  }
+
+  function withoutStoredCustomLivery(callback) {
+    const livery = customLiveryState();
+    if (!livery || selectedLivery() === "custom") return callback();
+    const active = livery.active;
+    const canvas = livery.canvas;
+    livery.active = false;
+    livery.canvas = null;
+    try {
+      return callback();
+    } finally {
+      livery.active = active;
+      livery.canvas = canvas;
+    }
+  }
+
+  function installGarageRuntimeFixes() {
+    const manager = garageManager();
+    if (!manager) return false;
+    if (manager.__apexV522LiverySelectionFix === true) {
+      state.garageRuntimePatched = true;
+      return true;
+    }
+    for (const method of ["_createPreview", "_settingsChanged"]) {
+      const original = manager[method];
+      if (typeof original !== "function") continue;
+      manager[method] = function apexV522SelectedLiveryOnly(...args) {
+        return withoutStoredCustomLivery(() => original.apply(this, args));
+      };
+    }
+    Object.defineProperty(manager, "__apexV522LiverySelectionFix", {
+      value: true,
+      configurable: false,
+      enumerable: false,
+      writable: false,
+    });
+    state.garageRuntimePatched = true;
+    return true;
   }
 
   function selectedTrack() {
@@ -43792,7 +43772,7 @@ apexV42Boot();
     ready.innerHTML = "<i></i> SYSTÈMES PRÊTS";
     const build = document.createElement("span");
     build.className = "v52-build-chip";
-    build.textContent = "V52";
+    build.textContent = "V52.2";
     topActions.prepend(ready, build);
 
     const hero = document.createElement("header");
@@ -44019,16 +43999,19 @@ apexV42Boot();
       entry.classList.toggle("selected", active);
       entry.setAttribute("aria-checked", active ? "true" : "false");
     });
+    installGarageRuntimeFixes();
     garageManager()?._createPreview?.();
     garageManager()?._syncInterface?.();
     queryAll("[data-v52-livery]").forEach((button) => button.classList.toggle("is-selected", button.dataset.v52Livery === id));
+    state.builtInLiveryApplied = id;
+    garageManager()?._setStatus?.(`${LIVERIES[id].name} APPLIQUÉE À LA VOITURE · GARAGE ET COURSE`, "success");
     updateGarageSummary(LIVERIES[id].name);
     return true;
   }
 
   function updateGarageSummary(forcedName = "") {
     const active = window.__APEX_GARAGE_V20__?.getActiveLivery?.() || {};
-    const selected = query("#livery-options [data-value].selected")?.dataset?.value || "crimson";
+    const selected = selectedLivery();
     const name = forcedName || (selected === "custom" && active.active ? active.name : LIVERIES[selected]?.name) || "CRIMSON NOVA";
     const label = byId("v52-active-livery");
     if (label) label.textContent = String(name || "LIVRÉE PERSONNALISÉE").toUpperCase();
@@ -44130,11 +44113,11 @@ apexV42Boot();
   }
 
   function refreshIdentity() {
-    document.title = "APEX FORMULA 2026 — V52 APPLICATION";
+    document.title = "APEX FORMULA 2026 — V52.2 APPLICATION";
     const label = query(".runtime-build-label");
-    if (label) label.textContent = "APEX V52 · MENU PREMIUM · GARAGE PERFORMANCE · 5 CIRCUITS";
+    if (label) label.textContent = "APEX V52.2 · V52 ORIGINALE ALLÉGÉE · 5 CIRCUITS";
     const footer = query("#v30-footer .v30-footer-build");
-    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52</span> · HORS LIGNE · MISES À JOUR ACTIVES`;
+    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52.2</span> · HORS LIGNE · MISES À JOUR ACTIVES`;
   }
 
   function install() {
@@ -44149,6 +44132,7 @@ apexV42Boot();
       installStyles();
       if (!rebuildMenu()) return false;
       ensureGarageInterface();
+      installGarageRuntimeFixes();
       menu.classList.add("v52-menu-screen");
       shell.classList.add("v52-shell");
       const button = byId("garage-button");
@@ -44195,6 +44179,8 @@ apexV42Boot();
         liveryPresets: queryAll("[data-v52-livery]").length,
         perfectFit: !!byId("v52-perfect-fit"),
         persistentImport: typeof window.__APEX_GARAGE_V20__?.importFile === "function",
+        selectedLiveryRespected: state.garageRuntimePatched,
+        builtInLiveryApplied: state.builtInLiveryApplied,
       },
       preservation: {
         circuits: 5,
@@ -44229,10 +44215,11 @@ apexV42Boot();
     openMap,
     selectTrack,
     applyPerfectFit,
+    applyBuiltInLivery,
     applyCameraPreset,
     report,
   });
-  window.__APEX_BUILD__ = "2026-08-02-v52-menu-garage";
+  window.__APEX_BUILD__ = "2026-08-03-v52.2-menu-garage";
   window.__APEX_APPLICATION_V52__ = Object.freeze({ version: VERSION, tracks: Object.keys(TRACKS), menu: "premium", garage: "performance" });
   window.__APEX_MENU_GARAGE_V52__ = api;
   window.__APEX_V52_REPORT__ = report;

@@ -24,9 +24,10 @@ let gameAssetManifest = null;
 const gameAssetCache = new Map();
 const gameAssetInflight = new Map();
 let gameAssetCacheBytes = 0;
-// Keeps the shared car plus Zandvoort's compressed model hot during the first
-// launch while the renderer releases the decompressed GLB after construction.
-const GAME_ASSET_CACHE_LIMIT = 128 * 1024 * 1024;
+// Only tiny navigation data belongs in the main-process cache. Keeping a GLB
+// here after it has been sent to Three.js duplicates tens of megabytes in RAM.
+const GAME_ASSET_CACHE_LIMIT = 4 * 1024 * 1024;
+const GAME_ASSET_CACHE_ENTRY_LIMIT = 1024 * 1024;
 let updateState = {
   state: "idle",
   message: "Mises à jour prêtes.",
@@ -168,16 +169,35 @@ function gameAssetEntry(assetId) {
 }
 
 function cacheGameAsset(id, data) {
-  if (gameAssetCache.has(id)) return;
-  const protectedId = "apex-formula-2026-model";
+  const bytes = Number(data?.byteLength || 0);
+  if (!bytes || bytes > GAME_ASSET_CACHE_ENTRY_LIMIT || bytes > GAME_ASSET_CACHE_LIMIT) {
+    return false;
+  }
+  if (gameAssetCache.has(id)) return true;
   for (const [cachedId, cachedData] of gameAssetCache) {
-    if (gameAssetCacheBytes + data.byteLength <= GAME_ASSET_CACHE_LIMIT) break;
-    if (cachedId === protectedId) continue;
+    if (gameAssetCacheBytes + bytes <= GAME_ASSET_CACHE_LIMIT) break;
     gameAssetCache.delete(cachedId);
     gameAssetCacheBytes -= cachedData.byteLength;
   }
   gameAssetCache.set(id, data);
-  gameAssetCacheBytes += data.byteLength;
+  gameAssetCacheBytes += bytes;
+  return true;
+}
+
+function clearGameAssetCache() {
+  gameAssetCache.clear();
+  gameAssetInflight.clear();
+  gameAssetCacheBytes = 0;
+}
+
+function getGameAssetCacheReport() {
+  return {
+    cacheBytes: gameAssetCacheBytes,
+    cacheLimitBytes: GAME_ASSET_CACHE_LIMIT,
+    entryLimitBytes: GAME_ASSET_CACHE_ENTRY_LIMIT,
+    cachedAssets: [...gameAssetCache.keys()],
+    inflightAssets: [...gameAssetInflight.keys()],
+  };
 }
 
 async function loadGameAssetBuffer(assetId) {
@@ -214,6 +234,11 @@ async function loadGameAssetBuffer(assetId) {
 
 async function readGameAsset(assetId) {
   const data = await loadGameAssetBuffer(assetId);
+  // fs.readFile normally owns its complete ArrayBuffer. Reuse it instead of
+  // creating a second full-size copy before Electron serializes the response.
+  if (data.byteOffset === 0 && data.byteLength === data.buffer.byteLength) {
+    return data.buffer;
+  }
   return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
 }
 
@@ -224,11 +249,20 @@ async function preloadGameAssets(trackId = null) {
   const entries = Object.values(readGameAssetManifest().assets)
     .filter((entry) => entry.load === "always" ||
       (track && (entry.track === track || entry.id === "spa-francorchamps-centerline")));
-  await Promise.all(entries.map((entry) => loadGameAssetBuffer(entry.id)));
+  const cacheableEntries = entries.filter(
+    (entry) => Number(entry.bytes || 0) <= GAME_ASSET_CACHE_ENTRY_LIMIT,
+  );
+  await Promise.all(cacheableEntries.map((entry) => loadGameAssetBuffer(entry.id)));
+  const loadedIds = new Set(cacheableEntries.map((entry) => entry.id));
+  const loadedBytes = cacheableEntries.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0);
   return {
     track,
     assets: entries.map((entry) => entry.id),
-    bytes: entries.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0),
+    bytes: loadedBytes,
+    requestedBytes: entries.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0),
+    loadedAssets: cacheableEntries.map((entry) => entry.id),
+    loadedBytes,
+    deferredAssets: entries.filter((entry) => !loadedIds.has(entry.id)).map((entry) => entry.id),
     cacheBytes: gameAssetCacheBytes,
   };
 }
@@ -310,6 +344,7 @@ function createMainWindow() {
   mainWindow.webContents.on("render-process-gone", (_event, details) => {
     const reason = String(details?.reason || "inconnue");
     if (reason === "clean-exit" || app.isQuitting) return;
+    clearGameAssetCache();
     offerApplicationRecovery(
       "Récupération APEX FORMULA",
       `Le moteur graphique s’est arrêté (${reason}). Tes sauvegardes locales sont conservées.`,
@@ -347,7 +382,6 @@ function createMainWindow() {
     mainWindow.show();
   });
 
-  void preloadGameAssets(null).catch((error) => console.error("APEX asset prewarm:", error));
   mainWindow.loadFile(GAME_FILE).catch((error) => {
     offerApplicationRecovery(
       "Démarrage APEX FORMULA",
@@ -357,6 +391,7 @@ function createMainWindow() {
   mainWindow.on("closed", () => {
     clearTimeout(unresponsiveTimer);
     unresponsiveTimer = null;
+    clearGameAssetCache();
     mainWindow = null;
   });
 }
@@ -370,6 +405,7 @@ ipcMain.handle("apex:app-info", () => ({
 
 ipcMain.handle("apex:read-game-asset", (_event, assetId) => readGameAsset(assetId));
 ipcMain.handle("apex:preload-track-assets", (_event, trackId) => preloadGameAssets(trackId));
+ipcMain.handle("apex:asset-cache-report", () => getGameAssetCacheReport());
 
 ipcMain.handle("apex:check-update", () => checkForUpdates({ silent: false }));
 
@@ -410,6 +446,7 @@ app.on("window-all-closed", () => {
 
 app.on("before-quit", () => {
   app.isQuitting = true;
+  clearGameAssetCache();
 });
 
 app.on("activate", () => {

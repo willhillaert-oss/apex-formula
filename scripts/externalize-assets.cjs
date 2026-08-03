@@ -86,8 +86,9 @@ html = html.replace(pattern, (block, attributes, payload) => {
 if (!assets.length) throw new Error("Aucune ressource compressée n’a été trouvée.");
 
 const keep = new Set(assets.map((asset) => asset.file));
+const preservedMetadata = new Set(["manifest.json", "v52-original-assets.lock.json"]);
 for (const name of fs.readdirSync(assetDirectory)) {
-  if (name !== "manifest.json" && !keep.has(name)) fs.unlinkSync(path.join(assetDirectory, name));
+  if (!preservedMetadata.has(name) && !keep.has(name)) fs.unlinkSync(path.join(assetDirectory, name));
 }
 
 const manifest = {

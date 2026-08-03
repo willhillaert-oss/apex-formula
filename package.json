@@ -1,7 +1,7 @@
 {
   "name": "apex-formula",
-  "version": "0.52.0",
-  "description": "APEX FORMULA 2026 V52 — menu premium, garage performance, cinq circuits et week-end professionnel",
+  "version": "0.52.2",
+  "description": "APEX FORMULA 2026 V52.2 — V52 originale, voiture intacte et chargement mémoire allégé",
   "main": "main.cjs",
   "author": "William",
   "license": "UNLICENSED",
@@ -22,9 +22,11 @@
     "test:v50:electron": "electron scripts/smoke-v49-electron.cjs",
     "test:v51": "node scripts/test-v51.cjs",
     "test:v52": "node scripts/test-v52.cjs",
+    "test:v52:assets": "node scripts/test-v52-original-assets.cjs",
+    "test:package-runtime": "node scripts/audit-packaged-runtime.cjs",
     "configure:publish": "node scripts/configure-github-publish.cjs",
     "set-version": "node scripts/set-version.cjs",
-    "dist:win": "npm run prepare:game && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && npm run test:v52 && electron-builder --win nsis"
+    "dist:win": "npm run prepare:game && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && npm run test:v52 && npm run test:v52:assets && npm run test:package-runtime && electron-builder --win nsis"
   },
   "dependencies": {
     "electron-updater": "6.8.9"
@@ -39,8 +41,18 @@
   "build": {
     "appId": "com.apexformula.game",
     "productName": "APEX FORMULA 2026",
-    "asar": true,
+    "asar": {
+      "smartUnpack": false
+    },
     "compression": "maximum",
+    "npmRebuild": false,
+    "removePackageScripts": true,
+    "removePackageKeywords": true,
+    "electronLanguages": [
+      "fr",
+      "en-US"
+    ],
+    "afterPack": "scripts/audit-packaged-runtime.cjs",
     "directories": {
       "output": "dist",
       "buildResources": "assets"
@@ -50,10 +62,15 @@
       "preload.cjs",
       "package.json",
       "assets/icon.ico",
-      "game/**/*",
-      "!game-parts/**/*",
-      "!scripts/**/*",
-      "!.github/**/*"
+      "game/APEX_FORMULA_CURRENT.html",
+      "game/assets-runtime/manifest.json",
+      "game/assets-runtime/*.bin",
+      "!node_modules/**/*.map",
+      "!node_modules/**/*.d.ts",
+      "!node_modules/**/*.flow",
+      "!node_modules/**/{test,tests,__tests__,example,examples,docs,doc,coverage}/**/*",
+      "!node_modules/**/.github/**/*",
+      "!node_modules/**/{README,README.md,readme.md,CHANGELOG,CHANGELOG.md,HISTORY,HISTORY.md,CONTRIBUTING,CONTRIBUTING.md}"
     ],
     "win": {
       "icon": "assets/icon.ico",

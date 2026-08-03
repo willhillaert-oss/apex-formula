@@ -23,6 +23,10 @@ function replaceBlock(source, start, end, replacement) {
   return `${source.slice(0, first)}${replacement}${source.slice(last + end.length)}`;
 }
 
+function escapeRegExp(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 let html = fs.readFileSync(gameFile, "utf8");
 html = replaceBlock(html, "/* APEX V51 ZANDVOORT CORE BEGIN */", "/* APEX V51 ZANDVOORT CORE END */", "");
 html = replaceBlock(html, '<script id="apex-v51-polish">', "</script>", "");
@@ -56,13 +60,24 @@ html = html
   .replace(/"spa", "monaco", "monza", "silverstone"(?:, "zandvoort")+/g, '"spa", "monaco", "monza", "silverstone", "zandvoort"')
   .replace(/"spa","monaco","monza","silverstone"(?:,"zandvoort")+/g, '"spa","monaco","monza","silverstone","zandvoort"');
 
+const v30SilverstoneBlock = "    silverstone:Object.freeze({\n      id:`silverstone`,\n      name:`SILVERSTONE`,\n      short:`SIL`,\n      country:`ROYAUME-UNI`,\n      countryCode:`GB`,\n      latitude:52.0786,\n      longitude:-1.0169,\n      length:`5,891 KM`,\n      turns:`18 VIRAGES`,\n      color:`#a397ff`\n    })";
+const v30ZandvoortBlock = "    zandvoort:Object.freeze({\n      id:`zandvoort`,\n      name:`ZANDVOORT`,\n      short:`ZAN`,\n      country:`PAYS-BAS`,\n      countryCode:`NL`,\n      latitude:52.3888,\n      longitude:4.5409,\n      length:`4,259 KM`,\n      turns:`14 VIRAGES`,\n      color:`#ff9a38`\n    })";
+if (!html.includes(v30ZandvoortBlock)) {
+  html = html.replace(v30SilverstoneBlock, `${v30SilverstoneBlock},\n${v30ZandvoortBlock}`);
+}
 html = html.replace(
-  "    silverstone:Object.freeze({\n      id:`silverstone`,\n      name:`SILVERSTONE`,\n      short:`SIL`,\n      country:`ROYAUME-UNI`,\n      countryCode:`GB`,\n      latitude:52.0786,\n      longitude:-1.0169,\n      length:`5,891 KM`,\n      turns:`18 VIRAGES`,\n      color:`#a397ff`\n    })",
-  "    silverstone:Object.freeze({\n      id:`silverstone`,\n      name:`SILVERSTONE`,\n      short:`SIL`,\n      country:`ROYAUME-UNI`,\n      countryCode:`GB`,\n      latitude:52.0786,\n      longitude:-1.0169,\n      length:`5,891 KM`,\n      turns:`18 VIRAGES`,\n      color:`#a397ff`\n    }),\n    zandvoort:Object.freeze({\n      id:`zandvoort`,\n      name:`ZANDVOORT`,\n      short:`ZAN`,\n      country:`PAYS-BAS`,\n      countryCode:`NL`,\n      latitude:52.3888,\n      longitude:4.5409,\n      length:`4,259 KM`,\n      turns:`14 VIRAGES`,\n      color:`#ff9a38`\n    })"
+  new RegExp(`(?:,\\n${escapeRegExp(v30ZandvoortBlock)})+`, "g"),
+  `,\n${v30ZandvoortBlock}`,
 );
+
+const v30SilverstonePosition = '      silverstone:Object.freeze({"x":874.3,"y":252.5})';
+const v30ZandvoortPosition = '      zandvoort:Object.freeze({"x":939.2,"y":246.7})';
+if (!html.includes(v30ZandvoortPosition)) {
+  html = html.replace(v30SilverstonePosition, `${v30SilverstonePosition},\n${v30ZandvoortPosition}`);
+}
 html = html.replace(
-  '      silverstone:Object.freeze({"x":874.3,"y":252.5})',
-  '      silverstone:Object.freeze({"x":874.3,"y":252.5}),\n      zandvoort:Object.freeze({"x":939.2,"y":246.7})'
+  new RegExp(`(?:,\\n${escapeRegExp(v30ZandvoortPosition)})+`, "g"),
+  `,\n${v30ZandvoortPosition}`,
 );
 html = html
   .replaceAll("silverstone:`SILVERSTONE`}[id]", "silverstone:`SILVERSTONE`,zandvoort:`ZANDVOORT`}[id]")
@@ -75,6 +90,19 @@ html = html
   .replaceAll("quatre circuits européens", "cinq circuits européens")
   .replaceAll("<strong>04</strong><span>DESTINATIONS", "<strong>05</strong><span>DESTINATIONS")
   .replaceAll('<i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i>', '<i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i>');
+
+const v19SilverstoneBanner = "silverstone:`SILVERSTONE • GREAT BRITAIN`";
+const v19ZandvoortBanner = "zandvoort:`ZANDVOORT • PAYS-BAS`";
+html = html.replace(
+  new RegExp(`${escapeRegExp(v19SilverstoneBanner)}(?:,${escapeRegExp(v19ZandvoortBanner)})+`, "g"),
+  `${v19SilverstoneBanner},${v19ZandvoortBanner}`,
+);
+const v30MiniBase = '<i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i>';
+const v30MiniZandvoort = '<i style="--mini:#ff9a38"></i>';
+html = html.replace(
+  new RegExp(`(${escapeRegExp(v30MiniBase)})(?:${escapeRegExp(v30MiniZandvoort)})+`, "g"),
+  `$1${v30MiniZandvoort}`,
+);
 
 // Complete the data tables used by the weekend, race engineer and V50 HUD.
 html = html
@@ -100,6 +128,7 @@ html = requireReplace(html, coreAnchor, `${core}\n${coreAnchor}`, "moteur avant 
 const closingBody = html.lastIndexOf("</body>");
 if (closingBody < 0) throw new Error("Fermeture HTML introuvable.");
 html = `${html.slice(0, closingBody)}<script id="apex-v51-polish">\n${polish}\n</script>\n${html.slice(closingBody)}`;
+html = html.replace(/\n{3,}(?=\/\* APEX V51 ZANDVOORT CORE BEGIN \*\/)/g, "\n\n");
 
 fs.writeFileSync(gameFile, html);
 console.log(`V51 intégrée : Zandvoort, cinq circuits, carte, IA, stands, week-end et qualité adaptative.`);
