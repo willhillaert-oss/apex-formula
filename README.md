@@ -1,14 +1,44 @@
-# APEX FORMULA 2026 V52.2 — application Windows
+# APEX FORMULA 2026 V52.3 — application Windows
 
-Révision actuelle : **0.52.2**. Cette version repart strictement de la V52
-d’origine. Les 15 ressources binaires, les cinq circuits et la voiture 3D sont
-conservés octet par octet ; seuls le chargement, la mémoire et le paquet Windows
-sont allégés.
+Révision actuelle : **0.52.3**. Cette mise à jour améliore le gameplay, les
+week-ends, les stands, le menu, le garage, la stabilité graphique et la chaîne
+de mise à jour. Les 15 ressources binaires, les cinq circuits et la voiture 3D
+de la V52 sont toujours conservés octet par octet.
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
+
+## Nouveauté V52.3 : amélioration intégrale et fiable
+
+- freinage Assisté/Sport plus mordant et progressif, avec arbitrage propre si
+  l’accélérateur et le frein sont pressés ensemble ; le mode Pro reste intact ;
+- demandes d’arrêt dédupliquées, sélection des pneus verrouillée pendant le
+  service et immobilisation stricte de la voiture au box ;
+- journal léger de session et reprise au hub après une interruption, sans
+  inventer un résultat ni reprendre dans un état physique corrompu ;
+- correction des qualifications : retirer les IA éliminées ne détruit plus les
+  matériaux ou géométries encore partagés par les voitures en piste ;
+- délai de sécurité de 10 secondes pour Spa, Monaco, Monza et Silverstone ; le
+  premier chargement du modèle Zandvoort détaillé dispose de 45 secondes pour
+  éviter une fausse erreur sur les PC plus lents ;
+- analyses graphiques complètes dédupliquées : une passe immédiate et une passe
+  stabilisée remplacent cinq traversées successives de toute la scène ;
+- libération des données 3D brutes après construction, nettoyage entre le menu
+  et la grille, protection de visibilité des carrosseries et du circuit ;
+- récupération après perte du contexte WebGL, remise à zéro des commandes et
+  de l’horloge après un changement de fenêtre, retour propre après une erreur ;
+- navigation complète du menu et du garage au clavier et à la manette, piège
+  de focus accessible, badge de manette et bouton de réessai du Garage 3D ;
+- préférences protégées par somme de contrôle, sauvegarde roulante et
+  récupération automatique sans remplacer une livrée personnalisée active ;
+- vérifications et téléchargements de mise à jour dédupliqués pour éviter les
+  requêtes concurrentes ; version affichée directement depuis l’application ;
+- construction GitHub auto-synchronisée : les modules et le manifeste ne
+  peuvent plus rester accidentellement sur l’ancienne révision ;
+- suite de tests V48 à V52.3, Zandvoort, paquet runtime et garde SHA-256 des
+  15 ressources exécutée avant la création de l’installateur.
 
 ## Nouveauté V52.2 : V52 originale, mémoire allégée
 
@@ -100,7 +130,9 @@ La V51 conserve Spa, Monaco, Monza et Silverstone avec toutes leurs fonctions.
 - sauvegardes de session contrôlées par empreinte, copie de secours roulante et
   récupération automatique si la sauvegarde principale est endommagée ;
 - lancement atomique : un double clic ne peut plus lancer deux constructions de
-  circuit concurrentes ; la limite globale de 10 secondes est conservée ;
+  circuit concurrentes ; les quatre circuits classiques gardent la limite de
+  9,8 secondes et Zandvoort dispose d'un délai adaptatif pouvant aller jusqu'à
+  45 secondes pour préserver son modèle détaillé sur les PC plus lents ;
 - aucun second moteur 3D, renderer, canvas, système physique ou boucle d’image
   n’est ajouté, afin de préserver les performances de la V49 optimisée ;
 - chaîne de livraison renforcée : la construction refuse la V50 si un module,
@@ -110,14 +142,26 @@ La base V50 conserve Spa, Monaco, Monza et Silverstone, ainsi
 que les graphismes PBR adaptatifs, le garage 3D, les week-ends Standard/Sprint,
 les stands, les dégâts, les cinq gommes et les mises à jour automatiques.
 
-## Nouveauté V49.4 : premier week-end corrigé et lancement en moins de 10 secondes
+## Nouveauté V52.2 : lancement de Zandvoort corrigé
+
+- ajout du cinquième contrôle interne Zandvoort requis par le routeur Grand Prix ;
+- synchronisation du moteur avec l'arrivée différée du modèle local compressé ;
+- délai de sécurité adaptatif : le chargement s'arrête dès que la piste est prête,
+  mais ne déclenche plus une fausse erreur à 9,8 secondes sur un PC plus lent ;
+- paquet gzip libéré avant la construction du monde et textures lues sans copie
+  intermédiaire, sans changer le modèle, les textures ou le rendu ;
+- test dédié du chemin carte du monde → Zandvoort → course et identifiant gzip
+  corrigé dans le test Electron.
+
+## Améliorations V49.4 conservées : premier week-end et chargement protégé
 
 - suppression de la compilation complète et concurrente des shaders qui
   provoquait l’erreur `Cannot read properties of undefined (reading 'isReady')` ;
 - les shaders visibles sont désormais préparés progressivement par le rendu
   normal, sans tâche graphique concurrente instable ;
 - un délai global de 9,8 secondes couvre la construction du circuit et de la
-  grille, avec retour d’erreur propre au lieu d’un chargement interminable ;
+  grille pour Spa, Monaco, Monza et Silverstone ; Zandvoort utilise le délai
+  adaptatif V52.2 à cause de son modèle 3D beaucoup plus volumineux ;
 - chaque nouvelle séance d’un week-end est elle aussi limitée à 10 secondes ;
 - les matériaux des centaines de micro-détails masqués sur les voitures IA ne
   sont plus clonés inutilement, ce qui réduit le temps et la mémoire du premier
@@ -241,13 +285,13 @@ Les références officielles et les adaptations réalisées sont détaillées da
 - pause sûre en cas de perte de focus et HUD complet/essentiel avec `V` ;
 - chargement protégé, diagnostic et mise à jour automatique.
 
-Pour passer à la V52.2, commence par
-[MISE_A_JOUR_V52_2_GITKRAKEN.md](MISE_A_JOUR_V52_2_GITKRAKEN.md).
+Pour passer à la V52.3, commence par
+[MISE_A_JOUR_V52_3_GITKRAKEN.md](MISE_A_JOUR_V52_3_GITKRAKEN.md).
 
 ## Architecture du dépôt
 
 ```text
-APEX_FORMULA_APPLICATION_V52_2/
+APEX_FORMULA_APPLICATION_V52_3/
 ├── .github/workflows/build-windows.yml
 ├── assets/
 │   ├── icon.ico
@@ -274,7 +318,7 @@ de `game/assets-runtime`.
 
 ```powershell
 npm ci
-npm run prepare:game
+npm run sync:patches
 npm run verify
 npm start
 ```

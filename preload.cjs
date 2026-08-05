@@ -57,7 +57,7 @@ function injectUpdaterInterface() {
   const openButton = document.createElement("button");
   openButton.id = "apex-desktop-update-button";
   openButton.type = "button";
-  openButton.textContent = "APPLICATION V52.2";
+  openButton.textContent = "APPLICATION";
   openButton.setAttribute("aria-controls", "apex-desktop-update-panel");
   openButton.setAttribute("aria-expanded", "false");
 
@@ -84,6 +84,7 @@ function injectUpdaterInterface() {
   const checkButton = panel.querySelector("#apex-desktop-check");
   const downloadButton = panel.querySelector("#apex-desktop-download");
   const installButton = panel.querySelector("#apex-desktop-install");
+  let currentVersion = "…";
 
   function setOpen(open) {
     panel.classList.toggle("visible", open);
@@ -98,7 +99,7 @@ function injectUpdaterInterface() {
       ? "MISE À JOUR PRÊTE"
       : payload.state === "available"
         ? "MISE À JOUR"
-        : "APPLICATION V52.2";
+        : `APPLICATION ${currentVersion}`;
     downloadButton.hidden = payload.state !== "available";
     installButton.hidden = payload.state !== "downloaded";
     checkButton.disabled = ["checking", "downloading"].includes(payload.state);
@@ -142,9 +143,10 @@ function injectUpdaterInterface() {
 
   desktopApi.onUpdateStatus(render);
   desktopApi.getInfo().then((info) => {
+    currentVersion = String(info.appVersion || "…");
     document.documentElement.classList.add("apex-desktop-application");
-    document.documentElement.dataset.apexApplicationVersion = info.appVersion;
-    panel.querySelector("#apex-desktop-version").textContent = `APPLICATION ${info.appVersion}`;
+    document.documentElement.dataset.apexApplicationVersion = currentVersion;
+    panel.querySelector("#apex-desktop-version").textContent = `APPLICATION ${currentVersion}`;
     render(info.updateState);
   }).catch(() => {
     status.textContent = "Le module de mise à jour n’est pas disponible.";

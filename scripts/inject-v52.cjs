@@ -19,10 +19,10 @@ const safeBoundary = boundary >= 0 ? boundary : html.length;
 let head = html.slice(0, safeBoundary);
 const tail = html.slice(safeBoundary);
 head = head
-  .replace(/APEX FORMULA 2026 — V(?:51|52(?:\.2)?) APPLICATION/g, "APEX FORMULA 2026 — V52.2 APPLICATION")
-  .replace(/DÉMARRAGE DE L’APPLICATION — APEX V(?:51|52(?:\.2)?)/g, "DÉMARRAGE DE L’APPLICATION — APEX V52.2")
-  .replace(/ERREUR DE DÉMARRAGE V(?:51|52(?:\.2)?)/g, "ERREUR DE DÉMARRAGE V52.2")
-  .replace(/APEX FORMULA V(?:51|52(?:\.2)?) · APPLICATION 0\.(?:51\.0|52\.[02])/g, "APEX FORMULA V52.2 · APPLICATION 0.52.2");
+  .replace(/APEX FORMULA 2026 — V(?:51|52(?:\.\d+)?) APPLICATION/g, "APEX FORMULA 2026 — V52.3 APPLICATION")
+  .replace(/DÉMARRAGE DE L’APPLICATION — APEX V(?:51|52(?:\.\d+)?)/g, "DÉMARRAGE DE L’APPLICATION — APEX V52.3")
+  .replace(/ERREUR DE DÉMARRAGE V(?:51|52(?:\.\d+)?)/g, "ERREUR DE DÉMARRAGE V52.3")
+  .replace(/APEX FORMULA V(?:51|52(?:\.\d+)?) · APPLICATION 0\.(?:51\.0|52\.\d+)/g, "APEX FORMULA V52.3 · APPLICATION 0.52.3");
 html = `${head}${tail}`;
 
 const block = `${marker}\n${source}\n</script>\n`;
@@ -44,4 +44,4 @@ if ((html.match(/id="apex-v52-menu-garage"/g) || []).length !== 1) {
 }
 
 fs.writeFileSync(gameFile, html);
-console.log(`Interface V52.2 synchronisée : menu premium, voiture V52 intacte et garage performance (${source.length.toLocaleString("fr-FR")} caractères).`);
+console.log(`Interface V52.3 synchronisée : menu premium, voiture V52 intacte et garage performance (${source.length.toLocaleString("fr-FR")} caractères).`);

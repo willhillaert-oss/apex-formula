@@ -1,11 +1,11 @@
-/* APEX FORMULA V52.2 — premium menu and garage experience.
+/* APEX FORMULA V52.3 — premium menu and garage experience.
    This additive interface reuses the canonical V30 navigation, V20 garage,
    V32 shared renderer and every existing race/weekend control. It creates no
    WebGL renderer, canvas, animation loop, network request or circuit object. */
 (() => {
   "use strict";
 
-  const VERSION = "0.52.2";
+  const VERSION = "0.52.3";
   const TRACKS = Object.freeze({
     spa: Object.freeze({
       name: "SPA-FRANCORCHAMPS", short: "SPA", country: "BELGIQUE", code: "BE",
@@ -236,7 +236,7 @@
     ready.innerHTML = "<i></i> SYSTÈMES PRÊTS";
     const build = document.createElement("span");
     build.className = "v52-build-chip";
-    build.textContent = "V52.2";
+    build.textContent = "V52.3";
     topActions.prepend(ready, build);
 
     const hero = document.createElement("header");
@@ -577,11 +577,11 @@
   }
 
   function refreshIdentity() {
-    document.title = "APEX FORMULA 2026 — V52.2 APPLICATION";
+    document.title = "APEX FORMULA 2026 — V52.3 APPLICATION";
     const label = query(".runtime-build-label");
-    if (label) label.textContent = "APEX V52.2 · V52 ORIGINALE ALLÉGÉE · 5 CIRCUITS";
+    if (label) label.textContent = "APEX V52.3 · ÉDITION INTÉGRALE OPTIMISÉE · 5 CIRCUITS";
     const footer = query("#v30-footer .v30-footer-build");
-    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52.2</span> · HORS LIGNE · MISES À JOUR ACTIVES`;
+    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52.3</span> · HORS LIGNE · MISES À JOUR ACTIVES`;
   }
 
   function install() {

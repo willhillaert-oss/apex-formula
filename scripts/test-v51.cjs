@@ -22,6 +22,7 @@ expect(html.includes("pitlineId:`zandvoort-pitline`"), "Voie des stands Zandvoor
 expect(html.includes("mapMarkerSvg(`zandvoort`"), "Zandvoort absent de la carte du monde.");
 expect(html.includes("PAYS-BAS") && html.includes("52.3888") && html.includes("4.5409"), "Localisation Zandvoort incorrecte.");
 expect(html.includes("/* APEX V51 ZANDVOORT CORE BEGIN */") && html.includes("__APEX_ZANDVOORT_V51__"), "Runtime Zandvoort V51 absent.");
+expect(html.includes("waitForCompressedPackage") && html.includes("apex:v49-assets-ready"), "La synchronisation du lancement Zandvoort est absente.");
 expect(html.includes('id="apex-v51-polish"') && html.includes("__APEX_V51_REPORT__"), "Finition V51 absente.");
 expect(html.includes("`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`"), "Inventaire à cinq circuits absent.");
 expect(!html.includes("(spa|monaco|monza|silverstone)(?:&|$)"), "Le routeur refuse encore Zandvoort.");
@@ -30,6 +31,8 @@ expect(occurrences('id="apex-v51-polish"') === 1, "La finition V51 est injectée
 expect(occurrences("zandvoort:`ZANDVOORT • PAYS-BAS`") === 1, "Le libellé Zandvoort est dupliqué dans le moteur.");
 expect(occurrences('zandvoort:Object.freeze({"x":939.2,"y":246.7})') === 1, "La position Zandvoort est dupliquée sur la carte.");
 expect(occurrences('<i style="--mini:#ff9a38"></i>') === 1, "L’indicateur Zandvoort est dupliqué dans le menu.");
+expect(occurrences('data-value="zandvoort" role="radio"') === 1, "Le contrôle canonique Zandvoort est absent ou dupliqué.");
+expect(html.includes("bytes.subarray(binOffset+(bufferView.byteOffset||0)"), "Les textures du circuit créent encore une copie mémoire complète.");
 for (const id of ["zandvoort-circuit-model-gzip", "zandvoort-centerline", "zandvoort-pitline"]) {
   expect(occurrences(`id="${id}"`) === 1, `La ressource ${id} est injectée plusieurs fois.`);
 }

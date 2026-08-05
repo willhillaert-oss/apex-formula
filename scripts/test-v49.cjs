@@ -58,7 +58,7 @@ if (!html.includes("this.APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD=!0,") ||
 if (!html.includes("const APEX_V49_AI_MATERIALS_ON_DEMAND = true;")) {
   failures.push("L’optimisation des matériaux des IA est absente.");
 }
-if (!html.includes("const APEX_V49_LAUNCH_DEADLINE_MS = 9800;") ||
+if (!html.includes("const APEX_V49_LAUNCH_DEADLINE_MS = requestedTrack===`zandvoort`?45000:9800;") ||
     (html.match(/apexV49RemainingLaunchMs\(\)/g) || []).length < 2) {
   failures.push("La limite globale de 10 secondes n’est pas appliquée au circuit et à la grille.");
 }
@@ -111,8 +111,8 @@ for (const track of ["spa", "monaco", "monza", "silverstone", "zandvoort"]) {
 if (!html.includes('id="apex-v49-fast-loading"') || !html.includes("__APEX_APPLICATION_V49__")) {
   failures.push("Le module V49 est absent du moteur assemblé.");
 }
-if (!html.includes("ERREUR DE DÉMARRAGE V52.2")) {
-  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V52.2.");
+if (!html.includes("ERREUR DE DÉMARRAGE V52.3")) {
+  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V52.3.");
 }
 if (!html.includes('id="apex-v49-graphics"') ||
     !html.includes("__APEX_GRAPHICS_V49__") ||

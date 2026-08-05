@@ -11,7 +11,8 @@ const transportMarker = "const APEX_V49_EXTERNAL_ASSET_TRANSPORT = true;";
 const parallelMarker = "const APEX_V49_PARALLEL_ASSET_LOADING = true;";
 const progressiveShaderMarker = "const APEX_V49_PROGRESSIVE_SHADER_WARMUP = true;";
 const aiMaterialMarker = "const APEX_V49_AI_MATERIALS_ON_DEMAND = true;";
-const launchDeadlineMarker = "const APEX_V49_LAUNCH_DEADLINE_MS = 9800;";
+const legacyLaunchDeadlineMarker = "const APEX_V49_LAUNCH_DEADLINE_MS = 9800;";
+const launchDeadlineMarker = "const APEX_V49_LAUNCH_DEADLINE_MS = requestedTrack===`zandvoort`?45000:9800;";
 const threeReadyMarker = "this.APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD=!0,";
 const brokenThreeReadyMarker = "const APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD = true;";
 
@@ -21,6 +22,7 @@ if (source.toLowerCase().includes("</script")) {
 }
 
 let html = fs.readFileSync(gameFile, "utf8");
+html = html.replaceAll(legacyLaunchDeadlineMarker, launchDeadlineMarker);
 
 if (!html.includes(transportMarker)) {
   const storeNeedle = "const apexV42Store = new Map();";

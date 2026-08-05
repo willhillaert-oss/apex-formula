@@ -8,7 +8,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
     <meta name="description" content="APEX FORMULA V46 — application de course avec nouvelle interface, garage 3D, cinq circuits et week-end complet." />
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIxODIxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyMDYwOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY3lhbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MmVmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBhOWU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik04MiAzODIgMjIxIDEwMmgxMDNMMTg0IDM4MloiIGZpbGw9InVybCgjY3lhbikiLz4KICA8cGF0aCBkPSJtMjQ5IDM4MiAxMzAtMjgwaDYyTDMxMCAzODJaIiBmaWxsPSIjZWRmYWZmIi8+CiAgPHBhdGggZD0iTTY3IDQxMWgzNzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1ZDlmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" />
-    <title>APEX FORMULA 2026 — V52.2 APPLICATION</title>
+    <title>APEX FORMULA 2026 — V52.3 APPLICATION</title>
     
     <!-- Modèle APEX Formula 2026 intégré : aucune requête réseau au démarrage. -->
     
@@ -92,12 +92,13 @@ html,body,#game-root{height:100dvh}.menu-card,.modal-card,.pause-card{touch-acti
 #pit-stop-guidance{font-variant-numeric:tabular-nums}
 @media(max-width:620px){.v13-keyboard-help{display:none}}
 
-#circuit-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#circuit-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
       #circuit-options button{min-width:0;padding:7px 3px;font-size:9px;letter-spacing:.08em}
       #circuit-options button[data-value=spa].selected{border-color:#25d9ff;color:#81ebff}
       #circuit-options button[data-value=monaco].selected{border-color:#e53945;color:#ff8b94}
       #circuit-options button[data-value=monza].selected{border-color:#38e58d;color:#8fffc0}
       #circuit-options button[data-value=silverstone].selected{border-color:#b7d6ef;color:#eef8ff}
+      #circuit-options button[data-value=zandvoort].selected{border-color:#ff9a38;color:#ffd2a8}
       .v15-track-hint{display:block;margin-top:5px;color:#7e8a91;font-size:7px;letter-spacing:.04em}
       .v15-credits{margin:6px 0 10px;color:#819098;font-size:7px;line-height:1.45}.v15-credits summary{cursor:pointer;color:#9ba9b0;font-weight:900;letter-spacing:.08em}.v15-credits p{margin:5px 0 0}
       @media(max-width:620px){#circuit-options button{font-size:8px;padding:6px 2px}}
@@ -159,7 +160,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 
       <section id="loading-screen" class="overlay-screen loading-screen is-visible" role="status" aria-live="polite" aria-busy="true">
         <div class="loading-mark"><span></span><span></span><span></span></div>
-        <p id="loading-status">DÉMARRAGE DE L’APPLICATION — APEX V52.2</p>
+        <p id="loading-status">DÉMARRAGE DE L’APPLICATION — APEX V52.3</p>
       </section>
 
       <section id="menu-screen" class="overlay-screen menu-screen" aria-labelledby="game-title">
@@ -189,6 +190,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
               <button type="button" data-value="monaco" role="radio" aria-checked="false">MONACO</button>
               <button type="button" data-value="monza" role="radio" aria-checked="false">MONZA</button>
               <button type="button" data-value="silverstone" role="radio" aria-checked="false">SILVERSTONE</button>
+              <button type="button" data-value="zandvoort" role="radio" aria-checked="false">ZANDVOORT</button>
             </div>
             <small class="v15-track-hint">Le changement recharge uniquement les modèles déjà intégrés au fichier.</small>
           </div>
@@ -452,7 +454,7 @@ body{-webkit-user-select:text;user-select:text;touch-action:auto}
 
       <section id="fatal-error" class="overlay-screen error-screen" role="alertdialog" aria-modal="true" aria-labelledby="fatal-error-title" aria-describedby="fatal-error-message" tabindex="-1">
         <div class="glass-panel">
-          <span class="micro-label">ERREUR DE DÉMARRAGE V52.2</span>
+          <span class="micro-label">ERREUR DE DÉMARRAGE V52.3</span>
           <h2 id="fatal-error-title">LE JEU N'A PAS PU DÉMARRER</h2>
           <p id="fatal-error-message">Vérifie que l'accélération matérielle WebGL est activée dans ton navigateur.</p>
           <pre id="fatal-error-details" class="fatal-error-details" aria-label="Diagnostic détaillé"></pre>
@@ -6101,7 +6103,7 @@ function apexReadSpaGlb(){
     if(textureCache.has(textureIndex))return textureCache.get(textureIndex);
     const textureDefinition=gltf.textures?.[textureIndex],imageDefinition=gltf.images?.[textureDefinition?.source],bufferView=gltf.bufferViews?.[imageDefinition?.bufferView];
     if(!bufferView)return null;
-    const imageBytes=bytes.slice(binOffset+(bufferView.byteOffset||0),binOffset+(bufferView.byteOffset||0)+bufferView.byteLength),url=URL.createObjectURL(new Blob([imageBytes],{type:imageDefinition.mimeType||`image/png`})),image=new Image,texture=new Pi(image);
+    const imageBytes=bytes.subarray(binOffset+(bufferView.byteOffset||0),binOffset+(bufferView.byteOffset||0)+bufferView.byteLength),url=URL.createObjectURL(new Blob([imageBytes],{type:imageDefinition.mimeType||`image/png`})),image=new Image,texture=new Pi(image);
     texture.name=imageDefinition.name||`Spa asphalt`,texture.colorSpace=Le,texture.flipY=false,texture.wrapS=texture.wrapT=1000,texture.anisotropy=4;
     image.onload=()=>{texture.needsUpdate=true;URL.revokeObjectURL(url)},image.onerror=()=>URL.revokeObjectURL(url),image.src=url,textureCache.set(textureIndex,texture);return texture
   };
@@ -7628,7 +7630,7 @@ function apexV15ReadCircuitGlb(config){
     const cacheKey=`${textureIndex}:${colorTexture?`srgb`:`data`}`;
     if(textureCache.has(cacheKey))return textureCache.get(cacheKey);
     const textureDefinition=gltf.textures?.[textureIndex],imageDefinition=gltf.images?.[textureDefinition?.source],bufferView=gltf.bufferViews?.[imageDefinition?.bufferView];if(!bufferView)return null;
-    const imageBytes=bytes.slice(binOffset+(bufferView.byteOffset||0),binOffset+(bufferView.byteOffset||0)+bufferView.byteLength),url=URL.createObjectURL(new Blob([imageBytes],{type:imageDefinition.mimeType||`image/png`})),image=new Image,texture=new Pi(image);
+    const imageBytes=bytes.subarray(binOffset+(bufferView.byteOffset||0),binOffset+(bufferView.byteOffset||0)+bufferView.byteLength),url=URL.createObjectURL(new Blob([imageBytes],{type:imageDefinition.mimeType||`image/png`})),image=new Image,texture=new Pi(image);
     texture.name=imageDefinition.name||`${config.name} texture`,texture.colorSpace=colorTexture?Le:``,texture.flipY=false,texture.wrapS=texture.wrapT=1000,texture.anisotropy=8;
     image.onload=()=>{texture.needsUpdate=true;URL.revokeObjectURL(url)},image.onerror=()=>URL.revokeObjectURL(url),image.src=url,textureCache.set(cacheKey,texture);return texture
   };
@@ -27412,7 +27414,8 @@ if(typeof window!==`undefined`){
       spa:`BELGIQUE`,
       monaco:`MONACO`,
       monza:`ITALIE`,
-      silverstone:`ROYAUME-UNI`
+      silverstone:`ROYAUME-UNI`,
+      zandvoort:`PAYS-BAS`
     };
     for(const button of byId(`circuit-options`)?.querySelectorAll?.(`button[data-value]`)||[]){
       const id=String(button.dataset.value||``).toLowerCase();
@@ -27725,7 +27728,7 @@ if(typeof window!==`undefined`){
     }
     setLoadingDom(requestedTrack);
     const restoreLoading=keepLoadingOpaque(game);
-    const APEX_V49_LAUNCH_DEADLINE_MS = 9800;
+    const APEX_V49_LAUNCH_DEADLINE_MS = requestedTrack===`zandvoort`?45000:9800;
     const apexV49LaunchStartedAt=performance.now();
     const apexV49RemainingLaunchMs=()=>Math.max(100,APEX_V49_LAUNCH_DEADLINE_MS-(performance.now()-apexV49LaunchStartedAt));
     try{
@@ -35266,7 +35269,9 @@ Vl.prototype.build=function(scene){
   const MODEL_ID=`zandvoort-circuit-model`;
   const COMPRESSED_ID=`zandvoort-circuit-model-gzip`;
   const EXPECTED_GLB_BYTES=143317556;
-  const state={prepared:false,preparing:null,bytes:null,compressedBytes:0,decodedBytes:0,released:false,hiddenMicroDetails:0,lastError:``};
+  const ASSET_READY_EVENT=`apex:v49-assets-ready`;
+  const ASSET_WAIT_TIMEOUT_MS=30000;
+  const state={prepared:false,preparing:null,bytes:null,compressedBytes:0,decodedBytes:0,released:false,compressedReleasedBeforeBuild:false,waitingForAssets:false,waitedForAssetLoader:false,assetWaitMs:0,hiddenMicroDetails:0,lastError:``};
 
   function status(message){
     const element=typeof document!==`undefined`?document.getElementById(`loading-status`):null;
@@ -35280,18 +35285,63 @@ Vl.prototype.build=function(scene){
     return bytes
   }
 
+  function compressedPackage(){
+    const bytes=root.__APEX_ASSETS__?.get?.(COMPRESSED_ID);
+    return bytes instanceof Uint8Array?bytes:null
+  }
+
+  async function waitForCompressedPackage(){
+    const ready=compressedPackage();
+    if(ready)return ready;
+    if(typeof root.addEventListener!==`function`)throw Error(`Le chargeur local de Zandvoort n'est pas disponible.`);
+
+    const started=typeof performance!==`undefined`?performance.now():Date.now();
+    state.waitingForAssets=true;
+    state.waitedForAssetLoader=true;
+    try{
+      return await new Promise((resolve,reject)=>{
+        let settled=false,pollHandle=0,timeoutHandle=0;
+        const cleanup=()=>{
+          root.removeEventListener?.(ASSET_READY_EVENT,check);
+          if(pollHandle)root.clearInterval?.(pollHandle);
+          if(timeoutHandle)root.clearTimeout?.(timeoutHandle)
+        };
+        const finish=(callback,value)=>{
+          if(settled)return;
+          settled=true,cleanup(),callback(value)
+        };
+        const check=()=>{
+          const bytes=compressedPackage();
+          if(bytes)return finish(resolve,bytes);
+          const loaderError=root.__APEX_DESKTOP_ASSET_REPORT__?.error;
+          if(loaderError)finish(reject,Error(`Zandvoort : ${loaderError}`))
+        };
+        root.addEventListener(ASSET_READY_EVENT,check);
+        pollHandle=root.setInterval?.(check,25)||0;
+        timeoutHandle=root.setTimeout?.(()=>finish(reject,Error(`Le fichier local de Zandvoort n'a pas été chargé à temps.`)),ASSET_WAIT_TIMEOUT_MS)||0;
+        check()
+      })
+    }finally{
+      const ended=typeof performance!==`undefined`?performance.now():Date.now();
+      state.assetWaitMs=Math.max(0,Math.round(ended-started));
+      state.waitingForAssets=false
+    }
+  }
+
   async function prepare(){
     if(state.prepared&&state.bytes)return state.bytes;
     if(state.preparing)return state.preparing;
     state.preparing=(async()=>{
       try{
+        status(`ZANDVOORT — LECTURE LOCALE DU CIRCUIT 3D`);
+        const compressed=await waitForCompressedPackage();
         status(`ZANDVOORT — DÉCOMPRESSION DU CIRCUIT 3D`);
-        const compressed=root.__APEX_ASSETS__?.get?.(COMPRESSED_ID);
-        if(!(compressed instanceof Uint8Array))throw Error(`Le paquet Zandvoort local est introuvable.`);
         if(typeof DecompressionStream!==`function`)throw Error(`Le moteur de décompression gzip n'est pas disponible.`);
         state.compressedBytes=compressed.byteLength;
         const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream(`gzip`));
         state.bytes=validateGlb(new Uint8Array(await new Response(stream).arrayBuffer()));
+        root.__APEX_ASSETS__?.delete?.(COMPRESSED_ID);
+        state.compressedReleasedBeforeBuild=true;
         state.decodedBytes=state.bytes.byteLength;
         state.prepared=true;
         state.released=false;
@@ -35358,7 +35408,7 @@ Vl.prototype.build=function(scene){
       loaded:true,version:VERSION,build:`zandvoort-v51`,offline:true,
       tracks:[`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`],
       selected:APEX_V15_SELECTED_TRACK,
-      zandvoort:{available:true,selected:game?.world?.circuit?.id===TRACK_ID,length:4259,turns:14,bankingDegrees:18,pitLaneMeters:757.721,pitBoxes:34,prepared:state.prepared,released:state.released,compressedBytes:state.compressedBytes,glbBytes:state.decodedBytes||EXPECTED_GLB_BYTES,adaptiveDetail:true,hiddenMicroDetails:state.hiddenMicroDetails,error:state.lastError||null},
+      zandvoort:{available:true,selected:game?.world?.circuit?.id===TRACK_ID,length:4259,turns:14,bankingDegrees:18,pitLaneMeters:757.721,pitBoxes:34,prepared:state.prepared,released:state.released,compressedReleasedBeforeBuild:state.compressedReleasedBeforeBuild,waitingForAssets:state.waitingForAssets,waitedForAssetLoader:state.waitedForAssetLoader,assetWaitMs:state.assetWaitMs,compressedBytes:state.compressedBytes,glbBytes:state.decodedBytes||EXPECTED_GLB_BYTES,adaptiveDetail:true,hiddenMicroDetails:state.hiddenMicroDetails,error:state.lastError||null},
       compatibility:{ai:true,weekend:true,qualifying:true,pitStops:true,tyreStrategies:true,damage:true,garage:true,liveries:true,weather:true,singleRenderer:true,networkRequests:false}
     }
   }
@@ -37256,7 +37306,7 @@ apexV42Boot();
     const session = weekend ? SESSIONS[weekend.currentIndex] : null;
     document.title = trackId
       ? `APEX FORMULA 2026 — ${TRACK_NAMES[trackId]} • V45 APPLICATION`
-      : "APEX FORMULA 2026 — V52.2 APPLICATION";
+      : "APEX FORMULA 2026 — V52.3 APPLICATION";
     const label = document.querySelector(".runtime-build-label");
     if (label) {
       label.hidden = false;
@@ -39541,6 +39591,7 @@ apexV42Boot();
     rain: Object.freeze({ label: "PLUIE", wetness: 0.78, factor: 1.095 }),
   });
   const LOAD_TIMEOUT_MS = 10000;
+  const LOAD_TIMEOUT_ZANDVOORT_MS = 45000;
 
   const runtime = {
     installed: false,
@@ -39559,6 +39610,9 @@ apexV42Boot();
     simulatedSessions: 0,
     weatherChanges: 0,
     tyreSetsUsed: 0,
+    prunedVehicles: 0,
+    protectedSharedResources: 0,
+    disposedVehicleResources: 0,
     preloadedSessionId: null,
     applyingLockedSetup: false,
     originals: {},
@@ -39576,7 +39630,11 @@ apexV42Boot();
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-  function withTimeout(promise, message, milliseconds = LOAD_TIMEOUT_MS) {
+  function launchTimeoutForTrack(currentGame = runtime.game) {
+    return currentTrackId(currentGame) === "zandvoort" ? LOAD_TIMEOUT_ZANDVOORT_MS : LOAD_TIMEOUT_MS;
+  }
+
+  function withTimeout(promise, message, milliseconds = launchTimeoutForTrack()) {
     let timer = null;
     return Promise.race([
       Promise.resolve(promise),
@@ -40032,21 +40090,53 @@ apexV42Boot();
     return all;
   }
 
-  function disposeVehicle(vehicle) {
+  function collectVehicleResources(vehicles) {
+    const resources = { geometries: new Set(), materials: new Set() };
+    for (const vehicle of vehicles) {
+      vehicle?.mesh?.traverse?.((object) => {
+        if (!object?.isMesh) return;
+        if (object.geometry) resources.geometries.add(object.geometry);
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        for (const material of materials) if (material) resources.materials.add(material);
+      });
+    }
+    return resources;
+  }
+
+  function disposeVehicle(vehicle, protectedResources = collectVehicleResources([])) {
     const mesh = vehicle?.mesh;
     if (!mesh) return;
     mesh.parent?.remove?.(mesh);
     mesh.traverse?.((object) => {
       if (!object?.isMesh) return;
-      if (!object.geometry?.userData?.apexShared) object.geometry?.dispose?.();
+      const geometry = object.geometry;
+      if (geometry) {
+        const protectedGeometry = protectedResources.geometries.has(geometry) || geometry.userData?.apexShared;
+        if (protectedGeometry) runtime.protectedSharedResources += 1;
+        else {
+          geometry.dispose?.();
+          protectedResources.geometries.add(geometry);
+          runtime.disposedVehicleResources += 1;
+        }
+      }
       const materials = Array.isArray(object.material) ? object.material : [object.material];
-      for (const material of materials) material?.dispose?.();
+      for (const material of materials) {
+        if (!material) continue;
+        const protectedMaterial = protectedResources.materials.has(material) || material.userData?.apexShared;
+        if (protectedMaterial) runtime.protectedSharedResources += 1;
+        else {
+          material.dispose?.();
+          protectedResources.materials.add(material);
+          runtime.disposedVehicleResources += 1;
+        }
+      }
     });
   }
 
   function pruneParticipants(currentGame, participantIds) {
     const allowed = new Set(participantIds);
     const retained = [];
+    const removed = [];
     for (const vehicle of currentGame.aiVehicles || []) {
       const entrant = currentGame.entrantByVehicle?.get?.(vehicle);
       if (entrant && allowed.has(entrant.id)) {
@@ -40056,9 +40146,19 @@ apexV42Boot();
           currentGame.entrantByVehicle?.delete?.(vehicle);
           currentGame.vehicleByEntrantId?.delete?.(entrant.id);
         }
-        disposeVehicle(vehicle);
+        removed.push(vehicle);
       }
     }
+    /*
+     * All car clones intentionally share part of the exact V52 material and
+     * geometry graph. Disposing a removed qualifying car blindly invalidated
+     * GPU resources still used by the player and the retained AI (typically
+     * leaving wheels visible but making bodywork disappear). Protect every
+     * resource referenced by a live car, and dispose only truly private data.
+     */
+    const protectedResources = collectVehicleResources([currentGame.player, ...retained].filter(Boolean));
+    for (const vehicle of removed) disposeVehicle(vehicle, protectedResources);
+    runtime.prunedVehicles += removed.length;
     currentGame.aiVehicles = retained;
     if (currentGame.race?.entrants) {
       currentGame.race.entrants = currentGame.race.entrants.filter((entrant) => allowed.has(entrant.id));
@@ -40902,7 +41002,7 @@ apexV42Boot();
     applyWeekendSettings(weekend);
     const value = await withTimeout(
       runtime.originals.startNewRace(...args),
-      "Le chargement du circuit a depasse 10 secondes.",
+      "Le chargement du circuit a depasse son delai de securite.",
     );
     captureDrivers(currentGame, weekend);
     if (currentGame.race) currentGame.race.phase = "finished";
@@ -40935,7 +41035,7 @@ apexV42Boot();
       if (!canReusePreload) {
         await withTimeout(
           runtime.originals.startNewRace(...(options.args || [])),
-          "Le chargement de la session a depasse 10 secondes.",
+          "Le chargement de la session a depasse son delai de securite.",
         );
       }
       configureLiveSession(currentGame, weekend, session);
@@ -41347,6 +41447,9 @@ apexV42Boot();
         simulatedSessions: runtime.simulatedSessions,
         weatherChanges: runtime.weatherChanges,
         tyreSetsUsed: runtime.tyreSetsUsed,
+        prunedVehicles: runtime.prunedVehicles,
+        protectedSharedResources: runtime.protectedSharedResources,
+        disposedVehicleResources: runtime.disposedVehicleResources,
       },
       architecture: {
         reusesRenderer: true,
@@ -42539,11 +42642,34 @@ apexV42Boot();
     }
   }
 
+  const APEX_V52_3_GRAPHICS_SCAN_SCHEDULER = new WeakMap();
+  const APEX_V52_3_GRAPHICS_SCAN_STATS = { requests: 0, immediate: 0, deferred: 0, cancelled: 0 };
+  window.__APEX_V52_3_GRAPHICS_SCAN_STATS__ = APEX_V52_3_GRAPHICS_SCAN_STATS;
+
   function scheduleScans(world, reason) {
-    scan(world, reason);
-    for (const delay of [250, 900, 2400, 6000]) {
-      setTimeout(() => scan(resolveWorld() || world, `${reason}-${delay}`), delay);
+    const target = resolveWorld(world) || resolveWorld();
+    if (!target) return;
+    APEX_V52_3_GRAPHICS_SCAN_STATS.requests += 1;
+    let state = APEX_V52_3_GRAPHICS_SCAN_SCHEDULER.get(target);
+    if (!state) {
+      state = { generation: 0, handle: 0 };
+      APEX_V52_3_GRAPHICS_SCAN_SCHEDULER.set(target, state);
     }
+    state.generation += 1;
+    const generation = state.generation;
+    if (state.handle) {
+      window.clearTimeout?.(state.handle);
+      state.handle = 0;
+      APEX_V52_3_GRAPHICS_SCAN_STATS.cancelled += 1;
+    }
+    APEX_V52_3_GRAPHICS_SCAN_STATS.immediate += 1;
+    scan(target, reason);
+    state.handle = setTimeout(() => {
+      state.handle = 0;
+      if (state.generation !== generation) return;
+      APEX_V52_3_GRAPHICS_SCAN_STATS.deferred += 1;
+      scan(resolveWorld() || target, `${reason}-settled`);
+    }, 1800);
   }
 
   function wrapWorld(world) {
@@ -43534,14 +43660,14 @@ apexV42Boot();
 })();
 </script>
 <script id="apex-v52-menu-garage">
-/* APEX FORMULA V52.2 — premium menu and garage experience.
+/* APEX FORMULA V52.3 — premium menu and garage experience.
    This additive interface reuses the canonical V30 navigation, V20 garage,
    V32 shared renderer and every existing race/weekend control. It creates no
    WebGL renderer, canvas, animation loop, network request or circuit object. */
 (() => {
   "use strict";
 
-  const VERSION = "0.52.2";
+  const VERSION = "0.52.3";
   const TRACKS = Object.freeze({
     spa: Object.freeze({
       name: "SPA-FRANCORCHAMPS", short: "SPA", country: "BELGIQUE", code: "BE",
@@ -43772,7 +43898,7 @@ apexV42Boot();
     ready.innerHTML = "<i></i> SYSTÈMES PRÊTS";
     const build = document.createElement("span");
     build.className = "v52-build-chip";
-    build.textContent = "V52.2";
+    build.textContent = "V52.3";
     topActions.prepend(ready, build);
 
     const hero = document.createElement("header");
@@ -44113,11 +44239,11 @@ apexV42Boot();
   }
 
   function refreshIdentity() {
-    document.title = "APEX FORMULA 2026 — V52.2 APPLICATION";
+    document.title = "APEX FORMULA 2026 — V52.3 APPLICATION";
     const label = query(".runtime-build-label");
-    if (label) label.textContent = "APEX V52.2 · V52 ORIGINALE ALLÉGÉE · 5 CIRCUITS";
+    if (label) label.textContent = "APEX V52.3 · ÉDITION INTÉGRALE OPTIMISÉE · 5 CIRCUITS";
     const footer = query("#v30-footer .v30-footer-build");
-    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52.2</span> · HORS LIGNE · MISES À JOUR ACTIVES`;
+    if (footer) footer.innerHTML = `APEX FORMULA · <span class="v52-footer-version">APP V52.3</span> · HORS LIGNE · MISES À JOUR ACTIVES`;
   }
 
   function install() {
@@ -44231,6 +44357,408 @@ apexV42Boot();
   install();
 })();
 </script>
+<script id="apex-v52-3-performance">
+/* APEX FORMULA V52.3 — performance, memory and rendering resilience.
+   This additive layer reuses the canonical game, renderer and frame loop. It
+   never changes the exact car/circuit assets, physics, collisions or visuals. */
+(() => {
+  "use strict";
+
+  const VERSION = "0.52.3";
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
+  const ESSENTIAL_CAR = /(?:BODY_(?:CHASSIS|ENGINE_COVER|ROLLHOOP|SIDEPOD)|CHASSIS|MONOCOQUE|SIDEPOD|NOSE_CONE|FRONT_WING_(?:ENDPLATE|MAINPLANE|MAIN)|REAR_WING_(?:ENDPLATE|MAINPLANE|ELEMENT)|HALO_(?:FRONT_CENTRAL_PILLAR|UPPER_LOOP)|WHEEL_(?:FL|FR|RL|RR)_TIRE)(?:_|$)/i;
+  const VISUALS = new WeakMap();
+  const WORLDS = new WeakSet();
+  const runtime = {
+    installedAt: performance.now(),
+    installed: false,
+    game: null,
+    startPromise: null,
+    rawAssetBytesBefore: 0,
+    rawAssetBytesReleased: 0,
+    rawAssetIdsReleased: [],
+    releaseCalls: 0,
+    renderListFlushes: 0,
+    visualChecks: 0,
+    visualRestores: 0,
+    contextLost: 0,
+    contextRestored: 0,
+    focusResets: 0,
+    hiddenPauses: 0,
+    launchRecoveries: 0,
+    lastLaunchMs: 0,
+    lastError: "",
+  };
+
+  const finite = (value, fallback = 0) => {
+    const number = Number(value);
+    return Number.isFinite(number) ? number : fallback;
+  };
+  const game = () => window.__APEX_FORMULA__ || runtime.game || null;
+  const world = (currentGame = game()) => currentGame?.world || null;
+  const track = (currentGame = game()) => {
+    const id = String(currentGame?.world?.circuit?.id || window.APEX_V15_SELECTED_TRACK || "").toLowerCase();
+    return TRACKS.includes(id) ? id : null;
+  };
+
+  function assetMemory() {
+    const store = window.__APEX_ASSETS__;
+    if (!(store instanceof Map)) return { entries: 0, bytes: 0, ids: [] };
+    let bytes = 0;
+    const ids = [];
+    for (const [id, value] of store) {
+      if (!(value instanceof Uint8Array)) continue;
+      bytes += value.byteLength;
+      ids.push(id);
+    }
+    return { entries: ids.length, bytes, ids };
+  }
+
+  function rawAssetsAreSafeToRelease(currentGame = game()) {
+    const report = window.__APEX_DESKTOP_ASSET_REPORT__ || {};
+    return !!(
+      currentGame?.world?.scene &&
+      currentGame?.world?.renderer &&
+      currentGame?.world?.circuit &&
+      currentGame?.player?.mesh &&
+      report.activeAsset == null &&
+      !report.error &&
+      (report.progress == null || finite(report.progress) >= 100)
+    );
+  }
+
+  function releaseRawAssets(reason = "world-ready", currentGame = game()) {
+    const store = window.__APEX_ASSETS__;
+    if (!(store instanceof Map) || !rawAssetsAreSafeToRelease(currentGame)) return { released: [], bytes: 0, reason };
+    const before = assetMemory();
+    if (!runtime.rawAssetBytesBefore) runtime.rawAssetBytesBefore = before.bytes;
+    const released = [];
+    let bytes = 0;
+    for (const [id, value] of [...store]) {
+      if (!(value instanceof Uint8Array)) continue;
+      bytes += value.byteLength;
+      released.push(id);
+      store.delete(id);
+    }
+    runtime.releaseCalls += 1;
+    runtime.rawAssetBytesReleased += bytes;
+    runtime.rawAssetIdsReleased = [...new Set([...runtime.rawAssetIdsReleased, ...released])];
+    return { released, bytes, reason };
+  }
+
+  function flushRenderLists(target = world()) {
+    const renderer = target?.renderer;
+    if (!renderer) return false;
+    try {
+      renderer.renderLists?.dispose?.();
+      renderer.info?.reset?.();
+      runtime.renderListFlushes += 1;
+      return true;
+    } catch (error) {
+      runtime.lastError = String(error?.message || error);
+      return false;
+    }
+  }
+
+  function cacheForVehicle(vehicle) {
+    const root = vehicle?.mesh || vehicle?.visual?.group;
+    if (!root?.traverse) return null;
+    let cache = VISUALS.get(vehicle);
+    if (cache?.root === root) return cache;
+    const essential = [];
+    root.traverse((object) => {
+      if (!object?.isMesh) return;
+      const name = String(object.name || object.userData?.apexNodeName || "");
+      if (ESSENTIAL_CAR.test(name)) essential.push(object);
+    });
+    cache = { root, essential };
+    VISUALS.set(vehicle, cache);
+    return cache;
+  }
+
+  function restoreVisiblePath(object, stop) {
+    let restored = 0;
+    let current = object;
+    while (current) {
+      if (current.visible === false) {
+        current.visible = true;
+        restored += 1;
+      }
+      if (current === stop) break;
+      current = current.parent;
+    }
+    return restored;
+  }
+
+  function ensureVisualIntegrity(currentGame = game()) {
+    const targetWorld = currentGame?.world;
+    if (!targetWorld) return 0;
+    let restored = 0;
+    runtime.visualChecks += 1;
+    restored += restoreVisiblePath(targetWorld.scene, targetWorld.scene);
+    const circuitRoot = targetWorld.circuit?.group;
+    if (circuitRoot) restored += restoreVisiblePath(circuitRoot, targetWorld.scene);
+    for (const vehicle of [currentGame.player, ...(currentGame.aiVehicles || [])].filter(Boolean)) {
+      const cache = cacheForVehicle(vehicle);
+      if (!cache) continue;
+      restored += restoreVisiblePath(cache.root, cache.root);
+      for (const object of cache.essential) restored += restoreVisiblePath(object, cache.root);
+    }
+    runtime.visualRestores += restored;
+    return restored;
+  }
+
+  function resetFrameClock(currentGame = game()) {
+    if (!currentGame) return false;
+    currentGame.input?.clear?.();
+    currentGame.accumulator = 0;
+    if ("lastFrameTime" in currentGame) currentGame.lastFrameTime = performance.now();
+    runtime.focusResets += 1;
+    return true;
+  }
+
+  function showMessage(message, tone = "warning", duration = 2600) {
+    try { game()?.ui?.showMessage?.(message, tone, duration); } catch {}
+  }
+
+  function bindRendererLifecycle(targetWorld) {
+    if (!targetWorld?.renderer?.domElement || WORLDS.has(targetWorld)) return false;
+    WORLDS.add(targetWorld);
+    const canvas = targetWorld.renderer.domElement;
+    canvas.addEventListener?.("webglcontextlost", (event) => {
+      event.preventDefault?.();
+      runtime.contextLost += 1;
+      const currentGame = game();
+      currentGame?.input?.clear?.();
+      currentGame && (currentGame.accumulator = 0);
+      if (currentGame?.state === "race" && currentGame.race && typeof currentGame.togglePause === "function") {
+        currentGame.togglePause(true);
+      }
+      showMessage("MOTEUR GRAPHIQUE SUSPENDU · RESTAURATION EN COURS", "danger", 9000);
+    }, { passive: false });
+    canvas.addEventListener?.("webglcontextrestored", () => {
+      runtime.contextRestored += 1;
+      try {
+        targetWorld.renderer?.resetState?.();
+        targetWorld.resize?.();
+        targetWorld.setQuality?.(targetWorld.qualityMode || "auto");
+        flushRenderLists(targetWorld);
+        ensureVisualIntegrity(game());
+        window.__APEX_GRAPHICS_V49__?.scan?.(targetWorld, "context-restored-v52-3");
+        resetFrameClock(game());
+        showMessage("MOTEUR GRAPHIQUE RESTAURÉ · COURSE EN PAUSE", "success", 4200);
+      } catch (error) {
+        runtime.lastError = String(error?.message || error);
+      }
+    }, { passive: true });
+    if (typeof targetWorld.updateCamera === "function" && !targetWorld.updateCamera.apexV523Performance) {
+      const original = targetWorld.updateCamera;
+      let lastCheck = 0;
+      const wrapped = function apexV523PerformanceCamera(...args) {
+        const result = original.apply(this, args);
+        const now = performance.now();
+        if (now - lastCheck >= 250) {
+          lastCheck = now;
+          ensureVisualIntegrity(game());
+        }
+        return result;
+      };
+      Object.defineProperty(wrapped, "apexV523Performance", { value: true });
+      targetWorld.updateCamera = wrapped;
+    }
+    return true;
+  }
+
+  function recoverLaunch(error, currentGame = game()) {
+    runtime.lastError = String(error?.message || error || "Erreur inconnue");
+    runtime.launchRecoveries += 1;
+    currentGame?.input?.clear?.();
+    if (currentGame) currentGame.accumulator = 0;
+    document.getElementById("loading-screen")?.classList?.remove?.("is-visible");
+    try {
+      if (currentGame?.state === "race" && typeof currentGame.returnToMenu === "function") currentGame.returnToMenu();
+      else currentGame?.ui?.showMenu?.();
+    } catch {}
+    showMessage(`CHARGEMENT INTERROMPU · ${runtime.lastError}`, "danger", 5000);
+    return false;
+  }
+
+  function patchGame(currentGame) {
+    if (!currentGame || currentGame._apexV523PerformanceWrapped) return false;
+    runtime.game = currentGame;
+    const originalStart = typeof currentGame.startNewRace === "function" ? currentGame.startNewRace.bind(currentGame) : null;
+    const originalReturn = typeof currentGame.returnToMenu === "function" ? currentGame.returnToMenu.bind(currentGame) : null;
+    const originalMenuCar = typeof currentGame.createMenuCar === "function" ? currentGame.createMenuCar.bind(currentGame) : null;
+    if (originalStart) {
+      currentGame.startNewRace = function apexV523PerformanceStart(...args) {
+        if (runtime.startPromise) return runtime.startPromise;
+        const started = performance.now();
+        runtime.startPromise = Promise.resolve().then(() => originalStart(...args)).then((result) => {
+          runtime.lastLaunchMs = Math.max(0, Math.round(performance.now() - started));
+          bindRendererLifecycle(this.world);
+          flushRenderLists(this.world);
+          ensureVisualIntegrity(this);
+          releaseRawAssets("race-start", this);
+          return result;
+        }).catch((error) => {
+          recoverLaunch(error, this);
+          throw error;
+        }).finally(() => {
+          runtime.startPromise = null;
+        });
+        return runtime.startPromise;
+      };
+    }
+    if (originalReturn) {
+      currentGame.returnToMenu = function apexV523PerformanceReturn(...args) {
+        const finish = (result) => {
+          resetFrameClock(this);
+          flushRenderLists(this.world);
+          ensureVisualIntegrity(this);
+          releaseRawAssets("return-to-menu", this);
+          return result;
+        };
+        const result = originalReturn(...args);
+        return result && typeof result.then === "function" ? result.then(finish) : finish(result);
+      };
+    }
+    if (originalMenuCar) {
+      currentGame.createMenuCar = function apexV523PerformanceMenuCar(...args) {
+        const result = originalMenuCar(...args);
+        ensureVisualIntegrity(this);
+        return result;
+      };
+    }
+    currentGame._apexV523PerformanceWrapped = true;
+    bindRendererLifecycle(currentGame.world);
+    ensureVisualIntegrity(currentGame);
+    releaseRawAssets("install", currentGame);
+    return true;
+  }
+
+  function report() {
+    const currentGame = game();
+    const targetWorld = world(currentGame);
+    const assets = assetMemory();
+    const scanStats = window.__APEX_V52_3_GRAPHICS_SCAN_STATS__ || {};
+    const heap = performance.memory ? {
+      usedMb: Math.round(performance.memory.usedJSHeapSize / 1048576),
+      totalMb: Math.round(performance.memory.totalJSHeapSize / 1048576),
+      limitMb: Math.round(performance.memory.jsHeapSizeLimit / 1048576),
+    } : null;
+    return {
+      loaded: true,
+      installed: runtime.installed,
+      version: VERSION,
+      name: "APEX FORMULA V52.3 PERFORMANCE & RESILIENCE",
+      track: track(currentGame),
+      loading: {
+        adaptiveWeekendTimeoutMs: track(currentGame) === "zandvoort" ? 45000 : 10000,
+        zandvoortFirstLaunchProtected: true,
+        lastLaunchMs: runtime.lastLaunchMs,
+        duplicateStartsShared: true,
+        scanRequests: finite(scanStats.requests),
+        immediateScans: finite(scanStats.immediate),
+        deferredScans: finite(scanStats.deferred),
+        cancelledRedundantScans: finite(scanStats.cancelled),
+      },
+      memory: {
+        rawEntriesRemaining: assets.entries,
+        rawBytesRemaining: assets.bytes,
+        rawBytesBeforeRelease: runtime.rawAssetBytesBefore,
+        rawBytesReleased: runtime.rawAssetBytesReleased,
+        rawIdsReleased: [...runtime.rawAssetIdsReleased],
+        releaseCalls: runtime.releaseCalls,
+        renderListFlushes: runtime.renderListFlushes,
+        heap,
+      },
+      rendering: {
+        rendererReused: !!targetWorld?.renderer,
+        canvasReused: !!targetWorld?.renderer?.domElement,
+        visualChecks: runtime.visualChecks,
+        visualRestores: runtime.visualRestores,
+        carParentVisibilityGuard: true,
+        circuitRootVisibilityGuard: true,
+        contextLost: runtime.contextLost,
+        contextRestored: runtime.contextRestored,
+      },
+      lifecycle: {
+        focusClockResets: runtime.focusResets,
+        hiddenPauses: runtime.hiddenPauses,
+        launchRecoveries: runtime.launchRecoveries,
+      },
+      preservation: {
+        exactCarAsset: true,
+        exactCircuitAssets: true,
+        pbrMaterials: true,
+        qualityProfiles: true,
+        physics: true,
+        ai: true,
+        collisions: true,
+        pitStops: true,
+        weekend: true,
+      },
+      architecture: {
+        createsRenderer: false,
+        createsCanvas: false,
+        createsAnimationLoop: false,
+        externalRequests: false,
+      },
+      lastError: runtime.lastError || null,
+      elapsedMs: Math.round(performance.now() - runtime.installedAt),
+    };
+  }
+
+  function install() {
+    const currentGame = game();
+    if (!currentGame) return false;
+    patchGame(currentGame);
+    bindRendererLifecycle(currentGame.world);
+    runtime.installed = true;
+    return true;
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    const currentGame = game();
+    if (document.hidden) {
+      currentGame?.input?.clear?.();
+      if (currentGame) currentGame.accumulator = 0;
+      if (currentGame?.state === "race" && currentGame.race && typeof currentGame.togglePause === "function") {
+        currentGame.togglePause(true);
+        runtime.hiddenPauses += 1;
+      }
+    } else {
+      resetFrameClock(currentGame);
+      ensureVisualIntegrity(currentGame);
+    }
+  }, { passive: true });
+  window.addEventListener("focus", () => {
+    resetFrameClock(game());
+    ensureVisualIntegrity(game());
+  }, { passive: true });
+  window.addEventListener("pagehide", () => game()?.input?.clear?.(), { passive: true });
+
+  let attempts = 0;
+  const installer = window.setInterval(() => {
+    attempts += 1;
+    if (install() || attempts >= 225) window.clearInterval(installer);
+  }, 200);
+  install();
+
+  window.__APEX_V52_3_PERFORMANCE__ = Object.freeze({
+    loaded: true,
+    version: VERSION,
+    install,
+    patchGame,
+    report,
+    releaseRawAssets,
+    ensureVisualIntegrity,
+    flushRenderLists,
+    recoverLaunch,
+  });
+  window.__APEX_V52_3_PERFORMANCE_REPORT__ = report;
+})();
+</script>
 <script id="apex-v51-polish">
 /* APEX FORMULA V51 — five-circuit polish and resilient loading. */
 ((root)=>{
@@ -44250,6 +44778,1194 @@ apexV42Boot();
   root.__APEX_V51__=Object.freeze({loaded:true,version:51,tracks:[...TRACKS],refresh,report});
   root.__APEX_V51_REPORT__=report()
 })(window);
+</script>
+<script id="apex-v52-3-gameplay">
+/* APEX FORMULA V52.3 — racecraft, pit reliability and session integrity.
+   Additive supervisor over the proven V23/V34 physics, V24 pit flow and V47
+   weekend controller. It creates no renderer, vehicle, circuit or frame loop. */
+(() => {
+  "use strict";
+
+  const VERSION = "0.52.3";
+  const CHECKPOINT_KEY = "apex-formula-v52-3-session-checkpoint-v1";
+  const CHECKPOINT_SCHEMA = 1;
+  const PIT_DEBOUNCE_MS = 360;
+  const CHECKPOINT_INTERVAL_MS = 4000;
+  const TYRES = Object.freeze(["soft", "medium", "hard", "inter", "wet"]);
+
+  const runtime = {
+    installed: false,
+    game: null,
+    checkpoint: null,
+    lastCheckpointAt: 0,
+    lastPitRequestAt: -Infinity,
+    lastPitState: "idle",
+    lastLap: -1,
+    lastWeekendSignature: "",
+    recoveryNoticeShown: false,
+    lastError: "",
+    counters: {
+      gamesPatched: 0,
+      playersPatched: 0,
+      brakeSamples: 0,
+      brakeConflictsResolved: 0,
+      pitRequests: 0,
+      pitDebounces: 0,
+      pitRequestsBlocked: 0,
+      tyreSelectionsBlocked: 0,
+      serviceHardStops: 0,
+      finiteRecoveries: 0,
+      checkpointWrites: 0,
+      checkpointClears: 0,
+      completedLaps: 0,
+    },
+  };
+
+  const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+  const clamp = (value, minimum = 0, maximum = 1) => Math.max(minimum, Math.min(maximum, finite(value, minimum)));
+  const now = () => {
+    try { return finite(performance?.now?.(), Date.now()); }
+    catch { return Date.now(); }
+  };
+  const game = () => window.__APEX_FORMULA__ || null;
+  const weekendApi = () => window.__APEX_WEEKEND_V47__ || window.__APEX_V47_WEEKEND__ || null;
+
+  function weekendReport() {
+    try { return weekendApi()?.report?.() || null; }
+    catch (error) {
+      runtime.lastError = String(error?.message || error);
+      return null;
+    }
+  }
+
+  function weekendState() {
+    try { return weekendApi()?.getState?.() || null; }
+    catch (error) {
+      runtime.lastError = String(error?.message || error);
+      return null;
+    }
+  }
+
+  function playerEntrant(currentGame) {
+    return currentGame?.entrantByVehicle?.get?.(currentGame.player)
+      || (currentGame?.race?.entrants || []).find((entrant) => entrant?.id === "player")
+      || null;
+  }
+
+  function readCheckpoint() {
+    try {
+      const value = JSON.parse(localStorage.getItem(CHECKPOINT_KEY) || "null");
+      if (!value || value.schemaVersion !== CHECKPOINT_SCHEMA || typeof value.track !== "string") return null;
+      return value;
+    } catch (error) {
+      runtime.lastError = String(error?.message || error);
+      try { localStorage.removeItem(CHECKPOINT_KEY); } catch {}
+      return null;
+    }
+  }
+
+  function checkpointSnapshot(currentGame = runtime.game || game(), reason = "periodic") {
+    if (!currentGame?.player) return null;
+    const report = weekendReport();
+    const entrant = playerEntrant(currentGame);
+    const player = currentGame.player;
+    const pit = player.v24GetState?.() || player.__apexV24Pit || null;
+    const track = String(currentGame.world?.circuit?.id || report?.track || "").toLowerCase();
+    if (!track) return null;
+    return {
+      schemaVersion: CHECKPOINT_SCHEMA,
+      applicationVersion: VERSION,
+      reason,
+      track,
+      savedAt: Date.now(),
+      weekend: report ? {
+        format: report.format || null,
+        stage: report.stage || null,
+        session: report.session || null,
+        nextSession: report.nextSession || null,
+        completedSessions: Array.isArray(report.completedSessions) ? [...report.completedSessions] : [],
+      } : null,
+      race: {
+        phase: String(currentGame.race?.phase || ""),
+        lap: Math.max(0, Math.round(finite(entrant?.completedLaps))),
+        totalLaps: Math.max(0, Math.round(finite(currentGame.race?.totalLaps))),
+      },
+      car: {
+        compound: String(player.tyreCompound || "medium"),
+        tyreWear: clamp(player.tyreWear),
+        damage: clamp(finite(player.damage) / 100) * 100,
+        pitRequested: !!player.pitStopRequested,
+        pitState: String(player.pitServiceState || "idle"),
+        pitStops: Math.max(0, Math.round(finite(player.pitStopCount))),
+        requiredStops: Math.max(0, Math.round(finite(pit?.requiredStops))),
+      },
+    };
+  }
+
+  function saveCheckpoint(reason = "periodic", force = false) {
+    const timestamp = now();
+    if (!force && timestamp - runtime.lastCheckpointAt < CHECKPOINT_INTERVAL_MS) return false;
+    const snapshot = checkpointSnapshot(runtime.game || game(), reason);
+    if (!snapshot) return false;
+    try {
+      localStorage.setItem(CHECKPOINT_KEY, JSON.stringify(snapshot));
+      runtime.checkpoint = snapshot;
+      runtime.lastCheckpointAt = timestamp;
+      runtime.counters.checkpointWrites += 1;
+      return true;
+    } catch (error) {
+      runtime.lastError = String(error?.message || error);
+      return false;
+    }
+  }
+
+  function clearCheckpoint(reason = "session-complete") {
+    try { localStorage.removeItem(CHECKPOINT_KEY); }
+    catch (error) { runtime.lastError = String(error?.message || error); }
+    runtime.checkpoint = null;
+    runtime.lastCheckpointAt = 0;
+    runtime.counters.checkpointClears += 1;
+    return reason;
+  }
+
+  function prepareControls(player, input = {}) {
+    if (!input || typeof input !== "object") return input;
+    const mode = String(player?.driveMode || runtime.game?.settings?.drivingMode || "sport").toLowerCase();
+    const service = ["servicing", "complete"].includes(String(player?.pitServiceState || "idle"));
+    if (mode === "pro" || service) return input;
+
+    const rawBrake = clamp(input.brake);
+    if (rawBrake <= 0) return input;
+    /* A mild progressive pedal curve adds initial bite without bypassing the
+       authoritative carbon-brake temperature, lock-up or wet-grip limits. */
+    const brake = clamp(1 - Math.pow(1 - rawBrake, 1.16));
+    let throttle = clamp(input.throttle);
+    if (brake > 0.16 && throttle > 0.02) {
+      const maximumThrottle = brake >= 0.72 ? 0 : clamp(1 - (brake - 0.16) * 1.55);
+      if (throttle > maximumThrottle) {
+        throttle = maximumThrottle;
+        runtime.counters.brakeConflictsResolved += 1;
+      }
+    }
+    runtime.counters.brakeSamples += 1;
+    return { ...input, brake, throttle };
+  }
+
+  function patchPlayer(player) {
+    if (!player || typeof player.update !== "function" || player._apexV523GameplayWrapped) return false;
+    const originalUpdate = player.update.bind(player);
+    player.update = function apexV523PlayerUpdate(delta, input = {}) {
+      return originalUpdate(delta, prepareControls(this, input));
+    };
+    player._apexV523GameplayWrapped = true;
+    runtime.counters.playersPatched += 1;
+    return true;
+  }
+
+  function enforceSessionIntegrity(currentGame) {
+    const player = currentGame?.player;
+    if (!player) return false;
+    const validPose = Number.isFinite(Number(player.position?.x))
+      && Number.isFinite(Number(player.position?.y))
+      && Number.isFinite(Number(player.position?.z))
+      && Number.isFinite(Number(player.heading))
+      && Number.isFinite(Number(player.speed));
+    if (!validPose) {
+      player.resetToSafe?.();
+      player.speed = 0;
+      player.yawRate = 0;
+      player.externalVelocity?.set?.(0, 0, 0);
+      runtime.counters.finiteRecoveries += 1;
+    }
+    if (player.pitServiceState === "servicing" && Math.abs(finite(player.speed)) > 0.001) {
+      player.speed = 0;
+      player.yawRate = 0;
+      player.externalVelocity?.set?.(0, 0, 0);
+      runtime.counters.serviceHardStops += 1;
+    }
+    return true;
+  }
+
+  function updateLapCheckpoint(currentGame) {
+    const completed = Math.max(0, Math.round(finite(playerEntrant(currentGame)?.completedLaps)));
+    if (runtime.lastLap < 0) runtime.lastLap = completed;
+    if (completed <= runtime.lastLap) return false;
+    runtime.lastLap = completed;
+    runtime.counters.completedLaps += 1;
+    return saveCheckpoint("completed-lap", true);
+  }
+
+  function updatePitCheckpoint(currentGame) {
+    const state = String(currentGame?.player?.pitServiceState || "idle");
+    if (state === runtime.lastPitState) return false;
+    runtime.lastPitState = state;
+    return saveCheckpoint(`pit-${state}`, true);
+  }
+
+  function updateWeekendCheckpoint(currentGame) {
+    const report = weekendReport();
+    if (!report) return false;
+    const signature = `${report.track || ""}:${report.stage || ""}:${report.session || ""}:${report.nextSession || ""}`;
+    if (signature === runtime.lastWeekendSignature) return false;
+    const previous = runtime.lastWeekendSignature;
+    runtime.lastWeekendSignature = signature;
+    if (report.stage === "active") return saveCheckpoint("weekend-session-active", true);
+    if (report.stage === "complete") {
+      clearCheckpoint("weekend-complete");
+      return true;
+    }
+    if (previous.includes(":active:") && report.stage === "hub") {
+      const interrupted = weekendState()?.interruptedSessionId;
+      if (interrupted) return saveCheckpoint("session-interrupted", true);
+      clearCheckpoint("session-complete");
+      return true;
+    }
+    return false;
+  }
+
+  function showRecoveryNotice(currentGame) {
+    if (runtime.recoveryNoticeShown || !runtime.checkpoint) return false;
+    const state = weekendState();
+    const report = weekendReport();
+    if (!state?.interruptedSessionId || report?.stage !== "hub") return false;
+    runtime.recoveryNoticeShown = true;
+    currentGame?.ui?.showMessage?.(
+      `SESSION ${String(state.interruptedSessionId).toUpperCase()} RÉCUPÉRÉE · RELANCE-LA DEPUIS LE HUB`,
+      "info",
+      2600,
+    );
+    return true;
+  }
+
+  function patchGame(currentGame) {
+    if (!currentGame || currentGame._apexV523GameplayWrapped) return false;
+    runtime.game = currentGame;
+    const originalStart = typeof currentGame.startNewRace === "function" ? currentGame.startNewRace.bind(currentGame) : null;
+    const originalFixed = typeof currentGame.fixedUpdate === "function" ? currentGame.fixedUpdate.bind(currentGame) : null;
+    const originalFinish = typeof currentGame.finishRace === "function" ? currentGame.finishRace.bind(currentGame) : null;
+    const originalReturn = typeof currentGame.returnToMenu === "function" ? currentGame.returnToMenu.bind(currentGame) : null;
+    const originalPitRequest = typeof currentGame.requestPitStop === "function" ? currentGame.requestPitStop.bind(currentGame) : null;
+    const originalTyreSelection = typeof currentGame.selectTargetTyre === "function" ? currentGame.selectTargetTyre.bind(currentGame) : null;
+
+    if (originalStart) {
+      currentGame.startNewRace = function apexV523StartNewRace(...args) {
+        return Promise.resolve(originalStart(...args)).then((result) => {
+          runtime.game = this;
+          runtime.lastLap = Math.max(0, Math.round(finite(playerEntrant(this)?.completedLaps)));
+          runtime.lastPitState = String(this.player?.pitServiceState || "idle");
+          runtime.lastPitRequestAt = -Infinity;
+          patchPlayer(this.player);
+          enforceSessionIntegrity(this);
+          updateWeekendCheckpoint(this);
+          saveCheckpoint("race-launch", true);
+          return result;
+        });
+      };
+    }
+
+    if (originalFixed) {
+      currentGame.fixedUpdate = function apexV523FixedUpdate(delta) {
+        patchPlayer(this.player);
+        const result = originalFixed(delta);
+        patchPlayer(this.player);
+        enforceSessionIntegrity(this);
+        updateLapCheckpoint(this);
+        updatePitCheckpoint(this);
+        updateWeekendCheckpoint(this);
+        saveCheckpoint("periodic", false);
+        showRecoveryNotice(this);
+        return result;
+      };
+    }
+
+    if (originalPitRequest) {
+      currentGame.requestPitStop = function apexV523RequestPitStop(...args) {
+        const state = String(this.player?.pitServiceState || "idle");
+        if (["servicing", "complete"].includes(state)) {
+          runtime.counters.pitRequestsBlocked += 1;
+          this.ui?.showMessage?.("ARRÊT VERROUILLÉ · SERVICE EN COURS", "warning", 1200);
+          return false;
+        }
+        const timestamp = now();
+        if (timestamp - runtime.lastPitRequestAt < PIT_DEBOUNCE_MS) {
+          runtime.counters.pitDebounces += 1;
+          return !!this.player?.pitStopRequested;
+        }
+        runtime.lastPitRequestAt = timestamp;
+        const result = originalPitRequest(...args);
+        runtime.counters.pitRequests += 1;
+        saveCheckpoint("pit-request", true);
+        return result;
+      };
+    }
+
+    if (originalTyreSelection) {
+      currentGame.selectTargetTyre = function apexV523SelectTargetTyre(compound, ...args) {
+        const safe = String(compound || "").toLowerCase();
+        const state = String(this.player?.pitServiceState || "idle");
+        if (!TYRES.includes(safe) || ["servicing", "complete"].includes(state)) {
+          runtime.counters.tyreSelectionsBlocked += 1;
+          if (["servicing", "complete"].includes(state)) {
+            this.ui?.showMessage?.("PNEUS VERROUILLÉS · SERVICE EN COURS", "warning", 1200);
+          }
+          return false;
+        }
+        const result = originalTyreSelection(compound, ...args);
+        saveCheckpoint("tyre-selection", true);
+        return result;
+      };
+    }
+
+    if (originalFinish) {
+      currentGame.finishRace = function apexV523FinishRace(...args) {
+        const result = originalFinish(...args);
+        updateWeekendCheckpoint(this);
+        if (weekendReport()?.stage !== "active") clearCheckpoint("race-finished");
+        return result;
+      };
+    }
+
+    if (originalReturn) {
+      currentGame.returnToMenu = function apexV523ReturnToMenu(...args) {
+        saveCheckpoint("return-to-menu", true);
+        const result = originalReturn(...args);
+        updateWeekendCheckpoint(this);
+        return result;
+      };
+    }
+
+    currentGame._apexV523GameplayWrapped = true;
+    runtime.counters.gamesPatched += 1;
+    patchPlayer(currentGame.player);
+    enforceSessionIntegrity(currentGame);
+    return true;
+  }
+
+  function report() {
+    const currentGame = runtime.game || game();
+    const braking = currentGame?.player?.getStrategyTelemetry?.()?.brakingEstimate || null;
+    return {
+      loaded: true,
+      version: VERSION,
+      installed: runtime.installed,
+      track: currentGame?.world?.circuit?.id || weekendReport()?.track || null,
+      systems: {
+        progressiveBrakePedal: true,
+        throttleBrakeConflictArbitration: "assisted/sport only",
+        proModeUnmodified: true,
+        v23PhysicsPreserved: true,
+        v34BodyFittedCollisionPreserved: true,
+        v24PitFlowPreserved: true,
+        pitRequestDebounceMs: PIT_DEBOUNCE_MS,
+        pitServiceHardStop: true,
+        tyreSelectionServiceLock: true,
+        weekendSessionJournal: true,
+        interruptedSessionRecovery: true,
+      },
+      braking,
+      checkpoint: runtime.checkpoint ? {
+        track: runtime.checkpoint.track,
+        reason: runtime.checkpoint.reason,
+        session: runtime.checkpoint.weekend?.session || null,
+        savedAt: runtime.checkpoint.savedAt,
+      } : null,
+      counters: { ...runtime.counters },
+      architecture: {
+        createsRenderer: false,
+        createsCanvas: false,
+        createsVehicle: false,
+        createsCircuit: false,
+        createsAnimationLoop: false,
+        externalRequests: false,
+      },
+      lastError: runtime.lastError || null,
+    };
+  }
+
+  function install() {
+    if (runtime.installed) return true;
+    runtime.checkpoint = readCheckpoint();
+    const currentGame = game();
+    if (currentGame) patchGame(currentGame);
+    const timer = setInterval(() => {
+      const candidate = game();
+      if (candidate) {
+        runtime.game = candidate;
+        patchGame(candidate);
+        showRecoveryNotice(candidate);
+        if (candidate._apexV523GameplayWrapped) clearInterval(timer);
+      }
+    }, 120);
+    setTimeout(() => clearInterval(timer), 30000);
+    window.addEventListener?.("beforeunload", () => saveCheckpoint("before-unload", true), { passive: true });
+    window.__APEX_BUILD__ = "2026-08-03-v52.3-gameplay";
+    runtime.installed = true;
+    return true;
+  }
+
+  const api = Object.freeze({
+    loaded: true,
+    version: VERSION,
+    install,
+    saveCheckpoint,
+    clearCheckpoint,
+    getCheckpoint: () => runtime.checkpoint ? JSON.parse(JSON.stringify(runtime.checkpoint)) : null,
+    report,
+  });
+  window.__APEX_GAMEPLAY_V52_3__ = api;
+  window.__APEX_V52_3_GAMEPLAY_REPORT__ = report;
+  install();
+})();
+</script>
+<script id="apex-v52-3-ui">
+/* APEX FORMULA V52.3 — resilient menu, garage and local preferences.
+   Additive runtime: it reuses the V52 menu, V20 garage, V34 accessibility,
+   V50 snapshots and the canonical input/gamepad poll. It creates no canvas,
+   renderer, animation loop, vehicle, circuit, network request or audio graph. */
+(() => {
+  "use strict";
+
+  const VERSION = "0.52.3";
+  const STORE_KEY = "apex-formula-v52-3-ui-v1";
+  const BACKUP_KEY = `${STORE_KEY}-backup`;
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
+  const LIVERIES = Object.freeze(["crimson", "azure", "volt", "violet"]);
+  const GROUP_SELECTOR = ".v52-track-list,.v52-preset-grid,.v52-viewbar,.v52-nav";
+  const FOCUSABLE_SELECTOR = "button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[href],[tabindex]:not([tabindex='-1'])";
+  const state = {
+    installed: false,
+    bound: false,
+    restored: false,
+    store: null,
+    observer: null,
+    controllerConnected: false,
+    controllerName: "",
+    controllerButtons: [],
+    controllerDirection: "",
+    returnFocus: null,
+    garageOpen: false,
+    mapOpen: false,
+    recoveryNoticeShown: false,
+    lastError: "",
+    errors: [],
+    counters: {
+      loads: 0,
+      saves: 0,
+      backupRecoveries: 0,
+      storageFailures: 0,
+      garageRetries: 0,
+      focusRestores: 0,
+      gamepadActions: 0,
+      keyboardActions: 0,
+      snapshots: 0,
+    },
+  };
+
+  const byId = (id) => document.getElementById(id);
+  const query = (selector, parent = document) => parent?.querySelector?.(selector) || null;
+  const queryAll = (selector, parent = document) => [...(parent?.querySelectorAll?.(selector) || [])];
+  const connected = (node) => !!node && (node.isConnected !== false) && typeof node.focus === "function";
+  const editable = (node) => !!node?.closest?.("input,select,textarea,[contenteditable]:not([contenteditable='false'])");
+
+  function rememberError(error, phase = "interface") {
+    const message = String(error?.message || error || "Erreur inconnue");
+    state.lastError = `${phase} : ${message}`;
+    state.errors.push({ phase, message, at: Date.now() });
+    state.errors = state.errors.slice(-10);
+    return message;
+  }
+
+  function hash(text) {
+    let value = 2166136261;
+    for (let index = 0; index < text.length; index += 1) {
+      value ^= text.charCodeAt(index);
+      value = Math.imul(value, 16777619);
+    }
+    return (value >>> 0).toString(16).padStart(8, "0");
+  }
+
+  function defaultStore() {
+    return {
+      schemaVersion: 1,
+      selectedTrack: null,
+      builtInLivery: null,
+      lastView: "home",
+      recentActions: [],
+      updatedAt: Date.now(),
+    };
+  }
+
+  function normalizeStore(candidate) {
+    const fallback = defaultStore();
+    const value = candidate && typeof candidate === "object" && !Array.isArray(candidate) ? candidate : {};
+    return {
+      schemaVersion: 1,
+      selectedTrack: TRACKS.includes(value.selectedTrack) ? value.selectedTrack : null,
+      builtInLivery: LIVERIES.includes(value.builtInLivery) ? value.builtInLivery : null,
+      lastView: ["home", "grand-prix", "garage"].includes(value.lastView) ? value.lastView : fallback.lastView,
+      recentActions: Array.isArray(value.recentActions)
+        ? value.recentActions.filter((entry) => typeof entry === "string").slice(-8)
+        : [],
+      updatedAt: Number.isFinite(Number(value.updatedAt)) ? Number(value.updatedAt) : fallback.updatedAt,
+    };
+  }
+
+  function encodeStore(store) {
+    const payload = JSON.stringify(normalizeStore(store));
+    return JSON.stringify({ schemaVersion: 1, payload, checksum: hash(payload) });
+  }
+
+  function decodeStore(raw) {
+    if (!raw) return null;
+    const envelope = JSON.parse(raw);
+    if (envelope?.schemaVersion !== 1 || typeof envelope.payload !== "string") {
+      throw Error("Format de préférences incompatible.");
+    }
+    if (envelope.checksum !== hash(envelope.payload)) throw Error("Contrôle d'intégrité des préférences invalide.");
+    return normalizeStore(JSON.parse(envelope.payload));
+  }
+
+  function storage() {
+    try { return window.localStorage || null; } catch (error) {
+      rememberError(error, "stockage-indisponible");
+      return null;
+    }
+  }
+
+  function loadStore() {
+    const local = storage();
+    state.counters.loads += 1;
+    if (!local) return (state.store = defaultStore());
+    const recoverBackup = () => {
+      const recovered = decodeStore(local.getItem(BACKUP_KEY));
+      if (!recovered) return null;
+      state.store = recovered;
+      local.setItem(STORE_KEY, encodeStore(recovered));
+      state.counters.backupRecoveries += 1;
+      return state.store;
+    };
+    try {
+      const primary = decodeStore(local.getItem(STORE_KEY));
+      if (primary) {
+        state.store = primary;
+        return state.store;
+      }
+      state.store = recoverBackup() || defaultStore();
+      return state.store;
+    } catch (primaryError) {
+      rememberError(primaryError, "préférences-principales");
+      try {
+        const recovered = recoverBackup();
+        if (!recovered) throw Error("Aucune sauvegarde de secours disponible.");
+        return recovered;
+      } catch (backupError) {
+        rememberError(backupError, "préférences-secours");
+        state.store = defaultStore();
+        state.counters.storageFailures += 1;
+        return state.store;
+      }
+    }
+  }
+
+  function appendRecent(action) {
+    if (!state.store) loadStore();
+    const value = String(action || "").trim();
+    if (!value) return;
+    state.store.recentActions = [...state.store.recentActions.filter((entry) => entry !== value), value].slice(-8);
+  }
+
+  function selectedTrack() {
+    const report = window.__APEX_MENU_GARAGE_V52__?.report?.();
+    const id = String(report?.selectedTrack || query("#circuit-options .selected")?.dataset?.value || "").toLowerCase();
+    return TRACKS.includes(id) ? id : null;
+  }
+
+  function selectedBuiltInLivery() {
+    const id = String(query("#livery-options [data-value].selected")?.dataset?.value || "").toLowerCase();
+    return LIVERIES.includes(id) ? id : null;
+  }
+
+  function visibleView() {
+    if (byId("garage-screen")?.classList?.contains("is-visible")) return "garage";
+    if (byId("v30-map-page")?.classList?.contains("is-visible")) return "grand-prix";
+    return "home";
+  }
+
+  function saveStore(reason = "interface") {
+    if (!state.store) loadStore();
+    const track = selectedTrack();
+    const livery = selectedBuiltInLivery();
+    if (track) state.store.selectedTrack = track;
+    if (livery) state.store.builtInLivery = livery;
+    state.store.lastView = visibleView();
+    state.store.updatedAt = Date.now();
+    appendRecent(reason);
+    const local = storage();
+    if (!local) return false;
+    try {
+      const previous = local.getItem(STORE_KEY);
+      if (previous) {
+        try {
+          decodeStore(previous);
+          local.setItem(BACKUP_KEY, previous);
+        } catch (_invalidPrevious) {
+          // Never replace a healthy backup with an already corrupted primary.
+        }
+      }
+      const encoded = encodeStore(state.store);
+      local.setItem(STORE_KEY, encoded);
+      decodeStore(local.getItem(STORE_KEY));
+      state.counters.saves += 1;
+      return true;
+    } catch (error) {
+      state.counters.storageFailures += 1;
+      rememberError(error, "préférences-écriture");
+      return false;
+    }
+  }
+
+  function saveEverything(reason = "interface") {
+    const saved = saveStore(reason);
+    try {
+      if (typeof window.__APEX_V50__?.saveSnapshot === "function") {
+        window.__APEX_V50__.saveSnapshot(`v52.3-${reason}`);
+        state.counters.snapshots += 1;
+      }
+    } catch (error) {
+      rememberError(error, "instantané-course");
+    }
+    return saved;
+  }
+
+  function announce(message, assertive = false) {
+    const text = String(message || "").trim();
+    if (!text) return false;
+    const existing = byId("v34-a11y-live");
+    let region = existing || byId("apex-v52-3-live");
+    if (!region) {
+      region = document.createElement("span");
+      region.id = "apex-v52-3-live";
+      region.className = "v52-3-sr-only";
+      region.setAttribute("role", "status");
+      (byId("game-root") || document.body)?.append?.(region);
+    }
+    region.setAttribute("aria-live", assertive ? "assertive" : "polite");
+    region.setAttribute("aria-atomic", "true");
+    region.textContent = text;
+    return true;
+  }
+
+  function showNotice(message, tone = "info", duration = 3200) {
+    let notice = byId("apex-v52-3-notice");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "apex-v52-3-notice";
+      notice.setAttribute("role", "status");
+      notice.setAttribute("aria-live", "polite");
+      (byId("game-root") || document.body)?.append?.(notice);
+    }
+    notice.dataset.tone = tone;
+    notice.textContent = String(message || "");
+    notice.classList.add("is-visible");
+    window.clearTimeout(notice.__apexV523Timer);
+    notice.__apexV523Timer = window.setTimeout(() => notice.classList.remove("is-visible"), duration);
+    announce(message, tone === "error");
+    return true;
+  }
+
+  function installStyles() {
+    if (byId("apex-v52-3-ui-style")) return true;
+    const style = document.createElement("style");
+    style.id = "apex-v52-3-ui-style";
+    style.textContent = `
+      .v52-3-sr-only{position:fixed!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+      #v52-3-controller-status{display:flex;align-items:center;gap:7px;min-width:74px;height:34px;padding:0 10px;border:1px solid rgba(151,219,245,.17);background:rgba(255,255,255,.025);color:#718995;font:800 7px/1 Inter,Arial,sans-serif;letter-spacing:.09em;white-space:nowrap}
+      #v52-3-controller-status::before{content:"";width:6px;height:6px;border-radius:50%;background:#536671;box-shadow:0 0 0 transparent}
+      #v52-3-controller-status[data-connected="true"]{color:#b9eed7;border-color:rgba(66,239,160,.28)}
+      #v52-3-controller-status[data-connected="true"]::before{background:#42efa0;box-shadow:0 0 10px rgba(66,239,160,.72)}
+      #v52-3-garage-retry{min-height:32px;margin-top:5px;padding:0 11px;border:1px solid rgba(255,95,112,.48);background:rgba(255,56,78,.08);color:#ffc0c8;cursor:pointer;font:850 7px/1 Inter,Arial,sans-serif;letter-spacing:.1em}
+      #apex-v52-3-notice{position:fixed;z-index:10120;left:50%;bottom:max(22px,env(safe-area-inset-bottom));max-width:min(620px,calc(100vw - 28px));padding:12px 16px;transform:translate(-50%,18px);opacity:0;pointer-events:none;border:1px solid rgba(41,220,255,.32);background:rgba(4,13,21,.96);color:#dff8ff;box-shadow:0 18px 50px rgba(0,0,0,.48);font:800 9px/1.4 Inter,Arial,sans-serif;letter-spacing:.07em;transition:opacity .16s,transform .16s}
+      #apex-v52-3-notice.is-visible{opacity:1;transform:translate(-50%,0)}
+      #apex-v52-3-notice[data-tone="success"]{border-color:rgba(66,239,160,.48);color:#c8f8df}
+      #apex-v52-3-notice[data-tone="error"]{border-color:rgba(255,82,109,.58);color:#ffc1ca}
+      #garage-screen.v52-garage[aria-modal="true"]{isolation:isolate}
+      html.apex-v34-high-contrast #v52-3-controller-status{border-color:rgba(255,255,255,.72);color:#fff}
+      @media(max-width:900px){#v52-3-controller-status{display:none}}
+      @media(prefers-reduced-motion:reduce){#apex-v52-3-notice{transition:none}}
+    `;
+    document.head?.append?.(style);
+    return true;
+  }
+
+  function ensureControllerStatus() {
+    let status = byId("v52-3-controller-status");
+    if (!status) {
+      const parent = byId("v30-top-actions");
+      if (!parent) return null;
+      status = document.createElement("span");
+      status.id = "v52-3-controller-status";
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      parent.prepend?.(status);
+    }
+    const connectedValue = state.controllerConnected ? "true" : "false";
+    const text = state.controllerConnected ? "MANETTE PRÊTE" : "CLAVIER PRÊT";
+    const title = state.controllerConnected ? state.controllerName || "Manette connectée" : "Aucune manette détectée";
+    if (status.dataset.connected !== connectedValue) status.dataset.connected = connectedValue;
+    if (status.textContent !== text) status.textContent = text;
+    if (status.title !== title) status.title = title;
+    return status;
+  }
+
+  function ensureControlHints() {
+    const list = query(".v34-shortcuts");
+    if (list && !query("[data-v52-3-control='gamepad']", list)) {
+      const row = document.createElement("li");
+      row.dataset.v52_3Control = "gamepad";
+      row.setAttribute("data-v52-3-control", "gamepad");
+      row.innerHTML = "<kbd>🎮</kbd><span>Croix / stick : naviguer · A : valider · B : retour</span>";
+      list.append(row);
+    }
+    const grid = query("#controls-modal .controls-grid");
+    if (grid && !query("[data-v52-3-control='menus']", grid)) {
+      const row = document.createElement("div");
+      row.setAttribute("data-v52-3-control", "menus");
+      row.innerHTML = "<kbd>↑↓←→</kbd><span>Naviguer dans les menus · Entrée pour valider · Échap pour revenir</span>";
+      grid.append(row);
+    }
+  }
+
+  function ensureSemantics() {
+    byId("garage-button")?.setAttribute?.("aria-haspopup", "dialog");
+    byId("garage-button")?.setAttribute?.("aria-keyshortcuts", "G");
+    byId("v30-open-grand-prix")?.setAttribute?.("aria-haspopup", "true");
+    const garage = byId("garage-screen");
+    if (garage) {
+      garage.setAttribute("role", "dialog");
+      garage.setAttribute("aria-modal", "true");
+      garage.setAttribute("aria-label", "Garage 3D et personnalisation de la monoplace");
+    }
+    const map = byId("v30-map-page");
+    if (map) {
+      map.setAttribute("role", "region");
+      map.setAttribute("aria-label", "Carte des Grands Prix");
+    }
+    queryAll("[data-v52-view]").forEach((button) => button.setAttribute("aria-pressed", button.classList.contains("is-active") ? "true" : "false"));
+    queryAll("[data-v52-livery]").forEach((button) => button.setAttribute("aria-pressed", button.classList.contains("is-selected") ? "true" : "false"));
+    ensureControlHints();
+    return true;
+  }
+
+  function normalizeRovingTabindex() {
+    for (const group of queryAll(GROUP_SELECTOR)) {
+      const buttons = queryAll("button:not([disabled])", group);
+      if (!buttons.length) continue;
+      const selected = buttons.find((button) => button.classList.contains("is-selected") || button.classList.contains("is-active") || button.getAttribute("aria-pressed") === "true") || buttons[0];
+      buttons.forEach((button) => { button.tabIndex = button === selected ? 0 : -1; });
+    }
+  }
+
+  function visibleFocusable(parent) {
+    return queryAll(FOCUSABLE_SELECTOR, parent).filter((node) => {
+      if (node.hidden || node.getAttribute?.("aria-hidden") === "true") return false;
+      const style = typeof window.getComputedStyle === "function" ? window.getComputedStyle(node) : null;
+      return !style || (style.display !== "none" && style.visibility !== "hidden");
+    });
+  }
+
+  function moveWithinGroup(event) {
+    const group = event.target?.closest?.(GROUP_SELECTOR);
+    if (!group || !["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return false;
+    const buttons = queryAll("button:not([disabled])", group);
+    if (!buttons.length) return false;
+    let index = Math.max(0, buttons.indexOf(event.target));
+    if (event.key === "Home") index = 0;
+    else if (event.key === "End") index = buttons.length - 1;
+    else index = (index + (["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 1) + buttons.length) % buttons.length;
+    const next = buttons[index];
+    event.preventDefault();
+    next.focus?.();
+    if (next.matches?.("[data-v52-track],[data-v52-livery],[data-v52-view]")) next.click?.();
+    state.counters.keyboardActions += 1;
+    return true;
+  }
+
+  function closeTopLayer() {
+    const comfort = byId("v34-ux-panel");
+    if (comfort?.classList?.contains("is-visible")) {
+      byId("v34-options-close")?.click?.();
+      return true;
+    }
+    if (byId("garage-screen")?.classList?.contains("is-visible")) {
+      if (typeof window.__APEX_GARAGE_V20__?.close === "function") window.__APEX_GARAGE_V20__.close();
+      else byId("v20-garage-close")?.click?.();
+      syncLayers();
+      return true;
+    }
+    if (byId("v30-map-page")?.classList?.contains("is-visible")) {
+      window.__APEX_UI_V30__?.closeMap?.();
+      syncLayers();
+      return true;
+    }
+    return false;
+  }
+
+  function handleKeyboard(event) {
+    if (moveWithinGroup(event)) return;
+    if (event.key === "Escape" && !editable(event.target) && closeTopLayer()) {
+      event.preventDefault();
+      event.stopPropagation();
+      state.counters.keyboardActions += 1;
+      return;
+    }
+    const garage = byId("garage-screen");
+    if (event.key !== "Tab" || !garage?.classList?.contains("is-visible")) return;
+    const focusable = visibleFocusable(garage);
+    if (!focusable.length) {
+      event.preventDefault();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable.at(-1);
+    if (!garage.contains?.(document.activeElement)) {
+      event.preventDefault();
+      first.focus?.();
+    } else if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus?.();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus?.();
+    }
+  }
+
+  function contextTargets() {
+    const comfort = byId("v34-ux-panel");
+    if (comfort?.classList?.contains("is-visible")) return visibleFocusable(comfort);
+    const garage = byId("garage-screen");
+    if (garage?.classList?.contains("is-visible")) return visibleFocusable(garage);
+    const map = byId("v30-map-page");
+    if (map?.classList?.contains("is-visible")) return visibleFocusable(map);
+    const menu = byId("v30-home-page");
+    return menu ? visibleFocusable(menu) : [];
+  }
+
+  function moveGamepadFocus(direction) {
+    const targets = contextTargets();
+    if (!targets.length) return false;
+    const current = targets.indexOf(document.activeElement);
+    const backward = direction === "left" || direction === "up";
+    const nextIndex = current < 0 ? 0 : (current + (backward ? -1 : 1) + targets.length) % targets.length;
+    targets[nextIndex]?.focus?.();
+    state.counters.gamepadActions += 1;
+    return true;
+  }
+
+  function updateController(pad) {
+    const isConnected = !!pad;
+    const name = String(pad?.id || "").trim().slice(0, 80);
+    const changed = state.controllerConnected !== isConnected || state.controllerName !== name;
+    state.controllerConnected = isConnected;
+    state.controllerName = name;
+    if (!isConnected) {
+      state.controllerButtons = [];
+      state.controllerDirection = "";
+    }
+    if (changed || !byId("v52-3-controller-status")) ensureControllerStatus();
+    if (changed) announce(isConnected ? "Manette connectée. Navigation des menus disponible." : "Manette déconnectée. Commandes clavier actives.");
+  }
+
+  function handleGamepadSample() {
+    const currentGame = window.__APEX_FORMULA__;
+    const pads = [...(window.navigator?.getGamepads?.() || [])];
+    const preferred = Number.isInteger(currentGame?.input?.gamepadIndex) ? pads[currentGame.input.gamepadIndex] : null;
+    const pad = preferred || pads.find(Boolean) || null;
+    updateController(pad);
+    if (!pad) return;
+    const overlayVisible = byId("garage-screen")?.classList?.contains("is-visible") || byId("v30-map-page")?.classList?.contains("is-visible") || byId("v34-ux-panel")?.classList?.contains("is-visible");
+    const menuVisible = byId("menu-screen")?.classList?.contains("is-visible");
+    if (!overlayVisible && (!menuVisible || currentGame?.state === "race")) return;
+
+    const buttons = [...(pad.buttons || [])].map((button) => !!button?.pressed);
+    const rising = (index) => buttons[index] === true && state.controllerButtons[index] !== true;
+    const axisX = Number(pad.axes?.[0]) || 0;
+    const axisY = Number(pad.axes?.[1]) || 0;
+    let direction = "";
+    if (buttons[14] || axisX < -0.65) direction = "left";
+    else if (buttons[15] || axisX > 0.65) direction = "right";
+    else if (buttons[12] || axisY < -0.65) direction = "up";
+    else if (buttons[13] || axisY > 0.65) direction = "down";
+    if (direction && direction !== state.controllerDirection) moveGamepadFocus(direction);
+    state.controllerDirection = direction;
+
+    if (rising(0)) {
+      const targets = contextTargets();
+      const active = targets.includes(document.activeElement) ? document.activeElement : targets[0];
+      active?.focus?.();
+      active?.click?.();
+      state.counters.gamepadActions += 1;
+    }
+    if (rising(1) && closeTopLayer()) state.counters.gamepadActions += 1;
+    state.controllerButtons = buttons;
+  }
+
+  function patchCanonicalGamepad() {
+    const input = window.__APEX_FORMULA__?.input;
+    if (!input || typeof input.pollGamepad !== "function") return false;
+    if (input.__apexV523UiWrapped === true) return true;
+    const original = input.pollGamepad;
+    input.pollGamepad = function apexV523PollGamepad(...args) {
+      const result = original.apply(this, args);
+      try { handleGamepadSample(); } catch (error) { rememberError(error, "navigation-manette"); }
+      return result;
+    };
+    Object.defineProperty(input, "__apexV523UiWrapped", { value: true, configurable: false, enumerable: false });
+    return true;
+  }
+
+  function restoreFocus(fallbackId) {
+    const target = connected(state.returnFocus) ? state.returnFocus : byId(fallbackId);
+    window.setTimeout(() => {
+      if (!connected(target)) return;
+      target.focus();
+      state.counters.focusRestores += 1;
+    }, 0);
+  }
+
+  function ensureGarageRetry() {
+    const status = byId("v32-home-garage-status");
+    let retry = byId("v52-3-garage-retry");
+    const failed = status?.dataset?.tone === "error" || /INDISPONIBLE|ERREUR/i.test(status?.textContent || "");
+    if (!failed) {
+      retry?.remove?.();
+      return false;
+    }
+    if (!retry) {
+      retry = document.createElement("button");
+      retry.id = "v52-3-garage-retry";
+      retry.type = "button";
+      retry.textContent = "RÉESSAYER D'OUVRIR LE GARAGE";
+      retry.setAttribute("aria-label", "Réessayer la préparation du Garage 3D");
+      status?.parentElement?.append?.(retry);
+    }
+    return true;
+  }
+
+  async function retryGarage() {
+    state.counters.garageRetries += 1;
+    const retry = byId("v52-3-garage-retry");
+    if (retry) retry.disabled = true;
+    showNotice("Nouvelle préparation du Garage 3D…", "info", 2200);
+    try {
+      window.__APEX_MENU_GARAGE_V52__?.install?.();
+      const opened = await window.__APEX_MENU_GARAGE_V52__?.openGarage?.();
+      if (opened !== true) throw Error(window.__APEX_MENU_GARAGE_V52__?.report?.()?.lastError || "Le Garage 3D ne répond pas encore.");
+      showNotice("Garage 3D prêt.", "success", 2200);
+      ensureGarageRetry();
+      return true;
+    } catch (error) {
+      const message = rememberError(error, "garage-réessai");
+      showNotice(`Garage indisponible : ${message}`, "error", 5200);
+      return false;
+    } finally {
+      if (retry?.isConnected) retry.disabled = false;
+    }
+  }
+
+  function syncLayers() {
+    const garageOpen = byId("garage-screen")?.classList?.contains("is-visible") === true;
+    const mapOpen = byId("v30-map-page")?.classList?.contains("is-visible") === true;
+    if (garageOpen && !state.garageOpen) {
+      const close = byId("v20-garage-close") || query("button", byId("garage-screen"));
+      window.setTimeout(() => close?.focus?.(), 0);
+      announce("Garage 3D ouvert.");
+    } else if (!garageOpen && state.garageOpen) {
+      restoreFocus("garage-button");
+      saveEverything("garage-fermé");
+    }
+    if (mapOpen && !state.mapOpen) {
+      const focus = query("button.is-selected,[aria-pressed='true'],button", byId("v30-map-page"));
+      window.setTimeout(() => focus?.focus?.(), 0);
+      announce("Carte des Grands Prix ouverte.");
+    } else if (!mapOpen && state.mapOpen) {
+      restoreFocus("v30-open-grand-prix");
+      saveStore("carte-fermée");
+    }
+    state.garageOpen = garageOpen;
+    state.mapOpen = mapOpen;
+    ensureGarageRetry();
+    ensureSemantics();
+    normalizeRovingTabindex();
+  }
+
+  function restorePreferences() {
+    if (state.restored || !state.store || !window.__APEX_MENU_GARAGE_V52__?.report?.()?.installed) return false;
+    try {
+      if (TRACKS.includes(state.store.selectedTrack)) window.__APEX_MENU_GARAGE_V52__.selectTrack?.(state.store.selectedTrack);
+      const customSelected = query("#livery-options [data-value='custom'].selected") !== null;
+      if (!customSelected && LIVERIES.includes(state.store.builtInLivery)) {
+        window.__APEX_MENU_GARAGE_V52__.applyBuiltInLivery?.(state.store.builtInLivery);
+      }
+      state.restored = true;
+      if (state.counters.backupRecoveries > 0 && !state.recoveryNoticeShown) {
+        state.recoveryNoticeShown = true;
+        showNotice("Préférences locales restaurées depuis la sauvegarde de secours.", "success", 4200);
+      }
+      return true;
+    } catch (error) {
+      rememberError(error, "préférences-restauration");
+      return false;
+    }
+  }
+
+  function ensureUi() {
+    installStyles();
+    window.__APEX_MENU_GARAGE_V52__?.install?.();
+    const garageButton = byId("garage-button");
+    if (garageButton) {
+      garageButton.disabled = false;
+      garageButton.removeAttribute?.("disabled");
+    }
+    ensureControllerStatus();
+    ensureSemantics();
+    normalizeRovingTabindex();
+    ensureGarageRetry();
+    restorePreferences();
+    syncLayers();
+    return !!byId("v30-home-shell") && !!byId("garage-screen");
+  }
+
+  function bindEvents() {
+    if (state.bound) return true;
+    state.bound = true;
+    document.addEventListener("keydown", handleKeyboard, true);
+    document.addEventListener("click", (event) => {
+      const action = event.target?.closest?.("[data-v52-action],#garage-button,#v30-open-grand-prix");
+      if (action) state.returnFocus = action;
+      if (event.target?.closest?.("#v52-3-garage-retry")) {
+        event.preventDefault();
+        void retryGarage();
+        return;
+      }
+      const track = event.target?.closest?.("[data-v52-track]")?.dataset?.v52Track;
+      const livery = event.target?.closest?.("[data-v52-livery]")?.dataset?.v52Livery;
+      if (TRACKS.includes(track)) {
+        if (!state.store) loadStore();
+        state.store.selectedTrack = track;
+        window.setTimeout(() => saveStore(`circuit-${track}`), 0);
+      }
+      if (LIVERIES.includes(livery)) {
+        if (!state.store) loadStore();
+        state.store.builtInLivery = livery;
+        window.setTimeout(() => saveStore(`livrée-${livery}`), 0);
+      }
+      window.setTimeout(syncLayers, 0);
+    }, true);
+    window.addEventListener("apexcontrollerchange", () => window.setTimeout(handleGamepadSample, 0), { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) saveEverything("application-masquée");
+    }, { passive: true });
+    window.addEventListener("pagehide", () => saveEverything("fermeture-page"), { passive: true });
+    window.addEventListener("beforeunload", () => saveEverything("fermeture-application"), { passive: true });
+    return true;
+  }
+
+  function installObserver() {
+    if (state.observer || typeof MutationObserver !== "function") return false;
+    const targets = [byId("menu-screen"), byId("v30-home-page"), byId("v30-map-page"), byId("garage-screen")].filter(Boolean);
+    if (!targets.length) return false;
+    state.observer = new MutationObserver(() => syncLayers());
+    targets.forEach((target) => state.observer.observe(target, { attributes: true, attributeFilter: ["class", "aria-hidden"], childList: true }));
+    return true;
+  }
+
+  function install() {
+    if (!state.store) loadStore();
+    bindEvents();
+    ensureUi();
+    installObserver();
+    patchCanonicalGamepad();
+    state.installed = true;
+    document.documentElement.dataset.apexV523Ui = "ready";
+    return true;
+  }
+
+  function report() {
+    const v52 = window.__APEX_MENU_GARAGE_V52__?.report?.() || {};
+    return {
+      loaded: true,
+      version: VERSION,
+      installed: state.installed,
+      preferences: {
+        schemaVersion: state.store?.schemaVersion || 1,
+        selectedTrack: state.store?.selectedTrack || selectedTrack(),
+        builtInLivery: state.store?.builtInLivery || selectedBuiltInLivery(),
+        checksum: "FNV-1a",
+        rollingBackup: true,
+        restored: state.restored,
+      },
+      menu: {
+        canonicalV52Preserved: v52.loaded === true,
+        keyboardRovingNavigation: true,
+        controllerNavigation: true,
+        controllerConnected: state.controllerConnected,
+        controllerName: state.controllerName || null,
+        focusRestoration: true,
+        visibleControllerStatus: !!byId("v52-3-controller-status"),
+      },
+      garage: {
+        accessible: byId("garage-button")?.disabled === false,
+        dialogSemantics: byId("garage-screen")?.getAttribute?.("aria-modal") === "true",
+        focusTrap: true,
+        retryAction: !!byId("v52-3-garage-retry"),
+        canonicalRendererPreserved: v52.garage?.sharedRenderer !== false,
+      },
+      resilience: {
+        backupRecoveries: state.counters.backupRecoveries,
+        storageFailures: state.counters.storageFailures,
+        boundedErrors: state.errors.length <= 10,
+        visibilitySnapshots: true,
+        pageHideSnapshots: true,
+      },
+      architecture: {
+        createsRenderer: false,
+        createsCanvas: false,
+        createsAnimationLoop: false,
+        createsInputLoop: false,
+        reusesCanonicalGamepadPoll: true,
+        createsAudioContext: false,
+        externalRequests: false,
+        mutatesVehicles: false,
+        mutatesCircuits: false,
+      },
+      counters: { ...state.counters },
+      errors: state.errors.map((entry) => ({ ...entry })),
+      lastError: state.lastError || null,
+    };
+  }
+
+  const api = Object.freeze({
+    loaded: true,
+    version: VERSION,
+    install,
+    report,
+    retryGarage,
+    restorePreferences,
+    savePreferences: saveStore,
+    saveEverything,
+    closeTopLayer,
+  });
+  window.__APEX_V52_3_UI__ = api;
+  window.__APEX_V52_3_UI_REPORT__ = report;
+
+  install();
+  const bootTimer = window.setInterval(() => {
+    ensureUi();
+    const gamepadReady = patchCanonicalGamepad();
+    if (gamepadReady && window.__APEX_MENU_GARAGE_V52__?.report?.()?.installed) window.clearInterval(bootTimer);
+  }, 180);
+  window.setTimeout(() => window.clearInterval(bootTimer), 30000);
+})();
 </script>
 </body>
 </html>

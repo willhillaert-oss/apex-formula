@@ -14,26 +14,26 @@ L’identifiant doit toujours rester :
 com.apexformula.game
 ```
 
-Pour installer la V48 maintenant, suis
-[MISE_A_JOUR_V48_GITKRAKEN.md](MISE_A_JOUR_V48_GITKRAKEN.md).
+Pour installer la V52.3 maintenant, suis
+[MISE_A_JOUR_V52_3_GITKRAKEN.md](MISE_A_JOUR_V52_3_GITKRAKEN.md).
 
 ## Publier une future version
 
-Exemple : passer de `0.48.0` à `0.49.0`.
+Exemple : passer de `0.52.3` à `0.52.4`.
 
-1. Télécharge puis décompresse complètement le nouveau paquet V48.
+1. Télécharge puis décompresse complètement le nouveau paquet.
 2. Dans GitKraken, ouvre le dépôt local `APEX-FORMULA`.
 3. Dans l’Explorateur Windows, ouvre la racine de ce dépôt.
-4. Copie **le contenu** du dossier V48 dans cette racine.
+4. Copie **le contenu** du dossier de la nouvelle version dans cette racine.
 5. Accepte **Remplacer les fichiers dans la destination**.
 6. Vérifie que `package.json` est directement à la racine du dépôt.
 7. Dans GitKraken, clique sur **Stage all changes**.
-8. Écris le message `Mise à jour APEX FORMULA 0.48.0`.
+8. Écris par exemple `Mise à jour APEX FORMULA 0.52.4`.
 9. Clique sur **Commit changes**, puis sur **Push**.
 10. Sur github.com, ouvre le dépôt puis l’onglet **Actions**.
 11. Ouvre **Construire et publier APEX FORMULA**.
-12. Clique sur **Run workflow**, saisis `0.48.0` et confirme.
-13. Attends que l’action soit verte et que la Release `v0.48.0` apparaisse.
+12. Clique sur **Run workflow**, saisis le même numéro, par exemple `0.52.4`, et confirme.
+13. Attends que l’action soit verte et que la Release correspondante apparaisse.
 
 Au démarrage suivant, l’application installée peut alors détecter la nouvelle
 version. Le joueur choisit successivement :
@@ -66,7 +66,7 @@ publique à grande échelle.
 
 ## Nouvelle icône et cache Windows
 
-La V48 contient l’affiche 2026 dans l’exécutable, l’installateur et les
+L’application contient l’affiche 2026 dans l’exécutable, l’installateur et les
 raccourcis. Windows peut toutefois conserver quelques instants l’ancienne
 icône « A » dans son cache. Si cela arrive après la mise à jour :
 

@@ -32,11 +32,11 @@ if (-not (Test-Path -LiteralPath $FichierHtml -PathType Leaf)) {
 }
 
 if (-not $Version) {
-  $Version = Read-Host "Numero de la nouvelle version, par exemple 0.48.0"
+  $Version = Read-Host "Numero de la nouvelle version, par exemple 0.52.4"
 }
 $Version = $Version.Trim().TrimStart("v")
 if ($Version -notmatch '^\d+\.\d+\.\d+$') {
-  throw "La version doit avoir le format 0.48.0."
+  throw "La version doit avoir le format 0.52.4."
 }
 
 $packageAvant = Get-Content -LiteralPath $packagePath -Raw | ConvertFrom-Json
@@ -65,6 +65,9 @@ try {
 
   & npm run inject:patches
   if ($LASTEXITCODE -ne 0) { throw "Les modules de finition n'ont pas pu etre injectes." }
+
+  & npm run externalize:assets
+  if ($LASTEXITCODE -ne 0) { throw "Les ressources 3D n'ont pas pu etre preparees pour l'application." }
 
   & node "scripts/split-game.cjs"
   if ($LASTEXITCODE -ne 0) { throw "Le moteur n'a pas pu etre decoupe." }

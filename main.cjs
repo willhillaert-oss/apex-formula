@@ -21,6 +21,9 @@ let mainWindow = null;
 let recoveryDialogOpen = false;
 let unresponsiveTimer = null;
 let gameAssetManifest = null;
+let updateCheckPromise = null;
+let updateDownloadPromise = null;
+let lastUpdateCheckAt = 0;
 const gameAssetCache = new Map();
 const gameAssetInflight = new Map();
 let gameAssetCacheBytes = 0;
@@ -113,9 +116,10 @@ async function checkForUpdates({ silent = false } = {}) {
     sendUpdateState(state);
     return state;
   }
-  try {
-    return await autoUpdater.checkForUpdates();
-  } catch (error) {
+  if (updateCheckPromise) return updateCheckPromise;
+  if (silent && Date.now() - lastUpdateCheckAt < 60_000) return updateState;
+  lastUpdateCheckAt = Date.now();
+  updateCheckPromise = autoUpdater.checkForUpdates().catch((error) => {
     if (!silent) {
       sendUpdateState({
         state: "error",
@@ -124,7 +128,10 @@ async function checkForUpdates({ silent = false } = {}) {
       });
     }
     return null;
-  }
+  }).finally(() => {
+    updateCheckPromise = null;
+  });
+  return updateCheckPromise;
 }
 
 function isAllowedGameNavigation(url) {
@@ -411,8 +418,13 @@ ipcMain.handle("apex:check-update", () => checkForUpdates({ silent: false }));
 
 ipcMain.handle("apex:download-update", async () => {
   if (updateState.state !== "available") return updateState;
-  await autoUpdater.downloadUpdate();
-  return updateState;
+  if (updateDownloadPromise) return updateDownloadPromise;
+  updateDownloadPromise = autoUpdater.downloadUpdate()
+    .then(() => updateState)
+    .finally(() => {
+      updateDownloadPromise = null;
+    });
+  return updateDownloadPromise;
 });
 
 ipcMain.handle("apex:install-update", () => {

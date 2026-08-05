@@ -1,17 +1,17 @@
 {
   "name": "apex-formula",
-  "version": "0.52.2",
-  "description": "APEX FORMULA 2026 V52.2 — V52 originale, voiture intacte et chargement mémoire allégé",
+  "version": "0.52.3",
+  "description": "APEX FORMULA 2026 V52.3 — gameplay, week-end, interface et performances renforcés sans altérer les modèles V52",
   "main": "main.cjs",
   "author": "William",
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
     "prepare:game": "node scripts/assemble-game.cjs",
-    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs && node scripts/inject-v49.cjs && node scripts/inject-v49-graphics.cjs && node scripts/inject-v50.cjs && node scripts/inject-v51.cjs && node scripts/inject-v52.cjs",
+    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs && node scripts/inject-v49.cjs && node scripts/inject-v49-graphics.cjs && node scripts/inject-v50.cjs && node scripts/inject-v51.cjs && node scripts/inject-v52.cjs && node scripts/inject-v52-3-performance.cjs && node scripts/inject-v52-3-gameplay.cjs && node scripts/inject-v52-3-ui.cjs",
     "externalize:assets": "node scripts/externalize-assets.cjs",
     "sync:patches": "npm run prepare:game && npm run inject:patches && npm run externalize:assets && node scripts/split-game.cjs",
-    "start": "npm run prepare:game && electron .",
+    "start": "npm run sync:patches && electron .",
     "verify": "node scripts/verify-package.cjs",
     "test:v48": "node scripts/test-v48.cjs",
     "test:v49": "node scripts/test-v49.cjs",
@@ -20,13 +20,20 @@
     "test:v49:electron": "electron scripts/smoke-v49-electron.cjs",
     "test:v50": "node scripts/test-v50.cjs",
     "test:v50:electron": "electron scripts/smoke-v49-electron.cjs",
+    "test:zandvoort:electron": "electron scripts/smoke-v49-electron.cjs --track=zandvoort",
     "test:v51": "node scripts/test-v51.cjs",
+    "test:zandvoort-launch": "node scripts/test-zandvoort-launch.cjs",
+    "test:zandvoort-readiness": "node scripts/test-zandvoort-readiness.cjs",
     "test:v52": "node scripts/test-v52.cjs",
+    "test:v52.3:performance": "node scripts/test-v52-3-performance.cjs",
+    "test:v52.3:gameplay": "node scripts/test-v52-3-gameplay.cjs",
+    "test:v52.3:ui": "node scripts/test-v52-3-ui.cjs",
+    "test:v52.3:release": "node scripts/test-v52-3-release.cjs",
     "test:v52:assets": "node scripts/test-v52-original-assets.cjs",
     "test:package-runtime": "node scripts/audit-packaged-runtime.cjs",
     "configure:publish": "node scripts/configure-github-publish.cjs",
     "set-version": "node scripts/set-version.cjs",
-    "dist:win": "npm run prepare:game && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && npm run test:v52 && npm run test:v52:assets && npm run test:package-runtime && electron-builder --win nsis"
+    "dist:win": "npm run sync:patches && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && npm run test:zandvoort-launch && npm run test:zandvoort-readiness && npm run test:v52 && npm run test:v52.3:performance && npm run test:v52.3:gameplay && npm run test:v52.3:ui && npm run test:v52.3:release && npm run test:v52:assets && npm run test:package-runtime && electron-builder --win nsis"
   },
   "dependencies": {
     "electron-updater": "6.8.9"

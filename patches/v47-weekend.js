@@ -73,6 +73,7 @@
     rain: Object.freeze({ label: "PLUIE", wetness: 0.78, factor: 1.095 }),
   });
   const LOAD_TIMEOUT_MS = 10000;
+  const LOAD_TIMEOUT_ZANDVOORT_MS = 45000;
 
   const runtime = {
     installed: false,
@@ -91,6 +92,9 @@
     simulatedSessions: 0,
     weatherChanges: 0,
     tyreSetsUsed: 0,
+    prunedVehicles: 0,
+    protectedSharedResources: 0,
+    disposedVehicleResources: 0,
     preloadedSessionId: null,
     applyingLockedSetup: false,
     originals: {},
@@ -108,7 +112,11 @@
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-  function withTimeout(promise, message, milliseconds = LOAD_TIMEOUT_MS) {
+  function launchTimeoutForTrack(currentGame = runtime.game) {
+    return currentTrackId(currentGame) === "zandvoort" ? LOAD_TIMEOUT_ZANDVOORT_MS : LOAD_TIMEOUT_MS;
+  }
+
+  function withTimeout(promise, message, milliseconds = launchTimeoutForTrack()) {
     let timer = null;
     return Promise.race([
       Promise.resolve(promise),
@@ -564,21 +572,53 @@
     return all;
   }
 
-  function disposeVehicle(vehicle) {
+  function collectVehicleResources(vehicles) {
+    const resources = { geometries: new Set(), materials: new Set() };
+    for (const vehicle of vehicles) {
+      vehicle?.mesh?.traverse?.((object) => {
+        if (!object?.isMesh) return;
+        if (object.geometry) resources.geometries.add(object.geometry);
+        const materials = Array.isArray(object.material) ? object.material : [object.material];
+        for (const material of materials) if (material) resources.materials.add(material);
+      });
+    }
+    return resources;
+  }
+
+  function disposeVehicle(vehicle, protectedResources = collectVehicleResources([])) {
     const mesh = vehicle?.mesh;
     if (!mesh) return;
     mesh.parent?.remove?.(mesh);
     mesh.traverse?.((object) => {
       if (!object?.isMesh) return;
-      if (!object.geometry?.userData?.apexShared) object.geometry?.dispose?.();
+      const geometry = object.geometry;
+      if (geometry) {
+        const protectedGeometry = protectedResources.geometries.has(geometry) || geometry.userData?.apexShared;
+        if (protectedGeometry) runtime.protectedSharedResources += 1;
+        else {
+          geometry.dispose?.();
+          protectedResources.geometries.add(geometry);
+          runtime.disposedVehicleResources += 1;
+        }
+      }
       const materials = Array.isArray(object.material) ? object.material : [object.material];
-      for (const material of materials) material?.dispose?.();
+      for (const material of materials) {
+        if (!material) continue;
+        const protectedMaterial = protectedResources.materials.has(material) || material.userData?.apexShared;
+        if (protectedMaterial) runtime.protectedSharedResources += 1;
+        else {
+          material.dispose?.();
+          protectedResources.materials.add(material);
+          runtime.disposedVehicleResources += 1;
+        }
+      }
     });
   }
 
   function pruneParticipants(currentGame, participantIds) {
     const allowed = new Set(participantIds);
     const retained = [];
+    const removed = [];
     for (const vehicle of currentGame.aiVehicles || []) {
       const entrant = currentGame.entrantByVehicle?.get?.(vehicle);
       if (entrant && allowed.has(entrant.id)) {
@@ -588,9 +628,19 @@
           currentGame.entrantByVehicle?.delete?.(vehicle);
           currentGame.vehicleByEntrantId?.delete?.(entrant.id);
         }
-        disposeVehicle(vehicle);
+        removed.push(vehicle);
       }
     }
+    /*
+     * All car clones intentionally share part of the exact V52 material and
+     * geometry graph. Disposing a removed qualifying car blindly invalidated
+     * GPU resources still used by the player and the retained AI (typically
+     * leaving wheels visible but making bodywork disappear). Protect every
+     * resource referenced by a live car, and dispose only truly private data.
+     */
+    const protectedResources = collectVehicleResources([currentGame.player, ...retained].filter(Boolean));
+    for (const vehicle of removed) disposeVehicle(vehicle, protectedResources);
+    runtime.prunedVehicles += removed.length;
     currentGame.aiVehicles = retained;
     if (currentGame.race?.entrants) {
       currentGame.race.entrants = currentGame.race.entrants.filter((entrant) => allowed.has(entrant.id));
@@ -1434,7 +1484,7 @@
     applyWeekendSettings(weekend);
     const value = await withTimeout(
       runtime.originals.startNewRace(...args),
-      "Le chargement du circuit a depasse 10 secondes.",
+      "Le chargement du circuit a depasse son delai de securite.",
     );
     captureDrivers(currentGame, weekend);
     if (currentGame.race) currentGame.race.phase = "finished";
@@ -1467,7 +1517,7 @@
       if (!canReusePreload) {
         await withTimeout(
           runtime.originals.startNewRace(...(options.args || [])),
-          "Le chargement de la session a depasse 10 secondes.",
+          "Le chargement de la session a depasse son delai de securite.",
         );
       }
       configureLiveSession(currentGame, weekend, session);
@@ -1879,6 +1929,9 @@
         simulatedSessions: runtime.simulatedSessions,
         weatherChanges: runtime.weatherChanges,
         tyreSetsUsed: runtime.tyreSetsUsed,
+        prunedVehicles: runtime.prunedVehicles,
+        protectedSharedResources: runtime.protectedSharedResources,
+        disposedVehicleResources: runtime.disposedVehicleResources,
       },
       architecture: {
         reusesRenderer: true,

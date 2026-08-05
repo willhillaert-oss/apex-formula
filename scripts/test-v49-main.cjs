@@ -9,7 +9,7 @@ const handlers = new Map();
 const app = new EventEmitter();
 Object.assign(app, {
   isPackaged: false,
-  getVersion: () => "0.52.2",
+  getVersion: () => "0.52.3",
   requestSingleInstanceLock: () => false,
   quit() {},
   exit() {},

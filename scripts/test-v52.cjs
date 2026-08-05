@@ -18,9 +18,9 @@ try {
   failures.push(`Syntaxe V52 invalide : ${error.message}`);
 }
 
-expect(pkg.version === "0.52.2", `Version attendue 0.52.2, trouvée ${pkg.version}.`);
-expect(html.includes("APEX FORMULA 2026 — V52.2 APPLICATION"), "Identité d’application V52.2 absente.");
-expect(html.includes("ERREUR DE DÉMARRAGE V52.2"), "Diagnostic de démarrage V52.2 absent.");
+expect(pkg.version === "0.52.3", `Version attendue 0.52.3, trouvée ${pkg.version}.`);
+expect(html.includes("APEX FORMULA 2026 — V52.3 APPLICATION"), "Identité d’application V52.3 absente.");
+expect(html.includes("ERREUR DE DÉMARRAGE V52.3"), "Diagnostic de démarrage V52.3 absent.");
 expect((html.match(/id="apex-v52-menu-garage"/g) || []).length === 1, "Le module V52 doit être injecté exactement une fois.");
 expect(html.includes(`<script id="apex-v52-menu-garage">\n${source}\n</script>`), "Le module V52 assemblé n’est pas synchronisé exactement.");
 expect(source.includes("__APEX_APPLICATION_V52__") && source.includes("__APEX_MENU_GARAGE_V52__") && source.includes("__APEX_V52_REPORT__"), "API et rapport V52 incomplets.");
@@ -147,7 +147,7 @@ function testBuiltInLiverySelection() {
   });
   new vm.Script(source, { filename: "v52-menu-garage.dynamic.js" }).runInContext(context);
   const api = window.__APEX_MENU_GARAGE_V52__;
-  expect(typeof api?.applyBuiltInLivery === "function", "API dynamique de livrée V52.2 absente.");
+  expect(typeof api?.applyBuiltInLivery === "function", "API dynamique de livrée V52.3 absente.");
   expect(api?.applyBuiltInLivery?.("azure") === true, "La livrée Azure n’a pas été appliquée.");
   expect(previewObservation?.selected === "azure", "L’aperçu n’utilise pas la livrée Azure sélectionnée.");
   expect(previewObservation?.active === false && previewObservation?.canvas === null, "La livrée personnalisée recouvre encore une livrée proposée.");
@@ -166,4 +166,4 @@ if (failures.length) {
   console.error(failures.map((failure) => `ERREUR : ${failure}`).join("\n"));
   process.exit(1);
 }
-console.log("V52.2 validée : V52 originale préservée, livrées appliquées, menu premium, 5 circuits et renderer partagé.");
+console.log("V52.3 validée : V52 originale préservée, livrées appliquées, menu premium, 5 circuits et renderer partagé.");

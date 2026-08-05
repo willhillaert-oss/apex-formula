@@ -222,6 +222,6 @@ if (failures.length) {
   process.exit(1);
 }
 
-console.log("Garde V52.2 validée : 15 binaires et 227 831 230 octets strictement identiques à la V52 originale.");
+console.log("Garde V52.3 validée : 15 binaires et 227 831 230 octets strictement identiques à la V52 originale.");
 console.log("Voiture V52 protégée : 34 539 384 octets, SHA-256 5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd.");
 console.log("Formats validés : 4 GLB directs, 2 GLB gzip et 9 trajectoires Float32 LE, sur 5 circuits.");
