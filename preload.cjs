@@ -6,7 +6,6 @@ const desktopApi = {
   getInfo: () => ipcRenderer.invoke("apex:app-info"),
   readGameAsset: (assetId) => ipcRenderer.invoke("apex:read-game-asset", assetId),
   preloadTrackAssets: (trackId) => ipcRenderer.invoke("apex:preload-track-assets", trackId),
-  getAssetCacheReport: () => ipcRenderer.invoke("apex:asset-cache-report"),
   checkForUpdate: () => ipcRenderer.invoke("apex:check-update"),
   downloadUpdate: () => ipcRenderer.invoke("apex:download-update"),
   installUpdate: () => ipcRenderer.invoke("apex:install-update"),
@@ -17,6 +16,19 @@ const desktopApi = {
   },
 };
 contextBridge.exposeInMainWorld("apexDesktop", desktopApi);
+
+// Pont minimal et contrôlé pour les rapports locaux de Charlie Game Doctor.
+// Aucune API Node n’est exposée au moteur du jeu.
+contextBridge.exposeInMainWorld("gameDoctorBridge", Object.freeze({
+  saveReport: (filename, report) => ipcRenderer.invoke("game-doctor:save-report", { filename, report }),
+  saveArtifact: (filename, content, mimeType) => ipcRenderer.invoke("game-doctor:save-artifact", {
+    filename,
+    content,
+    mimeType,
+  }),
+  saveUnresolvedBug: (filename, issue) => ipcRenderer.invoke("game-doctor:save-unresolved", { filename, issue }),
+  openUnresolvedFolder: () => ipcRenderer.invoke("game-doctor:open-unresolved-folder"),
+}));
 
 function injectUpdaterInterface() {
   if (document.getElementById("apex-desktop-update-button")) return;
@@ -84,7 +96,13 @@ function injectUpdaterInterface() {
   const checkButton = panel.querySelector("#apex-desktop-check");
   const downloadButton = panel.querySelector("#apex-desktop-download");
   const installButton = panel.querySelector("#apex-desktop-install");
-  let currentVersion = "…";
+  let applicationLabel = "APPLICATION";
+
+  function formatApplicationLabel(version) {
+    const value = String(version || "").trim();
+    const match = /^0\.(\d+)/.exec(value);
+    return match ? `APPLICATION V${match[1]}` : value ? `APPLICATION ${value}` : "APPLICATION";
+  }
 
   function setOpen(open) {
     panel.classList.toggle("visible", open);
@@ -99,7 +117,7 @@ function injectUpdaterInterface() {
       ? "MISE À JOUR PRÊTE"
       : payload.state === "available"
         ? "MISE À JOUR"
-        : `APPLICATION ${currentVersion}`;
+        : applicationLabel;
     downloadButton.hidden = payload.state !== "available";
     installButton.hidden = payload.state !== "downloaded";
     checkButton.disabled = ["checking", "downloading"].includes(payload.state);
@@ -143,10 +161,10 @@ function injectUpdaterInterface() {
 
   desktopApi.onUpdateStatus(render);
   desktopApi.getInfo().then((info) => {
-    currentVersion = String(info.appVersion || "…");
     document.documentElement.classList.add("apex-desktop-application");
-    document.documentElement.dataset.apexApplicationVersion = currentVersion;
-    panel.querySelector("#apex-desktop-version").textContent = `APPLICATION ${currentVersion}`;
+    document.documentElement.dataset.apexApplicationVersion = info.appVersion;
+    applicationLabel = formatApplicationLabel(info.appVersion);
+    panel.querySelector("#apex-desktop-version").textContent = `APPLICATION ${info.appVersion}`;
     render(info.updateState);
   }).catch(() => {
     status.textContent = "Le module de mise à jour n’est pas disponible.";

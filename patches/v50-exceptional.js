@@ -680,7 +680,7 @@
       node.textContent = String(node.textContent || "").replace(/V4[5-9]/g, "V50");
     });
     const errorLabel = [...document.querySelectorAll("#fatal-error .micro-label")][0];
-    if (errorLabel) errorLabel.textContent = "ERREUR DE DÉMARRAGE V51";
+    if (errorLabel) errorLabel.textContent = "ERREUR DE DÉMARRAGE V52";
   }
 
   function report() {

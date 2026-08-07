@@ -4,13 +4,15 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { fileURLToPath } = require("url");
+const electron = require("electron");
 const {
   app,
   BrowserWindow,
   ipcMain,
   dialog,
-} = require("electron");
+} = electron;
 const { autoUpdater } = require("electron-updater");
+const { installGameDoctorMain } = require("./game/charlie-game-doctor/electron/game-doctor-main.cjs");
 
 const GAME_FILE = path.join(__dirname, "game", "APEX_FORMULA_CURRENT.html");
 const GAME_ASSET_DIRECTORY = path.join(__dirname, "game", "assets-runtime");
@@ -19,18 +21,16 @@ const UPDATE_INTERVAL_MS = 6 * 60 * 60 * 1000;
 
 let mainWindow = null;
 let recoveryDialogOpen = false;
+let loadFailureShown = false;
 let unresponsiveTimer = null;
 let gameAssetManifest = null;
-let updateCheckPromise = null;
-let updateDownloadPromise = null;
-let lastUpdateCheckAt = 0;
 const gameAssetCache = new Map();
 const gameAssetInflight = new Map();
 let gameAssetCacheBytes = 0;
-// Only tiny navigation data belongs in the main-process cache. Keeping a GLB
-// here after it has been sent to Three.js duplicates tens of megabytes in RAM.
-const GAME_ASSET_CACHE_LIMIT = 4 * 1024 * 1024;
-const GAME_ASSET_CACHE_ENTRY_LIMIT = 1024 * 1024;
+let gameDoctorMain = null;
+// Keeps the shared car plus Zandvoort's compressed model hot during the first
+// launch while the renderer releases the decompressed GLB after construction.
+const GAME_ASSET_CACHE_LIMIT = 128 * 1024 * 1024;
 let updateState = {
   state: "idle",
   message: "Mises à jour prêtes.",
@@ -116,10 +116,9 @@ async function checkForUpdates({ silent = false } = {}) {
     sendUpdateState(state);
     return state;
   }
-  if (updateCheckPromise) return updateCheckPromise;
-  if (silent && Date.now() - lastUpdateCheckAt < 60_000) return updateState;
-  lastUpdateCheckAt = Date.now();
-  updateCheckPromise = autoUpdater.checkForUpdates().catch((error) => {
+  try {
+    return await autoUpdater.checkForUpdates();
+  } catch (error) {
     if (!silent) {
       sendUpdateState({
         state: "error",
@@ -128,10 +127,7 @@ async function checkForUpdates({ silent = false } = {}) {
       });
     }
     return null;
-  }).finally(() => {
-    updateCheckPromise = null;
-  });
-  return updateCheckPromise;
+  }
 }
 
 function isAllowedGameNavigation(url) {
@@ -176,35 +172,21 @@ function gameAssetEntry(assetId) {
 }
 
 function cacheGameAsset(id, data) {
-  const bytes = Number(data?.byteLength || 0);
-  if (!bytes || bytes > GAME_ASSET_CACHE_ENTRY_LIMIT || bytes > GAME_ASSET_CACHE_LIMIT) {
-    return false;
-  }
-  if (gameAssetCache.has(id)) return true;
+  if (gameAssetCache.has(id)) return;
+  // A single circuit can be larger than the cache budget once it is decoded.
+  // In that case keep the asset transient instead of silently exceeding the
+  // bound and making Chromium reclaim the renderer under memory pressure.
+  if (!data || data.byteLength > GAME_ASSET_CACHE_LIMIT) return;
+  const protectedId = "apex-formula-2026-model";
   for (const [cachedId, cachedData] of gameAssetCache) {
-    if (gameAssetCacheBytes + bytes <= GAME_ASSET_CACHE_LIMIT) break;
+    if (gameAssetCacheBytes + data.byteLength <= GAME_ASSET_CACHE_LIMIT) break;
+    if (cachedId === protectedId) continue;
     gameAssetCache.delete(cachedId);
     gameAssetCacheBytes -= cachedData.byteLength;
   }
+  if (gameAssetCacheBytes + data.byteLength > GAME_ASSET_CACHE_LIMIT) return;
   gameAssetCache.set(id, data);
-  gameAssetCacheBytes += bytes;
-  return true;
-}
-
-function clearGameAssetCache() {
-  gameAssetCache.clear();
-  gameAssetInflight.clear();
-  gameAssetCacheBytes = 0;
-}
-
-function getGameAssetCacheReport() {
-  return {
-    cacheBytes: gameAssetCacheBytes,
-    cacheLimitBytes: GAME_ASSET_CACHE_LIMIT,
-    entryLimitBytes: GAME_ASSET_CACHE_ENTRY_LIMIT,
-    cachedAssets: [...gameAssetCache.keys()],
-    inflightAssets: [...gameAssetInflight.keys()],
-  };
+  gameAssetCacheBytes += data.byteLength;
 }
 
 async function loadGameAssetBuffer(assetId) {
@@ -241,11 +223,6 @@ async function loadGameAssetBuffer(assetId) {
 
 async function readGameAsset(assetId) {
   const data = await loadGameAssetBuffer(assetId);
-  // fs.readFile normally owns its complete ArrayBuffer. Reuse it instead of
-  // creating a second full-size copy before Electron serializes the response.
-  if (data.byteOffset === 0 && data.byteLength === data.buffer.byteLength) {
-    return data.buffer;
-  }
   return data.buffer.slice(data.byteOffset, data.byteOffset + data.byteLength);
 }
 
@@ -256,20 +233,11 @@ async function preloadGameAssets(trackId = null) {
   const entries = Object.values(readGameAssetManifest().assets)
     .filter((entry) => entry.load === "always" ||
       (track && (entry.track === track || entry.id === "spa-francorchamps-centerline")));
-  const cacheableEntries = entries.filter(
-    (entry) => Number(entry.bytes || 0) <= GAME_ASSET_CACHE_ENTRY_LIMIT,
-  );
-  await Promise.all(cacheableEntries.map((entry) => loadGameAssetBuffer(entry.id)));
-  const loadedIds = new Set(cacheableEntries.map((entry) => entry.id));
-  const loadedBytes = cacheableEntries.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0);
+  await Promise.all(entries.map((entry) => loadGameAssetBuffer(entry.id)));
   return {
     track,
     assets: entries.map((entry) => entry.id),
-    bytes: loadedBytes,
-    requestedBytes: entries.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0),
-    loadedAssets: cacheableEntries.map((entry) => entry.id),
-    loadedBytes,
-    deferredAssets: entries.filter((entry) => !loadedIds.has(entry.id)).map((entry) => entry.id),
+    bytes: entries.reduce((sum, entry) => sum + Number(entry.bytes || 0), 0),
     cacheBytes: gameAssetCacheBytes,
   };
 }
@@ -303,6 +271,7 @@ async function offerApplicationRecovery(title, detail) {
 }
 
 function createMainWindow() {
+  loadFailureShown = false;
   if (!fs.existsSync(GAME_FILE)) {
     dialog.showErrorBox(
       "Installation APEX FORMULA incomplète",
@@ -341,7 +310,8 @@ function createMainWindow() {
   });
 
   mainWindow.webContents.on("did-fail-load", (_event, code, description) => {
-    if (code === -3) return;
+    if (code === -3 || loadFailureShown) return;
+    loadFailureShown = true;
     dialog.showErrorBox(
       "APEX FORMULA n’a pas pu démarrer",
       `Le fichier du jeu n’a pas été chargé.\n\nErreur ${code} : ${description}`,
@@ -351,7 +321,6 @@ function createMainWindow() {
   mainWindow.webContents.on("render-process-gone", (_event, details) => {
     const reason = String(details?.reason || "inconnue");
     if (reason === "clean-exit" || app.isQuitting) return;
-    clearGameAssetCache();
     offerApplicationRecovery(
       "Récupération APEX FORMULA",
       `Le moteur graphique s’est arrêté (${reason}). Tes sauvegardes locales sont conservées.`,
@@ -389,7 +358,10 @@ function createMainWindow() {
     mainWindow.show();
   });
 
+  void preloadGameAssets(null).catch((error) => console.error("APEX asset prewarm:", error));
   mainWindow.loadFile(GAME_FILE).catch((error) => {
+    if (loadFailureShown) return;
+    loadFailureShown = true;
     offerApplicationRecovery(
       "Démarrage APEX FORMULA",
       `Le moteur du jeu n’a pas pu être ouvert : ${error?.message || error}`,
@@ -398,7 +370,6 @@ function createMainWindow() {
   mainWindow.on("closed", () => {
     clearTimeout(unresponsiveTimer);
     unresponsiveTimer = null;
-    clearGameAssetCache();
     mainWindow = null;
   });
 }
@@ -412,19 +383,13 @@ ipcMain.handle("apex:app-info", () => ({
 
 ipcMain.handle("apex:read-game-asset", (_event, assetId) => readGameAsset(assetId));
 ipcMain.handle("apex:preload-track-assets", (_event, trackId) => preloadGameAssets(trackId));
-ipcMain.handle("apex:asset-cache-report", () => getGameAssetCacheReport());
 
 ipcMain.handle("apex:check-update", () => checkForUpdates({ silent: false }));
 
 ipcMain.handle("apex:download-update", async () => {
   if (updateState.state !== "available") return updateState;
-  if (updateDownloadPromise) return updateDownloadPromise;
-  updateDownloadPromise = autoUpdater.downloadUpdate()
-    .then(() => updateState)
-    .finally(() => {
-      updateDownloadPromise = null;
-    });
-  return updateDownloadPromise;
+  await autoUpdater.downloadUpdate();
+  return updateState;
 });
 
 ipcMain.handle("apex:install-update", () => {
@@ -445,6 +410,19 @@ if (!singleInstance) {
 
   app.whenReady().then(() => {
     app.setAppUserModelId("com.apexformula.game");
+    try {
+      gameDoctorMain = installGameDoctorMain(electron, {
+        maxReportBytes: 10 * 1024 * 1024,
+        maxReports: 100,
+        maxUnresolvedIssues: 200,
+        maxIpcWritesPerMinute: 120,
+        allowedProtocols: ["file:", "app:"],
+        requireSenderUrl: true,
+      });
+    } catch (error) {
+      // Diagnostics must never prevent the PC game from launching.
+      console.error("APEX Game Doctor main:", error);
+    }
     configureUpdater();
     createMainWindow();
     setTimeout(() => checkForUpdates({ silent: true }), 12000);
@@ -458,7 +436,7 @@ app.on("window-all-closed", () => {
 
 app.on("before-quit", () => {
   app.isQuitting = true;
-  clearGameAssetCache();
+  try { gameDoctorMain?.dispose?.(); } catch { /* diagnostics cleanup is best effort */ }
 });
 
 app.on("activate", () => {

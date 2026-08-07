@@ -1,0 +1,617 @@
+{
+  "schema": "charlie-game-doctor-chaos/v4",
+  "generatedAt": "2026-08-05T10:24:17.870Z",
+  "seed": "charlie-v4-certified-chaos",
+  "game": {
+    "name": "Charlie Game Doctor — laboratoire de chaos",
+    "build": "4.2.0-chaos-benchmark"
+  },
+  "summary": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "durationMs": 39.984
+  },
+  "results": [
+    {
+      "id": "safe-recovery-01",
+      "passed": true,
+      "durationMs": 3.194,
+      "incidentId": "inc_8f2a9da43cfad249",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-0"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-02",
+      "passed": true,
+      "durationMs": 0.766,
+      "incidentId": "inc_f1af149099a28ab3",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-1"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-03",
+      "passed": true,
+      "durationMs": 0.596,
+      "incidentId": "inc_b8619dfbf7da3bbf",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-2"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-04",
+      "passed": true,
+      "durationMs": 0.36,
+      "incidentId": "inc_68ce61c28bab793f",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-3"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-05",
+      "passed": true,
+      "durationMs": 0.314,
+      "incidentId": "inc_387c01c0d2b2f1fe",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-4"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-06",
+      "passed": true,
+      "durationMs": 0.25,
+      "incidentId": "inc_57bc93af532e57ce",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-5"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-07",
+      "passed": true,
+      "durationMs": 0.285,
+      "incidentId": "inc_9544e3e258254ecf",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-6"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-08",
+      "passed": true,
+      "durationMs": 0.286,
+      "incidentId": "inc_c128dd9e26053b47",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-7"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-09",
+      "passed": true,
+      "durationMs": 0.381,
+      "incidentId": "inc_8add94676d490125",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-8"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-10",
+      "passed": true,
+      "durationMs": 0.368,
+      "incidentId": "inc_ce08d547479e1540",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-9"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-11",
+      "passed": true,
+      "durationMs": 0.198,
+      "incidentId": "inc_4dbb6790b9e6f26a",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-10"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-12",
+      "passed": true,
+      "durationMs": 0.187,
+      "incidentId": "inc_8e9ab64089af754a",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-11"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-13",
+      "passed": true,
+      "durationMs": 0.163,
+      "incidentId": "inc_c24be31d77c40b4f",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-12"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-14",
+      "passed": true,
+      "durationMs": 0.159,
+      "incidentId": "inc_68921e53926a85ff",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-13"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-15",
+      "passed": true,
+      "durationMs": 0.803,
+      "incidentId": "inc_926d0b7a24d1d3e1",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-14"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-16",
+      "passed": true,
+      "durationMs": 0.186,
+      "incidentId": "inc_78c1ab848eace90f",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-15"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-17",
+      "passed": true,
+      "durationMs": 0.253,
+      "incidentId": "inc_4145492c422d74ef",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-16"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-18",
+      "passed": true,
+      "durationMs": 0.174,
+      "incidentId": "inc_4d1558adf953466a",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-17"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-19",
+      "passed": true,
+      "durationMs": 0.133,
+      "incidentId": "inc_ac0a472c7e75d57c",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-18"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-20",
+      "passed": true,
+      "durationMs": 0.136,
+      "incidentId": "inc_95d6ed2ec17dbc08",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-19"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-21",
+      "passed": true,
+      "durationMs": 0.268,
+      "incidentId": "inc_402674e2201d7a0f",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-20"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-22",
+      "passed": true,
+      "durationMs": 0.247,
+      "incidentId": "inc_8227e3ece9a74ca6",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-21"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-23",
+      "passed": true,
+      "durationMs": 0.232,
+      "incidentId": "inc_8805f1feee64cf01",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-22"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-24",
+      "passed": true,
+      "durationMs": 0.425,
+      "incidentId": "inc_7024d3d4fe650d99",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-23"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-25",
+      "passed": true,
+      "durationMs": 0.22,
+      "incidentId": "inc_d1d6b223ca0278a6",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-24"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-26",
+      "passed": true,
+      "durationMs": 0.208,
+      "incidentId": "inc_0baffc6e11b78ac8",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-25"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-27",
+      "passed": true,
+      "durationMs": 0.181,
+      "incidentId": "inc_3a63bd3370e0b8da",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-26"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-28",
+      "passed": true,
+      "durationMs": 0.163,
+      "incidentId": "inc_38d0b394f362f897",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-27"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-29",
+      "passed": true,
+      "durationMs": 0.164,
+      "incidentId": "inc_fdc8de3cc0eda74a",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-28"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-30",
+      "passed": true,
+      "durationMs": 0.177,
+      "incidentId": "inc_1c3ce9d4faac17b1",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-29"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-31",
+      "passed": true,
+      "durationMs": 0.161,
+      "incidentId": "inc_500499acc8d92a2f",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-30"
+      },
+      "error": null
+    },
+    {
+      "id": "safe-recovery-32",
+      "passed": true,
+      "durationMs": 1.122,
+      "incidentId": "inc_8f135e6c75322b5e",
+      "status": "resolved",
+      "diagnosis": "unknown",
+      "expectedStatus": "resolved",
+      "expectedDiagnosis": "unknown",
+      "verification": {
+        "success": true,
+        "key": "recoverable-31"
+      },
+      "error": null
+    },
+    {
+      "id": "unresolved-routing-01",
+      "passed": true,
+      "durationMs": 3.563,
+      "incidentId": "inc_12bf977868d664e0",
+      "status": "unresolved",
+      "diagnosis": "asset.load_failed",
+      "expectedStatus": "unresolved",
+      "expectedDiagnosis": "asset.load_failed",
+      "verification": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "id": "unresolved-routing-02",
+      "passed": true,
+      "durationMs": 2.059,
+      "incidentId": "inc_51980abb7106203f",
+      "status": "unresolved",
+      "diagnosis": "asset.load_failed",
+      "expectedStatus": "unresolved",
+      "expectedDiagnosis": "asset.load_failed",
+      "verification": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "id": "unresolved-routing-03",
+      "passed": true,
+      "durationMs": 2.288,
+      "incidentId": "inc_70acdc304632a9de",
+      "status": "unresolved",
+      "diagnosis": "asset.load_failed",
+      "expectedStatus": "unresolved",
+      "expectedDiagnosis": "asset.load_failed",
+      "verification": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "id": "unresolved-routing-04",
+      "passed": true,
+      "durationMs": 2.843,
+      "incidentId": "inc_4a295a0c1399cf25",
+      "status": "unresolved",
+      "diagnosis": "asset.load_failed",
+      "expectedStatus": "unresolved",
+      "expectedDiagnosis": "asset.load_failed",
+      "verification": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "id": "unresolved-routing-05",
+      "passed": true,
+      "durationMs": 3.307,
+      "incidentId": "inc_f3a825a9b4486bca",
+      "status": "unresolved",
+      "diagnosis": "asset.load_failed",
+      "expectedStatus": "unresolved",
+      "expectedDiagnosis": "asset.load_failed",
+      "verification": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "id": "unresolved-routing-06",
+      "passed": true,
+      "durationMs": 3.653,
+      "incidentId": "inc_1725a561c0206c93",
+      "status": "unresolved",
+      "diagnosis": "asset.load_failed",
+      "expectedStatus": "unresolved",
+      "expectedDiagnosis": "asset.load_failed",
+      "verification": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "id": "unresolved-routing-07",
+      "passed": true,
+      "durationMs": 3.648,
+      "incidentId": "inc_fd775ea4e7e1026a",
+      "status": "unresolved",
+      "diagnosis": "asset.load_failed",
+      "expectedStatus": "unresolved",
+      "expectedDiagnosis": "asset.load_failed",
+      "verification": {
+        "success": true
+      },
+      "error": null
+    },
+    {
+      "id": "unresolved-routing-08",
+      "passed": true,
+      "durationMs": 5.429,
+      "incidentId": "inc_96f20ebf4b70213c",
+      "status": "unresolved",
+      "diagnosis": "asset.load_failed",
+      "expectedStatus": "unresolved",
+      "expectedDiagnosis": "asset.load_failed",
+      "verification": {
+        "success": true
+      },
+      "error": null
+    }
+  ],
+  "doctorVersion": "4.2.0",
+  "benchmark": {
+    "expectedResolved": 32,
+    "resolved": 32,
+    "expectedUnresolved": 8,
+    "unresolved": 8,
+    "deterministicReplay": true
+  }
+}

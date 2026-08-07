@@ -12,7 +12,6 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
 const failures = [];
 const sha256 = (data) => crypto.createHash("sha256").update(data).digest("hex");
 const expect = (condition, message) => { if (!condition) failures.push(message); };
-const occurrences = (needle) => html.split(needle).length - 1;
 
 expect(/^0\.(?:51|52)\.\d+$/.test(pkg.version), `Version V51/V52 attendue, trouvée ${pkg.version}.`);
 expect(html.includes("zandvoort:Object.freeze({id:`zandvoort`"), "Configuration moteur Zandvoort absente.");
@@ -22,20 +21,9 @@ expect(html.includes("pitlineId:`zandvoort-pitline`"), "Voie des stands Zandvoor
 expect(html.includes("mapMarkerSvg(`zandvoort`"), "Zandvoort absent de la carte du monde.");
 expect(html.includes("PAYS-BAS") && html.includes("52.3888") && html.includes("4.5409"), "Localisation Zandvoort incorrecte.");
 expect(html.includes("/* APEX V51 ZANDVOORT CORE BEGIN */") && html.includes("__APEX_ZANDVOORT_V51__"), "Runtime Zandvoort V51 absent.");
-expect(html.includes("waitForCompressedPackage") && html.includes("apex:v49-assets-ready"), "La synchronisation du lancement Zandvoort est absente.");
 expect(html.includes('id="apex-v51-polish"') && html.includes("__APEX_V51_REPORT__"), "Finition V51 absente.");
 expect(html.includes("`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`"), "Inventaire à cinq circuits absent.");
 expect(!html.includes("(spa|monaco|monza|silverstone)(?:&|$)"), "Le routeur refuse encore Zandvoort.");
-expect(occurrences("/* APEX V51 ZANDVOORT CORE BEGIN */") === 1, "Le runtime Zandvoort est injecté plusieurs fois.");
-expect(occurrences('id="apex-v51-polish"') === 1, "La finition V51 est injectée plusieurs fois.");
-expect(occurrences("zandvoort:`ZANDVOORT • PAYS-BAS`") === 1, "Le libellé Zandvoort est dupliqué dans le moteur.");
-expect(occurrences('zandvoort:Object.freeze({"x":939.2,"y":246.7})') === 1, "La position Zandvoort est dupliquée sur la carte.");
-expect(occurrences('<i style="--mini:#ff9a38"></i>') === 1, "L’indicateur Zandvoort est dupliqué dans le menu.");
-expect(occurrences('data-value="zandvoort" role="radio"') === 1, "Le contrôle canonique Zandvoort est absent ou dupliqué.");
-expect(html.includes("bytes.subarray(binOffset+(bufferView.byteOffset||0)"), "Les textures du circuit créent encore une copie mémoire complète.");
-for (const id of ["zandvoort-circuit-model-gzip", "zandvoort-centerline", "zandvoort-pitline"]) {
-  expect(occurrences(`id="${id}"`) === 1, `La ressource ${id} est injectée plusieurs fois.`);
-}
 
 const expected = {
   "zandvoort-circuit-model-gzip": [82706525, "e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4"],

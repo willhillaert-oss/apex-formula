@@ -4,7 +4,7 @@
 (() => {
   "use strict";
 
-  const VERSION = "0.49.5";
+  const VERSION = "0.49.4";
   const MAX_WEEKEND_LAUNCH_MS = 10000;
   const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
   const runtime = {
@@ -16,6 +16,9 @@
     preloadRequests: 0,
     preloadedTrack: null,
     preloadBytes: 0,
+    preloadInFlight: null,
+    queuedTrack: null,
+    coalescedPreloads: 0,
     lastError: "",
   };
 
@@ -33,31 +36,56 @@
     const safe = String(track || "").toLowerCase();
     if (!TRACKS.includes(safe) || typeof window.apexDesktop?.preloadTrackAssets !== "function") return false;
     if (runtime.preloadedTrack === safe) return true;
+    // Un survol rapide de plusieurs cartes ne doit pas lancer plusieurs
+    // lectures de dizaines de mégaoctets en parallèle. On garde uniquement
+    // la dernière destination demandée et on la prépare après la lecture en
+    // cours, ce qui réduit les pics mémoire et les crashs Chromium.
+    if (runtime.preloadInFlight) {
+      if (runtime.preloadInFlight.track === safe) return runtime.preloadInFlight.promise;
+      runtime.queuedTrack = safe;
+      runtime.coalescedPreloads += 1;
+      return runtime.preloadInFlight.promise;
+    }
     runtime.preloadRequests += 1;
+    const operation = (async () => {
+      try {
+        const result = await window.apexDesktop.preloadTrackAssets(safe);
+        runtime.preloadedTrack = safe;
+        runtime.preloadBytes = Number(result?.bytes || 0);
+        runtime.lastError = "";
+        return true;
+      } catch (error) {
+        runtime.lastError = String(error?.message || error);
+        return false;
+      }
+    })();
+    runtime.preloadInFlight = { track: safe, promise: operation };
     try {
-      const result = await window.apexDesktop.preloadTrackAssets(safe);
-      runtime.preloadedTrack = safe;
-      runtime.preloadBytes = Number(result?.bytes || 0);
-      runtime.lastError = "";
-      return true;
-    } catch (error) {
-      runtime.lastError = String(error?.message || error);
-      return false;
+      return await operation;
+    } finally {
+      if (runtime.preloadInFlight?.promise === operation) runtime.preloadInFlight = null;
+      const next = runtime.queuedTrack;
+      runtime.queuedTrack = null;
+      if (next && next !== runtime.preloadedTrack) void preloadTrack(next);
     }
   }
 
   function bindPreloadHints() {
     if (document.documentElement.dataset.apexV49Preload === "true") return;
     document.documentElement.dataset.apexV49Preload = "true";
+    let timer = 0;
     const findTrack = (target) => target?.closest?.(
-      '.v30-map-marker[data-track],button[data-track],a[data-track],[role="button"][data-track],[data-v46-track],[data-v52-track]',
-    )?.dataset?.track || target?.closest?.("[data-v52-track]")?.dataset?.v52Track;
-    const schedule = (event) => {
+      '.v30-map-marker[data-track],button[data-track],a[data-track],[role="button"][data-track],[data-v46-track]',
+    )?.dataset?.track;
+    const schedule = (event, immediate = false) => {
       const track = findTrack(event.target);
       if (!TRACKS.includes(track)) return;
-      void preloadTrack(track);
+      clearTimeout(timer);
+      timer = setTimeout(() => void preloadTrack(track), immediate ? 0 : 140);
     };
-    document.addEventListener("pointerdown", schedule, { passive: true });
+    document.addEventListener("pointerover", (event) => schedule(event), { passive: true });
+    document.addEventListener("focusin", (event) => schedule(event), { passive: true });
+    document.addEventListener("pointerdown", (event) => schedule(event, true), { passive: true });
   }
 
   function refresh() {
@@ -95,9 +123,7 @@
         duplicateCarDecompressionRemoved: true,
         boundedDesktopCache: true,
         parallelAssetPreparation: true,
-        hoverAndFocusPreload: false,
-        selectionPreloadOnly: true,
-        largeModelsDeferredUntilLaunch: true,
+        hoverAndFocusPreload: true,
         maximumWeekendLaunchMs: MAX_WEEKEND_LAUNCH_MS,
         progressiveShaderWarmup: true,
         unsafeFullSceneCompileDisabled: true,
@@ -110,6 +136,8 @@
         requests: runtime.preloadRequests,
         track: runtime.preloadedTrack,
         bytes: runtime.preloadBytes,
+        queued: runtime.queuedTrack,
+        coalesced: runtime.coalescedPreloads,
       },
       preservation: {
         exactCircuitModels: true,
@@ -133,7 +161,7 @@
   window.addEventListener("apex:v49-assets-ready", refresh, { passive: true });
   refresh();
 
-  window.__APEX_BUILD__ = "2026-08-03-app-v49-fast-loading-0.49.5";
+  window.__APEX_BUILD__ = "2026-08-02-app-v49-fast-loading-0.49.4";
   window.__APEX_APPLICATION_V49__ = Object.freeze({
     version: VERSION,
     application: true,

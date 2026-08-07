@@ -1,10 +1,10 @@
 {
   "gameVersion": "V52",
-  "applicationVersion": "0.52.3",
+  "applicationVersion": "0.52.9",
   "sourceName": "APEX_FORMULA_V52_APPLICATION_INTERNAL.html",
   "assembledFile": "APEX_FORMULA_CURRENT.html",
   "parts": 1,
   "partBytes": 20971520,
-  "bytes": 3407048,
-  "sha256": "8d19ae26e7b6aab46ef3e8fa8722bae251a0439a7b559450bfb519a6365c90a2"
+  "bytes": 3459599,
+  "sha256": "1bad573ff3bf8317a3188c87d7a0b7ecdfce29b13dc69c5dba91ca3a402a2c33"
 }

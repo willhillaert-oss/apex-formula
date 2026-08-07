@@ -1,4 +1,4 @@
-# Installer et publier APEX FORMULA V52
+# Installer et publier APEX FORMULA V52.9
 
 La V52 garde le même identifiant Windows que les versions précédentes. Elle
 remplace donc l’application installée sans désinstallation et conserve les
@@ -18,11 +18,11 @@ sauvegardes, réglages, records, week-ends et livrées.
 
 Ne copie pas le ZIP dans le dépôt et ne copie jamais `node_modules`.
 
-## 2. Envoyer la V52 sur GitHub
+## 2. Envoyer la V52.9 sur GitHub
 
 1. Reviens dans GitKraken et attends la fin de l’analyse des fichiers.
 2. Clique sur **Stage all changes**.
-3. Saisis le message `APEX FORMULA V52 - Menu et garage`.
+3. Saisis le message `APEX FORMULA V52.9 - Décors panoramiques 2D et mémoire graphique`.
 4. Clique sur **Commit changes**.
 5. Clique sur **Push**.
 
@@ -32,9 +32,9 @@ Ne copie pas le ZIP dans le dépôt et ne copie jamais `node_modules`.
 2. Va dans **Actions**.
 3. Ouvre **Construire et publier APEX FORMULA**.
 4. Clique sur **Run workflow**.
-5. Saisis exactement `0.52.0`.
+5. Saisis exactement `0.52.9`.
 6. Confirme et attends que toutes les étapes deviennent vertes.
-7. La Release `v0.52.0` contiendra le nouvel installateur Windows.
+7. La Release `v0.52.9` contiendra le nouvel installateur Windows.
 
 Dans une ancienne version déjà installée, ouvre ensuite le système de mise à
 jour, télécharge la V52 et choisis **Redémarrer et installer**. Il ne faut pas
@@ -49,7 +49,19 @@ npm ci
 npm run sync:patches
 npm run verify
 npm run test:v52
+npm run test:v52:gameplay
+npm run test:v52:stability
+npm run test:v52:final
+npm run test:v52.4
+npm run test:v52.5
+npm run test:v52.6
+npm run test:v52.7
+npm run test:v52.8
+npm run test:v52.9
 ```
 
-Le dernier message doit confirmer le menu premium, les cinq circuits et le
-garage partagé sans second moteur 3D.
+Les derniers messages doivent confirmer le menu premium, les cinq circuits,
+le gameplay/racecraft, la direction de course V52.4, la compétition V52.5, la
+ garde de fiabilité V52.6, la récupération graphique V52.7, l’allègement mémoire
+ V52.8 et les panoramas 2D V52.9, le feedback
+ingénieur, le garage partagé et l’absence de moteur 3D parallèle.

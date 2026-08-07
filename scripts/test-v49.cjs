@@ -43,8 +43,10 @@ if (!html.includes("const APEX_V49_EXTERNAL_ASSET_TRANSPORT = true;")) {
   failures.push("Le transport externe V49 n’est pas intégré au moteur.");
 }
 if (!html.includes("const APEX_V49_PARALLEL_ASSET_LOADING = true;") ||
-    !html.includes("await Promise.all(selected.map((node, index)")) {
-  failures.push("La préparation parallèle V49 n’est pas intégrée au moteur.");
+    !html.includes("const APEX_V49_SEQUENTIAL_ASSET_DECODE = true;") ||
+    !html.includes("for (let index = 0; index < selected.length; index += 1)") ||
+    html.includes("await Promise.all(selected.map((node, index)")) {
+  failures.push("La préparation mémoire séquentielle V49 n’est pas intégrée au moteur.");
 }
 const progressiveShaderMarker = html.indexOf("const APEX_V49_PROGRESSIVE_SHADER_WARMUP = true;");
 const unsafeCompileCall = html.indexOf("renderer.compileAsync(world.scene,world.camera)");
@@ -58,7 +60,7 @@ if (!html.includes("this.APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD=!0,") ||
 if (!html.includes("const APEX_V49_AI_MATERIALS_ON_DEMAND = true;")) {
   failures.push("L’optimisation des matériaux des IA est absente.");
 }
-if (!html.includes("const APEX_V49_LAUNCH_DEADLINE_MS = requestedTrack===`zandvoort`?45000:9800;") ||
+if (!html.includes("const APEX_V49_LAUNCH_DEADLINE_MS = 9800;") ||
     (html.match(/apexV49RemainingLaunchMs\(\)/g) || []).length < 2) {
   failures.push("La limite globale de 10 secondes n’est pas appliquée au circuit et à la grille.");
 }
@@ -66,6 +68,12 @@ const weekendSource = fs.readFileSync(path.join(root, "patches", "v47-weekend.js
 if (!weekendSource.includes("const LOAD_TIMEOUT_MS = 10000;") ||
     weekendSource.includes("depasse 45 secondes")) {
   failures.push("Le délai des sessions de week-end n’est pas limité à 10 secondes.");
+}
+const v49Injector = fs.readFileSync(path.join(root, "scripts", "inject-v49.cjs"), "utf8");
+if (!v49Injector.includes("desktopReadError") ||
+    !v49Injector.includes("lecture locale impossible") ||
+    !v49Injector.includes("new URL(node.dataset.externalFile, location.href)")) {
+  failures.push("Le secours fetch des ressources locales V49 est absent : une preload IPC défaillante peut bloquer le lancement.");
 }
 const main = fs.readFileSync(path.join(root, "main.cjs"), "utf8");
 const preload = fs.readFileSync(path.join(root, "preload.cjs"), "utf8");
@@ -82,15 +90,6 @@ if (!preload.includes('readGameAsset: (assetId) => ipcRenderer.invoke("apex:read
 }
 if (!preload.includes('preloadTrackAssets: (trackId) => ipcRenderer.invoke("apex:preload-track-assets"')) {
   failures.push("Le préchargement sécurisé des circuits V49 est absent.");
-}
-if (!main.includes('ipcMain.handle("apex:asset-cache-report"') ||
-    !main.includes("GAME_ASSET_CACHE_ENTRY_LIMIT") ||
-    !main.includes("data.byteOffset === 0 && data.byteLength === data.buffer.byteLength") ||
-    main.includes("preloadGameAssets(null).catch")) {
-  failures.push("Le processus principal conserve encore des copies ou un préchargement lourd inutile.");
-}
-if (!preload.includes('getAssetCacheReport: () => ipcRenderer.invoke("apex:asset-cache-report"')) {
-  failures.push("Le diagnostic sécurisé du cache léger est absent.");
 }
 if (!/^0\.(?:49|50|51|52)\.\d+$/.test(packageJson.version)) {
   failures.push(`La version ${packageJson.version} n’est pas compatible avec la base V49.`);
@@ -111,8 +110,8 @@ for (const track of ["spa", "monaco", "monza", "silverstone", "zandvoort"]) {
 if (!html.includes('id="apex-v49-fast-loading"') || !html.includes("__APEX_APPLICATION_V49__")) {
   failures.push("Le module V49 est absent du moteur assemblé.");
 }
-if (!html.includes("ERREUR DE DÉMARRAGE V52.3")) {
-  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V52.3.");
+if (!html.includes("ERREUR DE DÉMARRAGE V52")) {
+  failures.push("Le diagnostic de démarrage n’affiche pas la bonne révision V52.");
 }
 if (!html.includes('id="apex-v49-graphics"') ||
     !html.includes("__APEX_GRAPHICS_V49__") ||

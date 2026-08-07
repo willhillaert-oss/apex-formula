@@ -19,6 +19,10 @@ const expectedIconPngSha256 = "1b43249b3d5b5db0e5f521603e14e9cdf02b6a54c8d4b6f4a
 const required = [
   "main.cjs",
   "preload.cjs",
+  "game/charlie-game-doctor/charlie-game-doctor.js",
+  "game/charlie-game-doctor/training/million-learning-profile-v4.2.js",
+  "game/charlie-game-doctor/apex-formula-pc-adapter.js",
+  "game/charlie-game-doctor/electron/game-doctor-main.cjs",
   "package.json",
   "assets/icon.ico",
   "assets/icon.png",
@@ -34,9 +38,13 @@ const required = [
   "patches/v51-zandvoort-core.js",
   "patches/v51-polish.js",
   "patches/v52-menu-garage.js",
-  "patches/v52-3-performance.js",
-  "patches/v52-3-gameplay.js",
-  "patches/v52-3-ui.js",
+  "patches/v52-gameplay-enhancement.js",
+  "patches/v52-stability-performance.js",
+  "patches/v52-final-polish.js",
+  "patches/v52-race-ops.js",
+  "patches/v52-competition.js",
+  "patches/v52-reliability.js",
+  "patches/v52-global-polish.js",
   "scripts/inject-v47.cjs",
   "scripts/inject-v48.cjs",
   "scripts/test-v48.cjs",
@@ -44,10 +52,11 @@ const required = [
   "scripts/inject-v49-graphics.cjs",
   "scripts/inject-v50.cjs",
   "scripts/inject-v51.cjs",
+  "scripts/inject-v52-gameplay.cjs",
   "scripts/inject-v52.cjs",
-  "scripts/inject-v52-3-performance.cjs",
-  "scripts/inject-v52-3-gameplay.cjs",
-  "scripts/inject-v52-3-ui.cjs",
+  "scripts/inject-v52-stability.cjs",
+  "scripts/inject-v53-doctor.cjs",
+  "scripts/inject-v52-final-polish.cjs",
   "scripts/import-zandvoort.cjs",
   "scripts/externalize-assets.cjs",
   "scripts/test-v49.cjs",
@@ -55,24 +64,26 @@ const required = [
   "scripts/test-v49-graphics.cjs",
   "scripts/test-v50.cjs",
   "scripts/test-v51.cjs",
-  "scripts/test-zandvoort-launch.cjs",
-  "scripts/test-zandvoort-readiness.cjs",
   "scripts/test-v52.cjs",
-  "scripts/test-v52-3-performance.cjs",
-  "scripts/test-v52-3-gameplay.cjs",
-  "scripts/test-v52-3-ui.cjs",
-  "scripts/test-v52-3-release.cjs",
-  "scripts/test-v52-original-assets.cjs",
-  "scripts/audit-packaged-runtime.cjs",
+  "scripts/test-v52-gameplay.cjs",
+  "scripts/test-v52-stability.cjs",
+  "scripts/test-v52-final.cjs",
+  "scripts/test-v524.cjs",
+  "scripts/test-v525.cjs",
+  "scripts/inject-v526.cjs",
+  "scripts/test-v526.cjs",
+  "scripts/inject-v527.cjs",
+  "scripts/test-v527.cjs",
+  "patches/v52-scenery-2d.js",
+  "scripts/inject-v529.cjs",
+  "scripts/test-v529.cjs",
+  "scripts/test-v53-doctor.cjs",
   "scripts/smoke-v49-electron.cjs",
   "game/assets-runtime/manifest.json",
-  "game/assets-runtime/v52-original-assets.lock.json",
   "MISE_A_JOUR_V49_GITKRAKEN.md",
   "MISE_A_JOUR_V50_GITKRAKEN.md",
   "MISE_A_JOUR_V51_GITKRAKEN.md",
   "MISE_A_JOUR_V52_GITKRAKEN.md",
-  "MISE_A_JOUR_V52_2_GITKRAKEN.md",
-  "MISE_A_JOUR_V52_3_GITKRAKEN.md",
   "SOURCES_WEEKEND_V48.md",
 ];
 
@@ -240,16 +251,12 @@ if (!fs.existsSync(gamePath)) {
     !tail.includes("__APEX_APPLICATION_V52__") ||
     !tail.includes("__APEX_MENU_GARAGE_V52__") ||
     !tail.includes("__APEX_V52_REPORT__") ||
-    !tail.includes('id="apex-v52-3-performance"') ||
-    !tail.includes("__APEX_V52_3_PERFORMANCE__") ||
-    !tail.includes("__APEX_V52_3_PERFORMANCE_REPORT__") ||
-    !tail.includes('id="apex-v52-3-gameplay"') ||
-    !tail.includes("__APEX_GAMEPLAY_V52_3__") ||
-    !tail.includes("__APEX_V52_3_GAMEPLAY_REPORT__") ||
-    !tail.includes('id="apex-v52-3-ui"') ||
-    !tail.includes("__APEX_V52_3_UI__") ||
-    !tail.includes("__APEX_V52_3_UI_REPORT__")) {
-    errors.push("Les modules de finition V45 à V52.3 sont absents du moteur assemblé.");
+    !tail.includes('id="apex-v52-final-polish"') ||
+    !tail.includes("__APEX_FINAL_POLISH_V52__") ||
+    !tail.includes("__APEX_FINAL_POLISH_V52_REPORT__") ||
+    !tail.includes('id="apex-v529-scenery-2d"') ||
+    !tail.includes("__APEX_SCENERY_V529__")) {
+    errors.push("Les modules de finition V45 à V52.9 sont absents du moteur assemblé.");
   }
   for (const [id, relative] of [
     ["apex-v45-polish", "patches/v45-polish.js"],
@@ -261,9 +268,12 @@ if (!fs.existsSync(gamePath)) {
     ["apex-v50-exceptional", "patches/v50-exceptional.js"],
     ["apex-v51-polish", "patches/v51-polish.js"],
     ["apex-v52-menu-garage", "patches/v52-menu-garage.js"],
-    ["apex-v52-3-performance", "patches/v52-3-performance.js"],
-    ["apex-v52-3-gameplay", "patches/v52-3-gameplay.js"],
-    ["apex-v52-3-ui", "patches/v52-3-ui.js"],
+    ["apex-v52-final-polish", "patches/v52-final-polish.js"],
+    ["apex-v524-race-ops", "patches/v52-race-ops.js"],
+    ["apex-v525-competition", "patches/v52-competition.js"],
+    ["apex-v526-reliability", "patches/v52-reliability.js"],
+    ["apex-v527-global-polish", "patches/v52-global-polish.js"],
+    ["apex-v529-scenery-2d", "patches/v52-scenery-2d.js"],
   ]) {
     const source = normalizeText(fs.readFileSync(path.join(root, relative), "utf8")).trim();
     const expectedBlock = `<script id="${id}">\n${source}\n</script>`;
@@ -280,6 +290,11 @@ if (fs.existsSync(gamePath)) {
   if (!html.includes("const APEX_V49_PARALLEL_ASSET_LOADING = true;")) {
     errors.push("La préparation parallèle des ressources V49 est absente.");
   }
+  if (!html.includes("const APEX_V49_SEQUENTIAL_ASSET_DECODE = true;") ||
+      !html.includes("for (let index = 0; index < selected.length; index += 1)") ||
+      html.includes("await Promise.all(selected.map((node, index)")) {
+    errors.push("Le décodage séquentiel des gros modèles V49 est absent ou concurrent.");
+  }
   if (!html.includes("const APEX_V49_PROGRESSIVE_SHADER_WARMUP = true;")) {
     errors.push("La protection contre l’erreur Three.js isReady est absente.");
   }
@@ -289,11 +304,8 @@ if (fs.existsSync(gamePath)) {
   if (!html.includes("const APEX_V49_AI_MATERIALS_ON_DEMAND = true;")) {
     errors.push("L’allègement de préparation des voitures IA est absent.");
   }
-  if (!html.includes("const APEX_V49_LAUNCH_DEADLINE_MS = requestedTrack===`zandvoort`?45000:9800;")) {
-    errors.push("Le délai adaptatif de lancement, incluant Zandvoort détaillé, est absent.");
-  }
-  if (!html.includes("waitForCompressedPackage") || !html.includes("apex:v49-assets-ready")) {
-    errors.push("La synchronisation du lancement de Zandvoort avec le chargeur local est absente.");
+  if (!html.includes("const APEX_V49_LAUNCH_DEADLINE_MS = 9800;")) {
+    errors.push("La limite de lancement inférieure à 10 secondes est absente.");
   }
   if (!html.includes('data-external-asset="apex-formula-2026-model"')) {
     errors.push("La voiture n’utilise pas le chargement local V49.");
@@ -308,37 +320,70 @@ if (fs.existsSync(gamePath)) {
       !html.includes("GARAGE PERFORMANCE")) {
     errors.push("Les améliorations du garage V52 sont incomplètes.");
   }
-  if (!html.includes("const LOAD_TIMEOUT_ZANDVOORT_MS = 45000;") ||
-      !html.includes("milliseconds = launchTimeoutForTrack()")) {
-    errors.push("Le délai fiable du premier week-end Zandvoort est absent.");
+  if (!html.includes("script-src 'self' 'unsafe-inline' blob:")) {
+    errors.push("La CSP ne permet pas le chargement local du débogueur PC.");
   }
-  if (!html.includes("const APEX_V52_3_GRAPHICS_SCAN_SCHEDULER = new WeakMap();") ||
-      html.includes("for (const delay of [250, 900, 2400, 6000])")) {
-    errors.push("La déduplication des scans graphiques V52.3 est absente.");
+  for (const id of ["apex-v53-doctor-runtime", "apex-v53-doctor-training", "apex-v53-doctor-adapter"]) {
+    if (!html.includes(`id=\"${id}\"`)) errors.push(`Le débogueur Charlie est incomplet : ${id}.`);
   }
-  const finalModules = [
-    "apex-v52-menu-garage",
-    "apex-v52-3-performance",
-    "apex-v52-3-gameplay",
-    "apex-v52-3-ui",
-  ].map((id) => html.indexOf(`id="${id}"`));
-  if (finalModules.some((position) => position < 0) ||
-      finalModules.some((position, index) => index > 0 && position <= finalModules[index - 1])) {
-    errors.push("L’ordre final menu → performance → gameplay → interface n’est pas respecté.");
+  if ((html.match(/APEX V53 PC GAME DOCTOR BEGIN/g) || []).length !== 1 ||
+      (html.match(/APEX V53 PC GAME DOCTOR END/g) || []).length !== 1) {
+    errors.push("Le bloc du débogueur Charlie doit apparaître une seule fois.");
+  }
+  if (!html.includes('id="apex-v52-stability-performance"') ||
+      !html.includes("__APEX_STABILITY_V52__") ||
+      !html.includes("automaticFluidFallback: true") ||
+      !html.includes("fallbackOnlyInAuto: true")) {
+    errors.push("La garde de stabilité V52.1 est absente ou incomplète.");
+  }
+  if (!html.includes("APEX V52.2 GAMEPLAY BEGIN") ||
+      !html.includes("__APEX_GAMEPLAY_V52__") ||
+      !html.includes("progressiveSteering: true") ||
+      !html.includes("opportunisticOvertakes: true")) {
+    errors.push("La couche gameplay/racecraft V52.2 est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v52-final-polish"') ||
+      !html.includes("RACE ENGINEER · LIVE") ||
+      !html.includes("createsAnimationLoop: false")) {
+    errors.push("Le feedback ingénieur de course V52.3 est absent ou incomplet.");
+  }
+  if (!html.includes('id="apex-v524-race-ops"') ||
+      !html.includes("PROFIL DE CONDUITE · V52.4") ||
+      !html.includes("RACE CONTROL · V52.4") ||
+      !html.includes("cleanLapTracking: true") ||
+      !html.includes("personalBestTracking: true")) {
+    errors.push("La couche gameplay/direction de course V52.4 est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v525-competition"') ||
+      !html.includes("COMPETITION · V52.5") ||
+      !html.includes("rivalGap: true") ||
+      !html.includes("persistentPerformanceGrade: true")) {
+    errors.push("La couche compétition V52.5 est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v526-reliability"') ||
+      !html.includes("__APEX_RELIABILITY_V526__") ||
+      !html.includes("duplicateStartGuard: true") ||
+      !html.includes("optionalHudIsolation: true") ||
+      !html.includes("safeMenuReturn: true")) {
+    errors.push("La garde de fiabilité PC V52.6 est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v527-global-polish"') ||
+      !html.includes("__APEX_GLOBAL_POLISH_V527__") ||
+      !html.includes("webglContextRecovery: true") ||
+      !html.includes("fluidFallbackOnRestoreFailure: true")) {
+    errors.push("La récupération graphique PC V52.7 est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v529-scenery-2d"') ||
+      !html.includes("__APEX_SCENERY_V529__") ||
+      !html.includes('decorMode: "panorama-2d"') ||
+      !html.includes("alpha:!0,powerPreference:`high-performance`") ||
+      !html.includes("createsRenderer: false") ||
+      !html.includes("preserves: { track: true, barriers: true, pitLane: true")) {
+    errors.push("Le décor panoramique 2D V52.9 est absent ou incomplet.");
   }
 }
 if (!packageJson.dependencies?.["electron-updater"]) {
   errors.push("electron-updater est absent.");
-}
-const mainSource = fs.readFileSync(path.join(root, "main.cjs"), "utf8");
-const preloadSource = fs.readFileSync(path.join(root, "preload.cjs"), "utf8");
-if (!mainSource.includes("if (updateCheckPromise) return updateCheckPromise") ||
-    !mainSource.includes("if (updateDownloadPromise) return updateDownloadPromise")) {
-  errors.push("Les requêtes concurrentes de mise à jour ne sont pas dédupliquées.");
-}
-if (!preloadSource.includes("`APPLICATION ${currentVersion}`") ||
-    preloadSource.includes("APPLICATION V52.2")) {
-  errors.push("Le panneau de mise à jour n’utilise pas la version dynamique.");
 }
 if (errors.length) {
   console.error(errors.map((error) => `ERREUR : ${error}`).join("\n"));

@@ -23,10 +23,6 @@ function replaceBlock(source, start, end, replacement) {
   return `${source.slice(0, first)}${replacement}${source.slice(last + end.length)}`;
 }
 
-function escapeRegExp(value) {
-  return String(value).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 let html = fs.readFileSync(gameFile, "utf8");
 html = replaceBlock(html, "/* APEX V51 ZANDVOORT CORE BEGIN */", "/* APEX V51 ZANDVOORT CORE END */", "");
 html = replaceBlock(html, '<script id="apex-v51-polish">', "</script>", "");
@@ -37,43 +33,6 @@ const zandvoortConfig = "requiredObjects:[`GP_TRACK_SURFACE_5891M`,`INTERNATIONA
 if (!html.includes("zandvoort:Object.freeze({id:`zandvoort`")) {
   html = requireReplace(html, silverstoneTail, zandvoortConfig, "configuration du circuit");
 }
-
-// The world-map router intentionally refuses to launch a circuit that has no
-// canonical control in #circuit-options. Keep the fifth control present once,
-// including when this injector is run again from an already patched build.
-const silverstoneCircuitButton = '              <button type="button" data-value="silverstone" role="radio" aria-checked="false">SILVERSTONE</button>';
-const zandvoortCircuitButton = '              <button type="button" data-value="zandvoort" role="radio" aria-checked="false">ZANDVOORT</button>';
-if (!html.includes(zandvoortCircuitButton)) {
-  html = requireReplace(
-    html,
-    silverstoneCircuitButton,
-    `${silverstoneCircuitButton}\n${zandvoortCircuitButton}`,
-    "contrôle canonique Zandvoort",
-  );
-}
-html = html.replace(
-  new RegExp(`(?:\\n${escapeRegExp(zandvoortCircuitButton)})+`, "g"),
-  `\n${zandvoortCircuitButton}`,
-);
-
-const silverstoneCircuitColor = '      #circuit-options button[data-value=silverstone].selected{border-color:#b7d6ef;color:#eef8ff}';
-const zandvoortCircuitColor = '      #circuit-options button[data-value=zandvoort].selected{border-color:#ff9a38;color:#ffd2a8}';
-if (!html.includes(zandvoortCircuitColor)) {
-  html = requireReplace(
-    html,
-    silverstoneCircuitColor,
-    `${silverstoneCircuitColor}\n${zandvoortCircuitColor}`,
-    "couleur du contrôle Zandvoort",
-  );
-}
-html = html.replace(
-  new RegExp(`(?:\\n${escapeRegExp(zandvoortCircuitColor)})+`, "g"),
-  `\n${zandvoortCircuitColor}`,
-);
-html = html.replace(
-  "#circuit-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}",
-  "#circuit-options{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}",
-);
 
 html = html
   .replaceAll("`spa`,`monaco`,`monza`,`silverstone`", "`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`")
@@ -97,24 +56,13 @@ html = html
   .replace(/"spa", "monaco", "monza", "silverstone"(?:, "zandvoort")+/g, '"spa", "monaco", "monza", "silverstone", "zandvoort"')
   .replace(/"spa","monaco","monza","silverstone"(?:,"zandvoort")+/g, '"spa","monaco","monza","silverstone","zandvoort"');
 
-const v30SilverstoneBlock = "    silverstone:Object.freeze({\n      id:`silverstone`,\n      name:`SILVERSTONE`,\n      short:`SIL`,\n      country:`ROYAUME-UNI`,\n      countryCode:`GB`,\n      latitude:52.0786,\n      longitude:-1.0169,\n      length:`5,891 KM`,\n      turns:`18 VIRAGES`,\n      color:`#a397ff`\n    })";
-const v30ZandvoortBlock = "    zandvoort:Object.freeze({\n      id:`zandvoort`,\n      name:`ZANDVOORT`,\n      short:`ZAN`,\n      country:`PAYS-BAS`,\n      countryCode:`NL`,\n      latitude:52.3888,\n      longitude:4.5409,\n      length:`4,259 KM`,\n      turns:`14 VIRAGES`,\n      color:`#ff9a38`\n    })";
-if (!html.includes(v30ZandvoortBlock)) {
-  html = html.replace(v30SilverstoneBlock, `${v30SilverstoneBlock},\n${v30ZandvoortBlock}`);
-}
 html = html.replace(
-  new RegExp(`(?:,\\n${escapeRegExp(v30ZandvoortBlock)})+`, "g"),
-  `,\n${v30ZandvoortBlock}`,
+  "    silverstone:Object.freeze({\n      id:`silverstone`,\n      name:`SILVERSTONE`,\n      short:`SIL`,\n      country:`ROYAUME-UNI`,\n      countryCode:`GB`,\n      latitude:52.0786,\n      longitude:-1.0169,\n      length:`5,891 KM`,\n      turns:`18 VIRAGES`,\n      color:`#a397ff`\n    })",
+  "    silverstone:Object.freeze({\n      id:`silverstone`,\n      name:`SILVERSTONE`,\n      short:`SIL`,\n      country:`ROYAUME-UNI`,\n      countryCode:`GB`,\n      latitude:52.0786,\n      longitude:-1.0169,\n      length:`5,891 KM`,\n      turns:`18 VIRAGES`,\n      color:`#a397ff`\n    }),\n    zandvoort:Object.freeze({\n      id:`zandvoort`,\n      name:`ZANDVOORT`,\n      short:`ZAN`,\n      country:`PAYS-BAS`,\n      countryCode:`NL`,\n      latitude:52.3888,\n      longitude:4.5409,\n      length:`4,259 KM`,\n      turns:`14 VIRAGES`,\n      color:`#ff9a38`\n    })"
 );
-
-const v30SilverstonePosition = '      silverstone:Object.freeze({"x":874.3,"y":252.5})';
-const v30ZandvoortPosition = '      zandvoort:Object.freeze({"x":939.2,"y":246.7})';
-if (!html.includes(v30ZandvoortPosition)) {
-  html = html.replace(v30SilverstonePosition, `${v30SilverstonePosition},\n${v30ZandvoortPosition}`);
-}
 html = html.replace(
-  new RegExp(`(?:,\\n${escapeRegExp(v30ZandvoortPosition)})+`, "g"),
-  `,\n${v30ZandvoortPosition}`,
+  '      silverstone:Object.freeze({"x":874.3,"y":252.5})',
+  '      silverstone:Object.freeze({"x":874.3,"y":252.5}),\n      zandvoort:Object.freeze({"x":939.2,"y":246.7})'
 );
 html = html
   .replaceAll("silverstone:`SILVERSTONE`}[id]", "silverstone:`SILVERSTONE`,zandvoort:`ZANDVOORT`}[id]")
@@ -127,24 +75,6 @@ html = html
   .replaceAll("quatre circuits européens", "cinq circuits européens")
   .replaceAll("<strong>04</strong><span>DESTINATIONS", "<strong>05</strong><span>DESTINATIONS")
   .replaceAll('<i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i>', '<i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i>');
-
-html = html.replace(
-  "      silverstone:`ROYAUME-UNI`\n    };",
-  "      silverstone:`ROYAUME-UNI`,\n      zandvoort:`PAYS-BAS`\n    };",
-);
-
-const v19SilverstoneBanner = "silverstone:`SILVERSTONE • GREAT BRITAIN`";
-const v19ZandvoortBanner = "zandvoort:`ZANDVOORT • PAYS-BAS`";
-html = html.replace(
-  new RegExp(`${escapeRegExp(v19SilverstoneBanner)}(?:,${escapeRegExp(v19ZandvoortBanner)})+`, "g"),
-  `${v19SilverstoneBanner},${v19ZandvoortBanner}`,
-);
-const v30MiniBase = '<i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i>';
-const v30MiniZandvoort = '<i style="--mini:#ff9a38"></i>';
-html = html.replace(
-  new RegExp(`(${escapeRegExp(v30MiniBase)})(?:${escapeRegExp(v30MiniZandvoort)})+`, "g"),
-  `$1${v30MiniZandvoort}`,
-);
 
 // Complete the data tables used by the weekend, race engineer and V50 HUD.
 html = html
@@ -165,19 +95,11 @@ if (!html.includes("mapMarkerSvg(`zandvoort`")) {
 const assetTags = `<script id="zandvoort-circuit-model-gzip" type="application/gzip" data-asset-kind="binary" data-track="zandvoort" data-load="on-demand" data-encoding="gzip" data-apex-packed="gzip-base64" data-source-bytes="82706525" data-source-sha256="e6493d8ffb6106e50d24455a6f8fbbec3e7cb8f5444cc87960a94670266176a4" data-packed-bytes="0" data-label="ZANDVOORT 3D"></script>\n<script id="zandvoort-centerline" type="application/octet-stream" data-asset-kind="binary" data-track="zandvoort" data-load="on-demand" data-encoding="float32-le" data-apex-packed="gzip-base64" data-source-bytes="85180" data-source-sha256="a1601cb21aa145e1847c7b988918e0ac311dcafc3ec19d4dbbc915813b78809b" data-packed-bytes="0" data-samples="4259" data-stride="5" data-label="TRAJECTOIRE ZANDVOORT"></script>\n<script id="zandvoort-pitline" type="application/octet-stream" data-asset-kind="binary" data-track="zandvoort" data-load="on-demand" data-encoding="float32-le" data-apex-packed="gzip-base64" data-source-bytes="9108" data-source-sha256="d2348940fc1ffa1232be61a4a571ee9a86faece1617b04a72ac933e7e465ad1c" data-packed-bytes="0" data-samples="759" data-stride="3" data-label="PIT-LANE ZANDVOORT"></script>\n`;
 html = requireReplace(html, '<script id="apex-v42-build-manifest"', `${assetTags}<script id="apex-v42-build-manifest"`, "ressources externes");
 
-// Use views of embedded image data instead of copying tens of megabytes before
-// Blob creates each texture. The decoded pixels and rendered result are exact.
-html = html.replaceAll(
-  "const imageBytes=bytes.slice(binOffset+(bufferView.byteOffset||0),binOffset+(bufferView.byteOffset||0)+bufferView.byteLength)",
-  "const imageBytes=bytes.subarray(binOffset+(bufferView.byteOffset||0),binOffset+(bufferView.byteOffset||0)+bufferView.byteLength)",
-);
-
 const coreAnchor = "var yu=new _u;window.__APEX_FORMULA__=yu;";
 html = requireReplace(html, coreAnchor, `${core}\n${coreAnchor}`, "moteur avant démarrage");
 const closingBody = html.lastIndexOf("</body>");
 if (closingBody < 0) throw new Error("Fermeture HTML introuvable.");
 html = `${html.slice(0, closingBody)}<script id="apex-v51-polish">\n${polish}\n</script>\n${html.slice(closingBody)}`;
-html = html.replace(/\n{3,}(?=\/\* APEX V51 ZANDVOORT CORE BEGIN \*\/)/g, "\n\n");
 
 fs.writeFileSync(gameFile, html);
 console.log(`V51 intégrée : Zandvoort, cinq circuits, carte, IA, stands, week-end et qualité adaptative.`);

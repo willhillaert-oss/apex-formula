@@ -1,68 +1,34 @@
-# APEX FORMULA 2026 V52.3 — application Windows
+# APEX FORMULA 2026 V52 — application Windows
 
-Révision actuelle : **0.52.3**. Cette mise à jour améliore le gameplay, les
-week-ends, les stands, le menu, le garage, la stabilité graphique et la chaîne
-de mise à jour. Les 15 ressources binaires, les cinq circuits et la voiture 3D
-de la V52 sont toujours conservés octet par octet.
+Révision actuelle : **0.52.9**. Cette V52 améliore profondément le menu et le
+garage sans alourdir le moteur de course. La V51 reste conservée séparément et
+peut toujours être réinstallée.
+
+La couche PC **V52.1 Stability Guard** corrige aussi l’affichage du diagnostic
+V52, réinitialise les commandes si la fenêtre perd le focus et protège les
+machines limitées avec un passage automatique en mode Fluide uniquement quand
+le joueur a choisi **AUTO**. Le décor essentiel et les voitures restent visibles.
+
+La couche **V52.2 Gameplay/Racecraft** améliore le ressenti de conduite et les
+duels sans ajouter de moteur parallèle : direction progressive sensible à la
+vitesse, courbe de freinage analogique, traction adaptée à la surface, IA qui
+gère mieux les écarts et tente des dépassements quand une voie est libre,
+feedback de limites de piste et indication des tours propres.
+
+## Débogueur PC intégré (Charlie Game Doctor V4.2)
+
+Cette édition revient volontairement à la version PC : le débogueur est chargé
+hors ligne après le moteur et surveille les erreurs, les FPS, WebGL, les états
+de course et les chargements de circuits. Le panneau est disponible avec
+`Ctrl` + `Maj` + `D` (ou le bouton `GD`). Les rapports sont conservés dans
+`%APPDATA%/APEX FORMULA 2026/game-doctor-reports/`, sans envoyer de données sur
+Internet. Consulte [GAME_DOCTOR_PC.md](GAME_DOCTOR_PC.md) pour le détail et les
+commandes de lancement.
 
 Ce dépôt contient l’application Windows APEX FORMULA. Le jeu n’est pas livré
 comme une page HTML à ouvrir dans un navigateur : GitHub Actions fabrique un
 installateur `.exe`, puis les versions suivantes peuvent remplacer
 l’application installée sans désinstallation et sans effacer la progression.
-
-## Nouveauté V52.3 : amélioration intégrale et fiable
-
-- freinage Assisté/Sport plus mordant et progressif, avec arbitrage propre si
-  l’accélérateur et le frein sont pressés ensemble ; le mode Pro reste intact ;
-- demandes d’arrêt dédupliquées, sélection des pneus verrouillée pendant le
-  service et immobilisation stricte de la voiture au box ;
-- journal léger de session et reprise au hub après une interruption, sans
-  inventer un résultat ni reprendre dans un état physique corrompu ;
-- correction des qualifications : retirer les IA éliminées ne détruit plus les
-  matériaux ou géométries encore partagés par les voitures en piste ;
-- délai de sécurité de 10 secondes pour Spa, Monaco, Monza et Silverstone ; le
-  premier chargement du modèle Zandvoort détaillé dispose de 45 secondes pour
-  éviter une fausse erreur sur les PC plus lents ;
-- analyses graphiques complètes dédupliquées : une passe immédiate et une passe
-  stabilisée remplacent cinq traversées successives de toute la scène ;
-- libération des données 3D brutes après construction, nettoyage entre le menu
-  et la grille, protection de visibilité des carrosseries et du circuit ;
-- récupération après perte du contexte WebGL, remise à zéro des commandes et
-  de l’horloge après un changement de fenêtre, retour propre après une erreur ;
-- navigation complète du menu et du garage au clavier et à la manette, piège
-  de focus accessible, badge de manette et bouton de réessai du Garage 3D ;
-- préférences protégées par somme de contrôle, sauvegarde roulante et
-  récupération automatique sans remplacer une livrée personnalisée active ;
-- vérifications et téléchargements de mise à jour dédupliqués pour éviter les
-  requêtes concurrentes ; version affichée directement depuis l’application ;
-- construction GitHub auto-synchronisée : les modules et le manifeste ne
-  peuvent plus rester accidentellement sur l’ancienne révision ;
-- suite de tests V48 à V52.3, Zandvoort, paquet runtime et garde SHA-256 des
-  15 ressources exécutée avant la création de l’installateur.
-
-## Nouveauté V52.2 : V52 originale, mémoire allégée
-
-- voiture 3D originale protégée : **34 539 384 octets**, SHA-256
-  `5407fce59fddea3fae251a04b4a8a8e2c71a956ca459f80f57a4422990bd36dd` ;
-- aucun modèle, matériau, maillage, texture ou circuit recompressé ou dégradé ;
-- préchauffage lourd de la voiture supprimé au démarrage : 34,5 Mo lus en
-  avance auparavant, 0 octet désormais ;
-- cache du processus principal réduit de 128 Mio à 4 Mio, avec refus de mettre
-  en cache un modèle de plus de 1 Mio ;
-- modèles de voiture et de circuit différés jusqu’au moment où le moteur les
-  demande réellement ; seules les petites trajectoires peuvent être préparées ;
-- préchargement au simple survol supprimé : la sélection d’un circuit ne
-  déclenche plus la lecture prématurée de dizaines de mégaoctets ;
-- suppression d’une copie complète d’ArrayBuffer lorsque le fichier lu peut
-  être transmis directement au renderer ;
-- livrées proposées corrigées : une livrée officielle sélectionnée remplace
-  bien l’aperçu personnalisé dans le garage et reste la livrée utilisée en
-  course ;
-- application Windows limitée aux fichiers nécessaires au runtime, avec
-  sources, tests, documentation, cartes source et locales inutiles exclus de
-  l’installateur ;
-- garde automatique qui refuse la construction si un seul octet de la voiture
-  ou d’un circuit diffère de la V52 originale.
 
 ## Nouveauté V52 : menu premium et garage performance
 
@@ -91,6 +57,106 @@ l’application installée sans désinstallation et sans effacer la progression.
 - inventaires internes corrigés : cinq circuits uniques et compteur toujours
   affiché à 5.
 
+## Gameplay V52.2 : pilotage et duels améliorés
+
+- direction progressive avec zone morte, lissage et réduction contrôlée de la
+  sensibilité à haute vitesse pour éviter les écarts brusques au clavier ou à
+  la manette ;
+- freinage analogique mieux dosé tout en conservant 100 % de pression lorsque
+  la commande est enfoncée à fond ;
+- traction ajustée en fonction de la gomme, de l’humidité, de l’herbe et des
+  vibreurs, avec accélération plus progressive en mode Assisté/Sport ;
+- commandes des stands entièrement préservées : le limiteur, le service et le
+  blocage de sécurité restent prioritaires ;
+- IA plus propre dans le trafic : ralentissement en suivi, recherche d’une
+  voie libre et dépassement opportuniste sans téléportation ni accélération
+  artificielle ;
+- directeur de course enrichi avec avertissement de limites de piste et
+  confirmation des tours propres ;
+- rapport `window.__APEX_GAMEPLAY_V52__` disponible pour le débogueur Charlie ;
+- aucun renderer, canvas, boucle d’animation ou moteur physique parallèle.
+
+## Finition V52.3 : ingénieur de course et feedback en direct
+
+- nouveau panneau **RACE ENGINEER · LIVE** pendant la course avec position,
+  tour, vitesse, rapport, gomme, ERS, DRS et intégrité de la voiture ;
+- barres de gomme restante et d’énergie ERS mises à jour depuis la télémétrie
+  canonique, sans recalculer la physique ;
+- conseils contextuels pour les dégâts critiques, la gomme usée, les freins
+  chauds, les pneus pluie et l’entrée dans la pit-lane ;
+- delta du dernier tour comparé au meilleur tour lorsque la séance le fournit ;
+- panneau réductible avec le raccourci `F2`, adapté aux petits écrans et au
+  mode de mouvement réduit ;
+- retour au menu propre et aucun second renderer, canvas, moteur physique,
+  réseau ou boucle de rendu : le panneau se branche sur le HUD existant.
+
+## V52.4 : conduite, direction de course et tours propres
+
+- trois profils de conduite persistants — **Assisté**, **Sport** et **Pro** —
+  accessibles dans le centre de course ou avec `F7` ; ils utilisent les
+  réglages progressifs déjà validés par la couche gameplay V52.2 ;
+- panneau **RACE CONTROL** pendant la course : drapeau vert, jaune, bleu,
+  rouge, pit-lane ou arrivée, avec une consigne lisible et non intrusive ;
+- validation des tours : un passage prolongé dans l’herbe, le gravier ou hors
+  des limites invalide uniquement le tour en cours, sans téléportation et sans
+  modifier la géométrie de collision ;
+- chronométrage de la séance : dernier tour, delta par rapport au meilleur,
+  nombre de tours propres et meilleur personnel par circuit/séance ;
+- réinitialisation propre des statistiques au lancement et au retour au menu,
+  protection contre un double branchement des méthodes du moteur et rapport
+  `window.__APEX_RACE_OPS_V524_REPORT__` pour Charlie Game Doctor ;
+- aucun nouveau renderer, canvas, moteur physique, boucle d’image ou appel
+  réseau : la couche se branche sur la boucle fixe, le HUD et la télémétrie
+  canoniques pour rester légère.
+
+## V52.5 : compétition et performance de séance
+
+- écarts de course vers la voiture devant, avec repli propre sur la distance
+  calculée quand le moteur ne fournit pas encore un écart chronométrique ;
+- secteur courant, dernier temps et delta par rapport au meilleur secteur quand
+  la télémétrie de la séance les expose ;
+- objectifs adaptés au contexte : trois tours propres en essais, meilleur tour
+  en qualification, rythme et gestion de gomme en course ;
+- note de performance de 0 à 100 et grade A à E, sauvegardés par circuit et
+  séance pour suivre les progrès sans toucher à la sauvegarde du week-end ;
+- appel rapide de l’ingénieur avec `F6`, qui réutilise la stratégie V50 et ne
+  crée pas une seconde logique de pit-stop ;
+- aucune ressource 3D supplémentaire, aucun réseau, renderer, canvas ou boucle
+  d’image : les informations sont calculées depuis les entrants et le HUD
+  existants.
+
+## V52.6 : fiabilité PC et corrections de démarrage
+
+- garde anti-double-clic : deux demandes de lancement rapprochées partagent la
+  même promesse et ne créent plus deux chargements concurrents du circuit ;
+- panneaux RACE CONTROL et COMPETITION isolés : une donnée temporairement
+  incomplète ne peut plus interrompre la boucle physique ou afficher un faux
+  écran de démarrage en erreur ;
+- sauvegarde des notes de performance mise en mémoire puis écrite au plus une
+  fois par seconde, ce qui évite les blocages de `localStorage` pendant une
+  course et conserve un flush au lancement suivant ou au retour menu ;
+- retour au menu nettoyé : les panneaux de course sont masqués et l’état de
+  lancement est réarmé sans toucher aux records, livrées ou réglages ;
+- aucun nouvel asset, renderer, réseau ou boucle d’image : cette correction
+  reste légère et compatible avec les PC qui avaient le message « pas assez
+  puissant ».
+
+## V52.7 : finition globale et récupération graphique
+
+- préchargement des circuits sérialisé : un survol rapide de plusieurs cartes
+  ne lance plus plusieurs lectures de gros modèles en parallèle ; la dernière
+  destination demandée est préparée ensuite, avec un pic mémoire réduit ;
+- cache Electron strictement borné : si la limite est atteinte, un modèle reste
+  temporaire au lieu de faire dépasser le budget mémoire et de provoquer la
+  disparition du rendu ;
+- récupération WebGL : si le pilote graphique perd puis restaure le contexte,
+  le jeu nettoie les commandes, réapplique la qualité active et affiche l’état
+  au joueur ; en cas d’échec, il bascule proprement en mode Fluide ;
+- instrumentation Charlie enrichie avec les pertes/restaurations de contexte,
+  le circuit actif et la dernière erreur utile ;
+- aucune texture, aucun circuit et aucun moteur supplémentaire : la V52.7
+  renforce le chemin PC existant sans alourdir le téléchargement.
+
 ## Nouveauté V51 : Zandvoort complet
 
 - cinquième circuit sélectionnable sur la carte aux Pays-Bas ;
@@ -109,6 +175,34 @@ l’application installée sans désinstallation et sans effacer la progression.
   tribunes et sécurité, même en mode Fluide.
 
 La V51 conserve Spa, Monaco, Monza et Silverstone avec toutes leurs fonctions.
+
+## V52.8 : mémoire et chargement allégés
+
+- les gros modèles 3D sont lus et décodés **un par un** : la voiture, le
+  circuit choisi et les données de piste ne se retrouvent plus simultanément
+  en double dans la mémoire pendant le lancement ;
+- les payloads intégrés sont vidés dès qu’ils ont été transférés au moteur,
+  tandis que le circuit reste chargé uniquement lorsqu’il est sélectionné ;
+- le cache Electron reste strictement sous son plafond : un fichier qui ferait
+  dépasser la limite reste temporaire au lieu de faire disparaître les objets
+  3D ou le HUD ;
+- aucun circuit, modèle ou mode de jeu n’est supprimé : l’allègement concerne
+  le pic mémoire et le chargement, pas le contenu jouable.
+
+## V52.9 : décors panoramiques 2D
+
+- la piste, les vibreurs, le runoff, la pit-lane, les murs et les barrières
+  restent les maillages 3D nécessaires à la conduite, aux collisions et à l’IA ;
+- bâtiments, tribunes, arbres, reliefs, parkings, panneaux et foule sont
+  masqués pendant la course puis remplacés par un panorama vectoriel local,
+  adapté à Spa, Monaco, Monza, Silverstone et Zandvoort ;
+- les géométries, matériaux et textures devenus inutiles sont libérés seulement
+  lorsqu’ils ne sont partagés par aucun élément visible ;
+- le renderer canonique devient transparent pour composer correctement la
+  piste avec l’image d’arrière-plan, sans second canvas, moteur physique,
+  boucle de rendu, appel réseau ou nouvel asset ;
+- `window.__APEX_SCENERY_V529__` expose le circuit, le nombre de maillages
+  masqués et les ressources GPU libérées pour Charlie Game Doctor.
 
 ## V50 exceptionnelle : une course plus claire, cohérente et fiable
 
@@ -130,9 +224,7 @@ La V51 conserve Spa, Monaco, Monza et Silverstone avec toutes leurs fonctions.
 - sauvegardes de session contrôlées par empreinte, copie de secours roulante et
   récupération automatique si la sauvegarde principale est endommagée ;
 - lancement atomique : un double clic ne peut plus lancer deux constructions de
-  circuit concurrentes ; les quatre circuits classiques gardent la limite de
-  9,8 secondes et Zandvoort dispose d'un délai adaptatif pouvant aller jusqu'à
-  45 secondes pour préserver son modèle détaillé sur les PC plus lents ;
+  circuit concurrentes ; la limite globale de 10 secondes est conservée ;
 - aucun second moteur 3D, renderer, canvas, système physique ou boucle d’image
   n’est ajouté, afin de préserver les performances de la V49 optimisée ;
 - chaîne de livraison renforcée : la construction refuse la V50 si un module,
@@ -142,26 +234,14 @@ La base V50 conserve Spa, Monaco, Monza et Silverstone, ainsi
 que les graphismes PBR adaptatifs, le garage 3D, les week-ends Standard/Sprint,
 les stands, les dégâts, les cinq gommes et les mises à jour automatiques.
 
-## Nouveauté V52.2 : lancement de Zandvoort corrigé
-
-- ajout du cinquième contrôle interne Zandvoort requis par le routeur Grand Prix ;
-- synchronisation du moteur avec l'arrivée différée du modèle local compressé ;
-- délai de sécurité adaptatif : le chargement s'arrête dès que la piste est prête,
-  mais ne déclenche plus une fausse erreur à 9,8 secondes sur un PC plus lent ;
-- paquet gzip libéré avant la construction du monde et textures lues sans copie
-  intermédiaire, sans changer le modèle, les textures ou le rendu ;
-- test dédié du chemin carte du monde → Zandvoort → course et identifiant gzip
-  corrigé dans le test Electron.
-
-## Améliorations V49.4 conservées : premier week-end et chargement protégé
+## Nouveauté V49.4 : premier week-end corrigé et lancement en moins de 10 secondes
 
 - suppression de la compilation complète et concurrente des shaders qui
   provoquait l’erreur `Cannot read properties of undefined (reading 'isReady')` ;
 - les shaders visibles sont désormais préparés progressivement par le rendu
   normal, sans tâche graphique concurrente instable ;
 - un délai global de 9,8 secondes couvre la construction du circuit et de la
-  grille pour Spa, Monaco, Monza et Silverstone ; Zandvoort utilise le délai
-  adaptatif V52.2 à cause de son modèle 3D beaucoup plus volumineux ;
+  grille, avec retour d’erreur propre au lieu d’un chargement interminable ;
 - chaque nouvelle séance d’un week-end est elle aussi limitée à 10 secondes ;
 - les matériaux des centaines de micro-détails masqués sur les voitures IA ne
   sont plus clonés inutilement, ce qui réduit le temps et la mémoire du premier
@@ -285,13 +365,13 @@ Les références officielles et les adaptations réalisées sont détaillées da
 - pause sûre en cas de perte de focus et HUD complet/essentiel avec `V` ;
 - chargement protégé, diagnostic et mise à jour automatique.
 
-Pour passer à la V52.3, commence par
-[MISE_A_JOUR_V52_3_GITKRAKEN.md](MISE_A_JOUR_V52_3_GITKRAKEN.md).
+Pour passer à la V52, commence par
+[MISE_A_JOUR_V52_GITKRAKEN.md](MISE_A_JOUR_V52_GITKRAKEN.md).
 
 ## Architecture du dépôt
 
 ```text
-APEX_FORMULA_APPLICATION_V52_3/
+APEX_FORMULA_APPLICATION_V52/
 ├── .github/workflows/build-windows.yml
 ├── assets/
 │   ├── icon.ico
@@ -318,7 +398,7 @@ de `game/assets-runtime`.
 
 ```powershell
 npm ci
-npm run sync:patches
+npm run prepare:game
 npm run verify
 npm start
 ```

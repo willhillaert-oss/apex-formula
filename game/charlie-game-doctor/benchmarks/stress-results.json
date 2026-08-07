@@ -1,0 +1,58 @@
+{
+  "schema": "charlie-game-doctor-stress/v4",
+  "generatedAt": "2026-08-05T10:24:17.593Z",
+  "doctorVersion": "4.2.0",
+  "environment": {
+    "node": "v24.14.0",
+    "platform": "linux",
+    "architecture": "x64"
+  },
+  "summary": {
+    "total": 5,
+    "passed": 5,
+    "totalOperations": 6631,
+    "totalDurationMs": 1072.198
+  },
+  "results": [
+    {
+      "scenario": "Tempête d’incidents bornée",
+      "operations": 5000,
+      "durationMs": 872.795,
+      "operationsPerSecond": 5728.725,
+      "assertion": "150 incidents et 300 breadcrumbs maximum",
+      "passed": true
+    },
+    {
+      "scenario": "Rafale de récupérations vérifiées",
+      "operations": 250,
+      "durationMs": 60.083,
+      "operationsPerSecond": 4160.889,
+      "assertion": "250/250 corrections validées",
+      "passed": true
+    },
+    {
+      "scenario": "Pression snapshots et confidentialité",
+      "operations": 1201,
+      "durationMs": 12.437,
+      "operationsPerSecond": 96570.105,
+      "assertion": "Historique borné, secret masqué, checksum valide",
+      "passed": true
+    },
+    {
+      "scenario": "Gauntlet de régressions différées",
+      "operations": 60,
+      "durationMs": 32.565,
+      "operationsPerSecond": 1842.479,
+      "assertion": "20 rechutes détectées, 40 corrections stables",
+      "passed": true
+    },
+    {
+      "scenario": "Orchestrateur sous tempête concurrente",
+      "operations": 120,
+      "durationMs": 94.318,
+      "operationsPerSecond": 1272.297,
+      "assertion": "120/120, pic global 8/8, pic local 2/3, aucun timeout",
+      "passed": true
+    }
+  ]
+}

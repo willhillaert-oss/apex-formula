@@ -351,34 +351,11 @@
     }
   }
 
-  const APEX_V52_3_GRAPHICS_SCAN_SCHEDULER = new WeakMap();
-  const APEX_V52_3_GRAPHICS_SCAN_STATS = { requests: 0, immediate: 0, deferred: 0, cancelled: 0 };
-  window.__APEX_V52_3_GRAPHICS_SCAN_STATS__ = APEX_V52_3_GRAPHICS_SCAN_STATS;
-
   function scheduleScans(world, reason) {
-    const target = resolveWorld(world) || resolveWorld();
-    if (!target) return;
-    APEX_V52_3_GRAPHICS_SCAN_STATS.requests += 1;
-    let state = APEX_V52_3_GRAPHICS_SCAN_SCHEDULER.get(target);
-    if (!state) {
-      state = { generation: 0, handle: 0 };
-      APEX_V52_3_GRAPHICS_SCAN_SCHEDULER.set(target, state);
+    scan(world, reason);
+    for (const delay of [250, 900, 2400, 6000]) {
+      setTimeout(() => scan(resolveWorld() || world, `${reason}-${delay}`), delay);
     }
-    state.generation += 1;
-    const generation = state.generation;
-    if (state.handle) {
-      window.clearTimeout?.(state.handle);
-      state.handle = 0;
-      APEX_V52_3_GRAPHICS_SCAN_STATS.cancelled += 1;
-    }
-    APEX_V52_3_GRAPHICS_SCAN_STATS.immediate += 1;
-    scan(target, reason);
-    state.handle = setTimeout(() => {
-      state.handle = 0;
-      if (state.generation !== generation) return;
-      APEX_V52_3_GRAPHICS_SCAN_STATS.deferred += 1;
-      scan(resolveWorld() || target, `${reason}-settled`);
-    }, 1800);
   }
 
   function wrapWorld(world) {

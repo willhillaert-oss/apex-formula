@@ -9,10 +9,10 @@ const sourceFile = path.join(root, "patches", "v49-fast-loading.js");
 const marker = '<script id="apex-v49-fast-loading">';
 const transportMarker = "const APEX_V49_EXTERNAL_ASSET_TRANSPORT = true;";
 const parallelMarker = "const APEX_V49_PARALLEL_ASSET_LOADING = true;";
+const sequentialDecodeMarker = "const APEX_V49_SEQUENTIAL_ASSET_DECODE = true;";
 const progressiveShaderMarker = "const APEX_V49_PROGRESSIVE_SHADER_WARMUP = true;";
 const aiMaterialMarker = "const APEX_V49_AI_MATERIALS_ON_DEMAND = true;";
-const legacyLaunchDeadlineMarker = "const APEX_V49_LAUNCH_DEADLINE_MS = 9800;";
-const launchDeadlineMarker = "const APEX_V49_LAUNCH_DEADLINE_MS = requestedTrack===`zandvoort`?45000:9800;";
+const launchDeadlineMarker = "const APEX_V49_LAUNCH_DEADLINE_MS = 9800;";
 const threeReadyMarker = "this.APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD=!0,";
 const brokenThreeReadyMarker = "const APEX_V49_THREE_COMPILE_ASYNC_ISREADY_GUARD = true;";
 
@@ -22,7 +22,6 @@ if (source.toLowerCase().includes("</script")) {
 }
 
 let html = fs.readFileSync(gameFile, "utf8");
-html = html.replaceAll(legacyLaunchDeadlineMarker, launchDeadlineMarker);
 
 if (!html.includes(transportMarker)) {
   const storeNeedle = "const apexV42Store = new Map();";
@@ -36,14 +35,35 @@ if (!html.includes(transportMarker)) {
   if (!assetId) return null;
   apexV42Stage(\"LECTURE LOCALE OPTIMISÉE\", label);
   let payload = null;
+  let desktopReadError = null;
   if (typeof window.apexDesktop?.readGameAsset === \"function\") {
-    payload = await window.apexDesktop.readGameAsset(assetId);
-  } else if (node.dataset.externalFile) {
-    const response = await fetch(new URL(node.dataset.externalFile, location.href));
-    if (!response.ok) throw new Error(\`\${label} : fichier local inaccessible (\${response.status}).\`);
-    payload = await response.arrayBuffer();
+    try {
+      payload = await window.apexDesktop.readGameAsset(assetId);
+    } catch (error) {
+      // Une ancienne preload ou un cache IPC invalide ne doit pas empêcher
+      // le lancement : le fichier embarqué dans assets-runtime reste le
+      // transport de secours, notamment après une mise à jour partielle.
+      desktopReadError = error;
+    }
   }
-  if (!payload) throw new Error(\`\${label} : transport local V49 indisponible. Lance l’application Windows.\`);
+  if (!payload && node.dataset.externalFile) {
+    try {
+      const response = await fetch(new URL(node.dataset.externalFile, location.href));
+      if (!response.ok) throw new Error(\`fichier local inaccessible (\${response.status})\`);
+      payload = await response.arrayBuffer();
+    } catch (error) {
+      const ipcDetail = desktopReadError
+        ? \` IPC : \${desktopReadError?.message || desktopReadError}.\`
+        : \"\";
+      throw new Error(\`\${label} : lecture locale impossible.\${ipcDetail} \${error?.message || error}\`);
+    }
+  }
+  if (!payload) {
+    const ipcDetail = desktopReadError
+      ? \` (IPC : \${desktopReadError?.message || desktopReadError})\`
+      : \"\";
+    throw new Error(\`\${label} : transport local V49 indisponible\${ipcDetail}. Lance l’application Windows.\`);
+  }
   const bytes = payload instanceof ArrayBuffer
     ? new Uint8Array(payload)
     : ArrayBuffer.isView(payload)
@@ -122,6 +142,41 @@ ${prepareNeedle}`;
   );
 }
 
+/* Keep the transport idempotent when game-parts already contain an older
+ * injected V49 block.  Without this refresh, correcting the reader source
+ * would have no effect until somebody manually regenerated every part. */
+const legacyExternalReader = /  let payload = null;\n  if \(typeof window\.apexDesktop\?\.readGameAsset === "function"\) \{[\s\S]*?  if \(!payload\) throw new Error\(`\$\{label\} : transport local V49 indisponible\. Lance l’application Windows\.`\);\n/;
+const resilientExternalReader = [
+  "  let payload = null;",
+  "  let desktopReadError = null;",
+  "  if (typeof window.apexDesktop?.readGameAsset === \"function\") {",
+  "    try {",
+  "      payload = await window.apexDesktop.readGameAsset(assetId);",
+  "    } catch (error) {",
+  "      // Une ancienne preload ou un cache IPC invalide ne doit pas empêcher",
+  "      // le lancement : assets-runtime fournit un secours local fiable.",
+  "      desktopReadError = error;",
+  "    }",
+  "  }",
+  "  if (!payload && node.dataset.externalFile) {",
+  "    try {",
+  "      const response = await fetch(new URL(node.dataset.externalFile, location.href));",
+  "      if (!response.ok) throw new Error(`${label} : fichier local inaccessible (${response.status}).`);",
+  "      payload = await response.arrayBuffer();",
+  "    } catch (error) {",
+  "      const ipcDetail = desktopReadError ? ` IPC : ${desktopReadError?.message || desktopReadError}.` : \"\";",
+  "      throw new Error(`${label} : lecture locale impossible.${ipcDetail} ${error?.message || error}`);",
+  "    }",
+  "  }",
+  "  if (!payload) {",
+  "    const ipcDetail = desktopReadError ? ` (IPC : ${desktopReadError?.message || desktopReadError})` : \"\";",
+  "    throw new Error(`${label} : transport local V49 indisponible${ipcDetail}. Lance l’application Windows.`);",
+  "  }",
+].join("\n") + "\n";
+if (legacyExternalReader.test(html)) {
+  html = html.replace(legacyExternalReader, resilientExternalReader);
+}
+
 if (!html.includes(parallelMarker)) {
   if (!html.includes(transportMarker)) throw new Error("Transport V49 absent avant l’optimisation parallèle.");
   html = html.replace(transportMarker, `${transportMarker}\n${parallelMarker}`);
@@ -137,6 +192,25 @@ if (!html.includes(parallelMarker)) {
     "  apexV42Report.progress = 100;\n}",
     "  apexV42Report.progress = 100;\n  window.dispatchEvent(new CustomEvent(\"apex:v49-assets-ready\"));\n}",
   );
+}
+
+/* Decode large external models one at a time.  The files remain on-demand,
+ * but avoiding simultaneous ArrayBuffer/GLB decoding keeps the peak memory
+ * low on modest PCs and prevents the renderer from losing its scene. */
+if (!html.includes(sequentialDecodeMarker)) {
+  if (!html.includes(transportMarker)) throw new Error("Transport V49 absent avant l’optimisation mémoire.");
+  html = html.replace(transportMarker, `${transportMarker}\n${sequentialDecodeMarker}`);
+  const parallel = `  await Promise.all(selected.map((node, index) =>
+    apexV42PrepareAsset(node, index + 1, selected.length)
+  ));`;
+  const sequential = `  for (let index = 0; index < selected.length; index += 1) {
+    await apexV42PrepareAsset(selected[index], index + 1, selected.length);
+  }`;
+  if (html.includes(parallel)) {
+    html = html.replace(parallel, sequential);
+  } else if (!html.includes(sequential)) {
+    throw new Error("Boucle de préparation V42 introuvable pour l’optimisation mémoire.");
+  }
 }
 
 /* Defensive fix for the exact Three.js stack reported as game.js:4108. */

@@ -7,9 +7,7 @@
   const MODEL_ID=`zandvoort-circuit-model`;
   const COMPRESSED_ID=`zandvoort-circuit-model-gzip`;
   const EXPECTED_GLB_BYTES=143317556;
-  const ASSET_READY_EVENT=`apex:v49-assets-ready`;
-  const ASSET_WAIT_TIMEOUT_MS=30000;
-  const state={prepared:false,preparing:null,bytes:null,compressedBytes:0,decodedBytes:0,released:false,compressedReleasedBeforeBuild:false,waitingForAssets:false,waitedForAssetLoader:false,assetWaitMs:0,hiddenMicroDetails:0,lastError:``};
+  const state={prepared:false,preparing:null,bytes:null,compressedBytes:0,decodedBytes:0,released:false,hiddenMicroDetails:0,lastError:``};
 
   function status(message){
     const element=typeof document!==`undefined`?document.getElementById(`loading-status`):null;
@@ -23,63 +21,18 @@
     return bytes
   }
 
-  function compressedPackage(){
-    const bytes=root.__APEX_ASSETS__?.get?.(COMPRESSED_ID);
-    return bytes instanceof Uint8Array?bytes:null
-  }
-
-  async function waitForCompressedPackage(){
-    const ready=compressedPackage();
-    if(ready)return ready;
-    if(typeof root.addEventListener!==`function`)throw Error(`Le chargeur local de Zandvoort n'est pas disponible.`);
-
-    const started=typeof performance!==`undefined`?performance.now():Date.now();
-    state.waitingForAssets=true;
-    state.waitedForAssetLoader=true;
-    try{
-      return await new Promise((resolve,reject)=>{
-        let settled=false,pollHandle=0,timeoutHandle=0;
-        const cleanup=()=>{
-          root.removeEventListener?.(ASSET_READY_EVENT,check);
-          if(pollHandle)root.clearInterval?.(pollHandle);
-          if(timeoutHandle)root.clearTimeout?.(timeoutHandle)
-        };
-        const finish=(callback,value)=>{
-          if(settled)return;
-          settled=true,cleanup(),callback(value)
-        };
-        const check=()=>{
-          const bytes=compressedPackage();
-          if(bytes)return finish(resolve,bytes);
-          const loaderError=root.__APEX_DESKTOP_ASSET_REPORT__?.error;
-          if(loaderError)finish(reject,Error(`Zandvoort : ${loaderError}`))
-        };
-        root.addEventListener(ASSET_READY_EVENT,check);
-        pollHandle=root.setInterval?.(check,25)||0;
-        timeoutHandle=root.setTimeout?.(()=>finish(reject,Error(`Le fichier local de Zandvoort n'a pas été chargé à temps.`)),ASSET_WAIT_TIMEOUT_MS)||0;
-        check()
-      })
-    }finally{
-      const ended=typeof performance!==`undefined`?performance.now():Date.now();
-      state.assetWaitMs=Math.max(0,Math.round(ended-started));
-      state.waitingForAssets=false
-    }
-  }
-
   async function prepare(){
     if(state.prepared&&state.bytes)return state.bytes;
     if(state.preparing)return state.preparing;
     state.preparing=(async()=>{
       try{
-        status(`ZANDVOORT — LECTURE LOCALE DU CIRCUIT 3D`);
-        const compressed=await waitForCompressedPackage();
         status(`ZANDVOORT — DÉCOMPRESSION DU CIRCUIT 3D`);
+        const compressed=root.__APEX_ASSETS__?.get?.(COMPRESSED_ID);
+        if(!(compressed instanceof Uint8Array))throw Error(`Le paquet Zandvoort local est introuvable.`);
         if(typeof DecompressionStream!==`function`)throw Error(`Le moteur de décompression gzip n'est pas disponible.`);
         state.compressedBytes=compressed.byteLength;
         const stream=new Blob([compressed]).stream().pipeThrough(new DecompressionStream(`gzip`));
         state.bytes=validateGlb(new Uint8Array(await new Response(stream).arrayBuffer()));
-        root.__APEX_ASSETS__?.delete?.(COMPRESSED_ID);
-        state.compressedReleasedBeforeBuild=true;
         state.decodedBytes=state.bytes.byteLength;
         state.prepared=true;
         state.released=false;
@@ -146,7 +99,7 @@
       loaded:true,version:VERSION,build:`zandvoort-v51`,offline:true,
       tracks:[`spa`,`monaco`,`monza`,`silverstone`,`zandvoort`],
       selected:APEX_V15_SELECTED_TRACK,
-      zandvoort:{available:true,selected:game?.world?.circuit?.id===TRACK_ID,length:4259,turns:14,bankingDegrees:18,pitLaneMeters:757.721,pitBoxes:34,prepared:state.prepared,released:state.released,compressedReleasedBeforeBuild:state.compressedReleasedBeforeBuild,waitingForAssets:state.waitingForAssets,waitedForAssetLoader:state.waitedForAssetLoader,assetWaitMs:state.assetWaitMs,compressedBytes:state.compressedBytes,glbBytes:state.decodedBytes||EXPECTED_GLB_BYTES,adaptiveDetail:true,hiddenMicroDetails:state.hiddenMicroDetails,error:state.lastError||null},
+      zandvoort:{available:true,selected:game?.world?.circuit?.id===TRACK_ID,length:4259,turns:14,bankingDegrees:18,pitLaneMeters:757.721,pitBoxes:34,prepared:state.prepared,released:state.released,compressedBytes:state.compressedBytes,glbBytes:state.decodedBytes||EXPECTED_GLB_BYTES,adaptiveDetail:true,hiddenMicroDetails:state.hiddenMicroDetails,error:state.lastError||null},
       compatibility:{ai:true,weekend:true,qualifying:true,pitStops:true,tyreStrategies:true,damage:true,garage:true,liveries:true,weather:true,singleRenderer:true,networkRequests:false}
     }
   }

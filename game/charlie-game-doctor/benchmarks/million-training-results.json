@@ -1,0 +1,723 @@
+{
+  "schema": "charlie-game-doctor-million-training/v4.2",
+  "generatedAt": "2026-08-05T10:24:16.236Z",
+  "doctorVersion": "4.2.0",
+  "design": {
+    "rawTrainingEpisodes": 1000000,
+    "policies": 100,
+    "domains": 10,
+    "faultFamilies": 10,
+    "episodesPerPolicy": 10000,
+    "streaming": true,
+    "retainsEveryIncident": false,
+    "knownSafeRecoveries": true,
+    "finalVerificationPerEpisode": true,
+    "evidenceCapPerPolicy": 1000,
+    "positiveEvidenceRequiresExplicitTrust": true
+  },
+  "environment": {
+    "node": "v24.14.0",
+    "platform": "linux",
+    "architecture": "x64",
+    "cpuCount": 9,
+    "cpuModel": "AMD EPYC 9V74 80-Core Processor",
+    "totalMemoryBytes": 23548682240
+  },
+  "budget": {
+    "limitMs": 60000,
+    "passed": true,
+    "headroomMs": 59936.268,
+    "totalValidationAlsoUnderBudget": true
+  },
+  "timing": {
+    "streamingRepairMs": 60.017,
+    "evidenceAggregationMs": 1.727,
+    "millionPipelineMs": 63.732,
+    "streamingHoldoutMs": 7.708,
+    "fullEngineHoldoutMs": 137.807,
+    "totalValidationMs": 213.685
+  },
+  "memory": {
+    "rssBeforeBytes": 59006976,
+    "rssAfterBytes": 81555456,
+    "heapUsedBeforeBytes": 8022616,
+    "heapUsedAfterBytes": 17553096,
+    "rssDeltaBytes": 22548480,
+    "heapUsedDeltaBytes": 9530480
+  },
+  "training": {
+    "summary": {
+      "injected": 1000000,
+      "detected": 1000000,
+      "diagnosed": 1000000,
+      "repaired": 1000000,
+      "verified": 1000000,
+      "failed": 0,
+      "digest": "b4f0766c",
+      "durationMs": 60.017,
+      "throughputPerSecond": 16661996.031
+    },
+    "syntheticMemory": {
+      "episodes": 1000000,
+      "batches": 100,
+      "effectiveSamples": 100000,
+      "successes": 1000000,
+      "failures": 0,
+      "regressions": 0,
+      "rollbacks": 0,
+      "enabled": true,
+      "episodeBudget": 1000000,
+      "evidenceCapPerBatch": 1000
+    },
+    "byDomain": [
+      {
+        "code": "physics",
+        "label": "Physique",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "race-ai",
+        "label": "IA de course",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "rendering",
+        "label": "Rendu",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "assets",
+        "label": "Assets",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "audio",
+        "label": "Audio",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "input",
+        "label": "Commandes",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "save",
+        "label": "Sauvegarde",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "weather",
+        "label": "Météo",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "pit",
+        "label": "Stands",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "ui",
+        "label": "Interface",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      }
+    ],
+    "byFaultFamily": [
+      {
+        "code": "non-finite",
+        "label": "valeur non finie",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "out-of-range",
+        "label": "valeur hors limites",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "stuck-state",
+        "label": "état bloqué",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "missing-reference",
+        "label": "référence absente",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "stale-cache",
+        "label": "cache périmé",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "overflow",
+        "label": "compteur saturé",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "timeout",
+        "label": "temporisation expirée",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "desync",
+        "label": "désynchronisation",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "deadlock",
+        "label": "file verrouillée",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      },
+      {
+        "code": "checksum",
+        "label": "état corrompu",
+        "policies": 10,
+        "injected": 100000,
+        "detected": 100000,
+        "diagnosed": 100000,
+        "repaired": 100000,
+        "verified": 100000,
+        "failed": 0
+      }
+    ],
+    "samples": [
+      {
+        "episode": 1,
+        "policy": "Physique — valeur non finie",
+        "recoveryCode": "training.physics.non-finite",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 2,
+        "policy": "Physique — valeur hors limites",
+        "recoveryCode": "training.physics.out-of-range",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 3,
+        "policy": "Physique — état bloqué",
+        "recoveryCode": "training.physics.stuck-state",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 4,
+        "policy": "Physique — référence absente",
+        "recoveryCode": "training.physics.missing-reference",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 5,
+        "policy": "Physique — cache périmé",
+        "recoveryCode": "training.physics.stale-cache",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 6,
+        "policy": "Physique — compteur saturé",
+        "recoveryCode": "training.physics.overflow",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 7,
+        "policy": "Physique — temporisation expirée",
+        "recoveryCode": "training.physics.timeout",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 8,
+        "policy": "Physique — désynchronisation",
+        "recoveryCode": "training.physics.desync",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 9,
+        "policy": "Physique — file verrouillée",
+        "recoveryCode": "training.physics.deadlock",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 10,
+        "policy": "Physique — état corrompu",
+        "recoveryCode": "training.physics.checksum",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999991,
+        "policy": "Interface — valeur non finie",
+        "recoveryCode": "training.ui.non-finite",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999992,
+        "policy": "Interface — valeur hors limites",
+        "recoveryCode": "training.ui.out-of-range",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999993,
+        "policy": "Interface — état bloqué",
+        "recoveryCode": "training.ui.stuck-state",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999994,
+        "policy": "Interface — référence absente",
+        "recoveryCode": "training.ui.missing-reference",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999995,
+        "policy": "Interface — cache périmé",
+        "recoveryCode": "training.ui.stale-cache",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999996,
+        "policy": "Interface — compteur saturé",
+        "recoveryCode": "training.ui.overflow",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999997,
+        "policy": "Interface — temporisation expirée",
+        "recoveryCode": "training.ui.timeout",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999998,
+        "policy": "Interface — désynchronisation",
+        "recoveryCode": "training.ui.desync",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 999999,
+        "policy": "Interface — file verrouillée",
+        "recoveryCode": "training.ui.deadlock",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000000,
+        "policy": "Interface — état corrompu",
+        "recoveryCode": "training.ui.checksum",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      }
+    ]
+  },
+  "streamingHoldout": {
+    "count": 100000,
+    "summary": {
+      "injected": 100000,
+      "detected": 100000,
+      "diagnosed": 100000,
+      "repaired": 100000,
+      "verified": 100000,
+      "failed": 0,
+      "digest": "9bc54766",
+      "durationMs": 7.629,
+      "throughputPerSecond": 13107437.999
+    },
+    "samples": [
+      {
+        "episode": 1000001,
+        "policy": "Physique — valeur non finie",
+        "recoveryCode": "training.physics.non-finite",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000002,
+        "policy": "Physique — valeur hors limites",
+        "recoveryCode": "training.physics.out-of-range",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000003,
+        "policy": "Physique — état bloqué",
+        "recoveryCode": "training.physics.stuck-state",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000004,
+        "policy": "Physique — référence absente",
+        "recoveryCode": "training.physics.missing-reference",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000005,
+        "policy": "Physique — cache périmé",
+        "recoveryCode": "training.physics.stale-cache",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000006,
+        "policy": "Physique — compteur saturé",
+        "recoveryCode": "training.physics.overflow",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000007,
+        "policy": "Physique — temporisation expirée",
+        "recoveryCode": "training.physics.timeout",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000008,
+        "policy": "Physique — désynchronisation",
+        "recoveryCode": "training.physics.desync",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000009,
+        "policy": "Physique — file verrouillée",
+        "recoveryCode": "training.physics.deadlock",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1000010,
+        "policy": "Physique — état corrompu",
+        "recoveryCode": "training.physics.checksum",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099991,
+        "policy": "Interface — valeur non finie",
+        "recoveryCode": "training.ui.non-finite",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099992,
+        "policy": "Interface — valeur hors limites",
+        "recoveryCode": "training.ui.out-of-range",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099993,
+        "policy": "Interface — état bloqué",
+        "recoveryCode": "training.ui.stuck-state",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099994,
+        "policy": "Interface — référence absente",
+        "recoveryCode": "training.ui.missing-reference",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099995,
+        "policy": "Interface — cache périmé",
+        "recoveryCode": "training.ui.stale-cache",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099996,
+        "policy": "Interface — compteur saturé",
+        "recoveryCode": "training.ui.overflow",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099997,
+        "policy": "Interface — temporisation expirée",
+        "recoveryCode": "training.ui.timeout",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099998,
+        "policy": "Interface — désynchronisation",
+        "recoveryCode": "training.ui.desync",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1099999,
+        "policy": "Interface — file verrouillée",
+        "recoveryCode": "training.ui.deadlock",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      },
+      {
+        "episode": 1100000,
+        "policy": "Interface — état corrompu",
+        "recoveryCode": "training.ui.checksum",
+        "detected": true,
+        "diagnosed": true,
+        "repaired": true,
+        "verified": true
+      }
+    ]
+  },
+  "fullEngineHoldout": {
+    "imported": {
+      "accepted": 107,
+      "rejected": 0,
+      "entries": 107,
+      "mode": "replace",
+      "trustPositiveEvidence": true,
+      "checksum": "83078be8",
+      "profileDoctorVersion": "4.2.0",
+      "profileGame": "Charlie Grand Prix 26"
+    },
+    "summary": {
+      "total": 250,
+      "passed": 250,
+      "failed": 0,
+      "automaticSuccesses": 200,
+      "learnedBlocks": 20,
+      "preconditionBlocks": 10,
+      "highRiskManual": 10,
+      "unknownManual": 10,
+      "safeMutations": 200,
+      "unsafeMutations": 0
+    }
+  },
+  "baselineImport": {
+    "accepted": 7,
+    "rejected": 0,
+    "entries": 7,
+    "mode": "replace",
+    "trustPositiveEvidence": true,
+    "checksum": "01e86a66",
+    "profileDoctorVersion": "4.2.0",
+    "profileGame": "Charlie Grand Prix 26"
+  },
+  "profile": {
+    "schema": "charlie-game-doctor-learning-profile/v4.1",
+    "checksum": "83078be8",
+    "integrityAlgorithm": "fnv1a32-integrity-only",
+    "entries": 107,
+    "syntheticPolicyEntries": 100,
+    "positiveEvidenceRequiresExplicitTrust": true
+  },
+  "limitations": [
+    "Les épisodes sont synthétiques et utilisent des correcteurs préenregistrés.",
+    "Le benchmark streaming ne reproduit pas les délais réels du navigateur, du GPU, du disque ou du réseau.",
+    "Un bug inconnu nécessitant un patch de code reste envoyé à l’humain.",
+    "Le temps mesuré vaut pour la machine et l’environnement indiqués dans ce rapport."
+  ]
+}

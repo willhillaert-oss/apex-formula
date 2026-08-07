@@ -1,0 +1,49 @@
+{
+  "name": "charlie-game-doctor",
+  "version": "4.2.0",
+  "description": "Centre de fiabilité local pour jeux JavaScript/Electron avec réparations vérifiées, mémoire adaptative et curriculum streaming d’un million d’incidents.",
+  "main": "charlie-game-doctor.js",
+  "browser": "charlie-game-doctor.js",
+  "types": "types/index.d.ts",
+  "files": [
+    "charlie-game-doctor.js",
+    "types/",
+    "electron/",
+    "bin/",
+    "examples/",
+    "training/",
+    "benchmarks/",
+    "tests/",
+    "ANALYSER_LE_JEU.bat",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "charlie-game-doctor": "bin/analyze.mjs"
+  },
+  "scripts": {
+    "analyze:example": "node bin/analyze.mjs examples --output .game-doctor/static-report.json --sarif .game-doctor/static-report.sarif --junit .game-doctor/static-report.xml",
+    "benchmark:20": "node benchmarks/20-bugs.cjs",
+    "benchmark:250": "node benchmarks/250-bugs.cjs",
+    "train:adaptive": "node benchmarks/adaptive-training-v4.1.cjs",
+    "train:million": "node benchmarks/million-bugs-training-v4.2.cjs",
+    "benchmark:stress": "node benchmarks/stress-v4.cjs",
+    "benchmark:chaos": "node benchmarks/chaos-v4.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "verify": "npm test && npm run analyze:example && npm run benchmark:20 && npm run benchmark:250 && npm run train:adaptive && npm run train:million && npm run benchmark:stress && npm run benchmark:chaos"
+  },
+  "keywords": [
+    "game",
+    "debugging",
+    "electron",
+    "telemetry",
+    "crash-reporting",
+    "reliability",
+    "sarif",
+    "chaos-testing"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,157 @@
+/* Profil généré par le curriculum adaptatif V4.1. */
+(function exposeTrainingProfile(root) {
+  root.CHARLIE_GAME_DOCTOR_TRAINING_PROFILE = {
+  "schema": "charlie-game-doctor-learning-profile/v4.1",
+  "profileVersion": 1,
+  "generatedAt": "2026-08-05T10:24:15.697Z",
+  "doctorVersion": "4.2.0",
+  "game": {
+    "name": "Charlie Grand Prix 26",
+    "build": "4.2.0-adaptive-curriculum"
+  },
+  "policy": {
+    "minimumLearningSamples": 20,
+    "minimumLearnedRecoveryRate": 0.65,
+    "positiveEvidenceRequiresExplicitTrust": true
+  },
+  "metadata": {
+    "curriculum": "adaptive-v4.1",
+    "trainingEpisodes": 1000,
+    "intendedUse": "negative-safety-prior-by-default",
+    "generatedBy": "Charlie Game Doctor local curriculum"
+  },
+  "entries": [
+    {
+      "diagnosisCode": "asset.load_failed",
+      "category": "asset.load_failed",
+      "recoveryCode": "asset.load_failed",
+      "attempts": 100,
+      "successes": 100,
+      "failures": 0,
+      "regressions": 0,
+      "rollbacks": 0,
+      "feedbackWorked": 0,
+      "feedbackFailed": 0,
+      "totalDurationMs": 3.887999999999999,
+      "averageDurationMs": 0.039,
+      "firstSeenAt": "2026-08-05T10:24:14.487Z",
+      "lastSeenAt": "2026-08-05T10:24:14.509Z",
+      "lastOutcome": "success",
+      "lastFeedback": null
+    },
+    {
+      "diagnosisCode": "state.non_finite",
+      "category": "state.non_finite",
+      "recoveryCode": "state.non_finite",
+      "attempts": 100,
+      "successes": 100,
+      "failures": 0,
+      "regressions": 0,
+      "rollbacks": 0,
+      "feedbackWorked": 0,
+      "feedbackFailed": 0,
+      "totalDurationMs": 2.7619999999999987,
+      "averageDurationMs": 0.028,
+      "firstSeenAt": "2026-08-05T10:24:14.509Z",
+      "lastSeenAt": "2026-08-05T10:24:14.536Z",
+      "lastOutcome": "success",
+      "lastFeedback": null
+    },
+    {
+      "diagnosisCode": "audio.suspended",
+      "category": "audio.context_suspended",
+      "recoveryCode": "audio.context-suspended",
+      "attempts": 100,
+      "successes": 100,
+      "failures": 0,
+      "regressions": 0,
+      "rollbacks": 0,
+      "feedbackWorked": 0,
+      "feedbackFailed": 0,
+      "totalDurationMs": 2.3579999999999988,
+      "averageDurationMs": 0.024,
+      "firstSeenAt": "2026-08-05T10:24:14.537Z",
+      "lastSeenAt": "2026-08-05T10:24:14.575Z",
+      "lastOutcome": "success",
+      "lastFeedback": null
+    },
+    {
+      "diagnosisCode": "memory.pressure",
+      "category": "performance.memory_pressure",
+      "recoveryCode": "memory.pressure",
+      "attempts": 100,
+      "successes": 100,
+      "failures": 0,
+      "regressions": 0,
+      "rollbacks": 0,
+      "feedbackWorked": 0,
+      "feedbackFailed": 0,
+      "totalDurationMs": 3.228999999999998,
+      "averageDurationMs": 0.032,
+      "firstSeenAt": "2026-08-05T10:24:14.576Z",
+      "lastSeenAt": "2026-08-05T10:24:14.622Z",
+      "lastOutcome": "success",
+      "lastFeedback": null
+    },
+    {
+      "diagnosisCode": "asset.load_failed",
+      "category": "network.fetch_failed",
+      "recoveryCode": "network.retry-texture",
+      "attempts": 200,
+      "successes": 140,
+      "failures": 60,
+      "regressions": 0,
+      "rollbacks": 0,
+      "feedbackWorked": 0,
+      "feedbackFailed": 0,
+      "totalDurationMs": 6.244999999999993,
+      "averageDurationMs": 0.031,
+      "firstSeenAt": "2026-08-05T10:24:14.625Z",
+      "lastSeenAt": "2026-08-05T10:24:14.859Z",
+      "lastOutcome": "failure",
+      "lastFeedback": null
+    },
+    {
+      "diagnosisCode": "worker.crashed",
+      "category": "runtime.worker_crashed",
+      "recoveryCode": "worker.restart",
+      "attempts": 130,
+      "successes": 30,
+      "failures": 100,
+      "regressions": 0,
+      "rollbacks": 0,
+      "feedbackWorked": 0,
+      "feedbackFailed": 0,
+      "totalDurationMs": 3.469999999999998,
+      "averageDurationMs": 0.027,
+      "firstSeenAt": "2026-08-05T10:24:14.860Z",
+      "lastSeenAt": "2026-08-05T10:24:15.080Z",
+      "lastOutcome": "failure",
+      "lastFeedback": null
+    },
+    {
+      "diagnosisCode": "render.shader_failed",
+      "category": "render.shader_compile_failed",
+      "recoveryCode": "render.shader-reload",
+      "attempts": 100,
+      "successes": 0,
+      "failures": 100,
+      "regressions": 100,
+      "rollbacks": 100,
+      "feedbackWorked": 0,
+      "feedbackFailed": 0,
+      "totalDurationMs": 221.972,
+      "averageDurationMs": 2.22,
+      "firstSeenAt": "2026-08-05T10:24:15.117Z",
+      "lastSeenAt": "2026-08-05T10:24:15.513Z",
+      "lastOutcome": "regression",
+      "lastFeedback": null
+    }
+  ],
+  "integrity": {
+    "algorithm": "fnv1a32-integrity-only",
+    "checksum": "01e86a66",
+    "securityBoundary": false
+  }
+};
+})(typeof globalThis !== 'undefined' ? globalThis : this);
