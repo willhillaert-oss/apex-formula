@@ -12,6 +12,7 @@ const provenance = JSON.parse(read("assets/build-provenance.json"));
 const workflow = read(".github/workflows/build-windows.yml");
 const verifier = read("scripts/verify-windows-signature.ps1");
 const configurator = read("scripts/configure-windows-signing.cjs");
+const publisherResolver = read("scripts/resolve-windows-publisher.ps1");
 const gitignore = read(".gitignore");
 const failures = [];
 const expect = (condition, message) => { if (!condition) failures.push(message); };
@@ -45,6 +46,7 @@ for (const marker of [
   "vars.WINDOWS_PUBLISHER_NAME",
   "secrets.WIN_CSC_LINK",
   "secrets.WIN_CSC_KEY_PASSWORD",
+  "scripts/resolve-windows-publisher.ps1",
   "node scripts/configure-windows-signing.cjs",
   "scripts/verify-windows-signature.ps1",
   "dist/SIGNATURES.txt",
@@ -54,10 +56,12 @@ for (const marker of [
   expect(workflow.includes(marker), `Workflow incomplet : ${marker} est absent.`);
 }
 const configureIndex = workflow.indexOf("Configurer l’éditeur Windows vérifié");
+const resolveIndex = workflow.indexOf("Détecter l’éditeur depuis le certificat Windows");
 const buildIndex = workflow.indexOf("Construire l’installateur Windows signé");
 const verifyIndex = workflow.indexOf("Vérifier la signature, l’éditeur et l’horodatage");
 const attestIndex = workflow.indexOf("Attester la provenance GitHub");
 const releaseIndex = workflow.indexOf("Créer la version téléchargeable");
+expect(resolveIndex >= 0 && resolveIndex < configureIndex, "Le CN du certificat doit être détecté avant de configurer l’éditeur.");
 expect(configureIndex >= 0 && configureIndex < buildIndex, "L’éditeur doit être configuré avant la construction.");
 expect(buildIndex < verifyIndex && verifyIndex < attestIndex && attestIndex < releaseIndex, "La publication doit avoir lieu après signature, vérification et attestation.");
 
@@ -73,6 +77,19 @@ for (const marker of [
   expect(verifier.includes(marker), `Vérification Authenticode incomplète : ${marker} est absent.`);
 }
 expect(!/Set-ExecutionPolicy|Unblock-File|Bypass/i.test(verifier), "Le contrôle ne doit pas contourner les protections Windows.");
+for (const marker of [
+  "WIN_CSC_LINK",
+  "WIN_CSC_KEY_PASSWORD",
+  "FromBase64String",
+  "EphemeralKeySet",
+  "HasPrivateKey",
+  "1.3.6.1.5.5.7.3.3",
+  "GetNameInfo",
+  "GITHUB_ENV",
+]) {
+  expect(publisherResolver.includes(marker), `Détection automatique du certificat incomplète : ${marker} est absent.`);
+}
+expect(!/Set-ExecutionPolicy|Unblock-File|Bypass/i.test(publisherResolver), "La détection du certificat ne doit pas contourner Windows.");
 for (const extension of ["*.pfx", "*.p12", "*.pem", "*.key"]) {
   expect(gitignore.includes(extension), `Le secret ${extension} doit être exclu de Git.`);
 }

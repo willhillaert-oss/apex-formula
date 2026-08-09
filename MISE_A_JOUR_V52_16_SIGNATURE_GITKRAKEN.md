@@ -24,15 +24,17 @@ Sur la page du dépôt :
 1. ouvre **Settings** ;
 2. ouvre **Secrets and variables**, puis **Actions** ;
 3. dans l’onglet **Secrets**, crée `WIN_CSC_LINK` ;
-4. dans **Secrets**, crée `WIN_CSC_KEY_PASSWORD` ;
-5. dans l’onglet **Variables**, crée `WINDOWS_PUBLISHER_NAME`.
+4. dans **Secrets**, crée `WIN_CSC_KEY_PASSWORD`.
 
 Valeurs attendues :
 
 - `WIN_CSC_LINK` : contenu Base64 complet du certificat `.pfx` ;
 - `WIN_CSC_KEY_PASSWORD` : mot de passe du `.pfx` ;
-- `WINDOWS_PUBLISHER_NAME` : nom **exact** du titulaire/CN du certificat,
-  majuscules et espaces compris.
+
+Le nom d’éditeur est maintenant détecté automatiquement depuis le certificat.
+La variable `WINDOWS_PUBLISHER_NAME` est facultative. Si tu l’avais déjà créée
+avec une valeur inventée, supprime-la. Si tu la conserves, elle doit être
+strictement identique au CN du certificat.
 
 Pour copier un `.pfx` en Base64 depuis PowerShell :
 
@@ -56,9 +58,9 @@ un fichier du projet.
    FORMULA** avec la version `0.52.16`.
 
 Le workflow devient rouge si un secret manque, si le mot de passe est faux, si
-le nom d’éditeur ne correspond pas exactement au certificat, si l’horodatage
-est absent ou si un des deux exécutables n’est pas signé. C’est volontaire :
-aucun installateur non vérifié ne doit être publié.
+le certificat n’autorise pas la signature de code, s’il est expiré, si
+l’horodatage est absent ou si un des deux exécutables n’est pas signé. C’est
+volontaire : aucun installateur non vérifié ne doit être publié.
 
 ## 4. Contrôler le fichier téléchargé
 

@@ -54,6 +54,10 @@ jobs:
           }
           node scripts/configure-github-publish.cjs
 
+      - name: Détecter l’éditeur depuis le certificat Windows
+        shell: pwsh
+        run: ./scripts/resolve-windows-publisher.ps1
+
       - name: Configurer l’éditeur Windows vérifié
         run: node scripts/configure-windows-signing.cjs
 
