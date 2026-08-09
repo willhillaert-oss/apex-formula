@@ -17,7 +17,7 @@ catch (error) { failures.push(`Syntaxe V52.9 invalide : ${error.message}`); }
 try { new vm.Script(injector, { filename: "inject-v529.cjs" }); }
 catch (error) { failures.push(`Syntaxe de l’injecteur V52.9 invalide : ${error.message}`); }
 
-expect(packageJson.version === "0.52.9", `La version attendue est 0.52.9, trouvée ${packageJson.version}.`);
+expect(/^0\.52\.(?:9|10|11|12|13|14|15|16)$/.test(packageJson.version), `La version attendue est V52.9 à V52.16, trouvée ${packageJson.version}.`);
 expect(packageJson.scripts?.["test:v52.9"] === "node scripts/test-v529.cjs", "Le test V52.9 n’est pas déclaré.");
 expect((html.match(/id="apex-v529-scenery-2d"/g) || []).length === 1, "Le module V52.9 doit être injecté une seule fois.");
 expect(html.includes("__APEX_SCENERY_V529__"), "L’API panorama V52.9 est absente du moteur.");
@@ -25,7 +25,7 @@ expect(html.includes("decorMode: \"panorama-2d\""), "Le mode panorama 2D n’est
 expect(html.includes("alpha:!0,powerPreference:`high-performance`"), "Le renderer transparent n’est pas activé.");
 expect(source.includes("spa:") && source.includes("monaco:") && source.includes("monza:") && source.includes("silverstone:") && source.includes("zandvoort:"), "Les cinq panoramas ne sont pas définis.");
 expect(source.includes("TRACK[_ -]?SURFACE") && source.includes("PIT[_ -]?") && source.includes("BARRIER"), "La piste et les éléments de sécurité ne sont pas protégés.");
-expect(source.includes("object.geometry.dispose?.()") && source.includes("object.material"), "La libération des ressources du décor masqué est absente.");
+expect(source.includes("geometry.dispose?.()") && source.includes("disposalPending") && source.includes("apexShared"), "La libération progressive des ressources du décor masqué est absente.");
 expect(source.includes("createsRenderer: false") && source.includes("createsAnimationLoop: false") && source.includes("externalRequests: false"), "Le patch doit rester sans renderer, boucle ni réseau.");
 expect(!/fetch\s*\(|XMLHttpRequest|requestAnimationFrame|new\s+.*Renderer|createElement\s*\(\s*[`'\"]canvas/.test(source), "Le panorama ne doit pas créer de réseau, canvas ou boucle graphique.");
 

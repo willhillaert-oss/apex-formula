@@ -3,5 +3,9 @@ dist/
 *.html
 game/*.assembling
 *.log
+*.pfx
+*.p12
+*.pem
+*.key
 .DS_Store
 Thumbs.db

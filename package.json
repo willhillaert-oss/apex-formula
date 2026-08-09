@@ -1,17 +1,20 @@
 {
   "name": "apex-formula",
-  "version": "0.52.9",
-  "description": "APEX FORMULA 2026 V52 — PC plus léger, panoramas 2D, garage performance, cinq circuits et week-end professionnel",
+  "version": "0.52.16",
+  "description": "APEX FORMULA 2026 V52 — publication Windows signée, horodatée et attestée",
   "main": "main.cjs",
-  "author": "William",
+  "author": {
+    "name": "CONFIGURE_PAR_GITHUB_ACTIONS"
+  },
   "license": "UNLICENSED",
   "private": true,
   "scripts": {
+    "build:physics": "node scripts/build-v5213-worker.cjs",
     "prepare:game": "node scripts/assemble-game.cjs",
-    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs && node scripts/inject-v49.cjs && node scripts/inject-v49-graphics.cjs && node scripts/inject-v50.cjs && node scripts/inject-v51.cjs && node scripts/inject-v52-gameplay.cjs && node scripts/inject-v52.cjs && node scripts/inject-v52-stability.cjs && node scripts/inject-v53-doctor.cjs && node scripts/inject-v52-final-polish.cjs && node scripts/inject-v524.cjs && node scripts/inject-v525.cjs && node scripts/inject-v526.cjs && node scripts/inject-v527.cjs && node scripts/inject-v529.cjs",
+    "inject:patches": "node scripts/inject-v45.cjs && node scripts/inject-v46.cjs && node scripts/inject-v47.cjs && node scripts/inject-v48.cjs && node scripts/inject-v49.cjs && node scripts/inject-v49-graphics.cjs && node scripts/inject-v50.cjs && node scripts/inject-v51.cjs && node scripts/inject-v52-gameplay.cjs && node scripts/inject-v52.cjs && node scripts/inject-v52-stability.cjs && node scripts/inject-v53-doctor.cjs && node scripts/inject-v52-final-polish.cjs && node scripts/inject-v524.cjs && node scripts/inject-v525.cjs && node scripts/inject-v526.cjs && node scripts/inject-v527.cjs && node scripts/inject-v529.cjs && node scripts/inject-v5210.cjs && node scripts/inject-v5211.cjs && node scripts/inject-v5212.cjs && node scripts/inject-v5213.cjs && node scripts/inject-v5214.cjs && node scripts/inject-v5215.cjs",
     "externalize:assets": "node scripts/externalize-assets.cjs",
-    "sync:patches": "npm run prepare:game && npm run inject:patches && npm run externalize:assets && node scripts/split-game.cjs",
-    "start": "npm run prepare:game && npm run inject:patches && npm run externalize:assets && electron .",
+    "sync:patches": "npm run build:physics && npm run prepare:game && npm run inject:patches && npm run externalize:assets && node scripts/split-game.cjs",
+    "start": "npm run build:physics && npm run prepare:game && npm run inject:patches && npm run externalize:assets && electron .",
     "verify": "node scripts/verify-package.cjs",
     "test:v48": "node scripts/test-v48.cjs",
     "test:v49": "node scripts/test-v49.cjs",
@@ -31,17 +34,27 @@
     "test:v52.7": "node scripts/test-v527.cjs",
     "test:v52.8": "node scripts/test-v528.cjs",
     "test:v52.9": "node scripts/test-v529.cjs",
+    "test:v52.10": "node scripts/test-v5210.cjs",
+    "test:v52.11": "node scripts/test-v5211.cjs",
+    "test:v52.12": "node scripts/test-v5212.cjs",
+    "test:v52.13": "node scripts/test-v5213.cjs",
+    "test:v52.14": "node scripts/test-v5214.cjs",
+    "test:v52.15": "node scripts/test-v5215.cjs",
+    "test:v52.16": "node scripts/test-v5216.cjs",
     "test:v53:doctor": "node scripts/test-v53-doctor.cjs",
     "configure:publish": "node scripts/configure-github-publish.cjs",
+    "configure:signing": "node scripts/configure-windows-signing.cjs",
     "set-version": "node scripts/set-version.cjs",
-    "dist:win": "npm run sync:patches && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && npm run test:v52 && npm run test:v52:gameplay && npm run test:v52:stability && npm run test:v52:final && npm run test:v52.4 && npm run test:v52.5 && npm run test:v52.6 && npm run test:v52.7 && npm run test:v52.8 && npm run test:v52.9 && npm run test:v53:doctor && electron-builder --win nsis"
+    "dist:win": "npm run sync:patches && npm run configure:signing && npm run verify && npm run test:v48 && npm run test:v49 && npm run test:v49:main && npm run test:v49:graphics && npm run test:v50 && npm run test:v51 && npm run test:v52 && npm run test:v52:gameplay && npm run test:v52:stability && npm run test:v52:final && npm run test:v52.4 && npm run test:v52.5 && npm run test:v52.6 && npm run test:v52.7 && npm run test:v52.8 && npm run test:v52.9 && npm run test:v52.10 && npm run test:v52.11 && npm run test:v52.12 && npm run test:v52.13 && npm run test:v52.14 && npm run test:v52.15 && npm run test:v52.16 && npm run test:v53:doctor && electron-builder --win nsis"
   },
   "dependencies": {
+    "cannon-es": "^0.20.0",
     "electron-updater": "6.8.9"
   },
   "devDependencies": {
     "electron": "43.2.0",
-    "electron-builder": "26.15.3"
+    "electron-builder": "26.15.3",
+    "esbuild": "^0.25.9"
   },
   "overrides": {
     "brace-expansion": "5.0.8"
@@ -50,6 +63,7 @@
     "appId": "com.apexformula.game",
     "productName": "APEX FORMULA 2026",
     "asar": true,
+    "forceCodeSigning": true,
     "compression": "maximum",
     "directories": {
       "output": "dist",
@@ -60,13 +74,30 @@
       "preload.cjs",
       "package.json",
       "assets/icon.ico",
+      "game/apex-physics-v5213-worker.js",
       "game/**/*",
       "!game-parts/**/*",
       "!scripts/**/*",
       "!.github/**/*"
     ],
+    "extraResources": [
+      {
+        "from": "assets/build-provenance.json",
+        "to": "build-provenance.json"
+      }
+    ],
     "win": {
       "icon": "assets/icon.ico",
+      "executableName": "APEX FORMULA 2026",
+      "requestedExecutionLevel": "asInvoker",
+      "verifyUpdateCodeSignature": true,
+      "legalTrademarks": "APEX FORMULA",
+      "signtoolOptions": {
+        "signingHashAlgorithms": [
+          "sha256"
+        ],
+        "rfc3161TimeStampServer": "http://timestamp.digicert.com"
+      },
       "target": [
         {
           "target": "nsis",

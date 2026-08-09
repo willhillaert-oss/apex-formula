@@ -15,6 +15,8 @@ const assetDirectory = path.join(root, "game", "assets-runtime");
 const assetManifestPath = path.join(assetDirectory, "manifest.json");
 const iconPngPath = path.join(root, "assets", "icon.png");
 const iconIcoPath = path.join(root, "assets", "icon.ico");
+const provenancePath = path.join(root, "assets", "build-provenance.json");
+const windowsWorkflowPath = path.join(root, ".github", "workflows", "build-windows.yml");
 const expectedIconPngSha256 = "1b43249b3d5b5db0e5f521603e14e9cdf02b6a54c8d4b6f4a809dda62feea73a";
 const required = [
   "main.cjs",
@@ -24,6 +26,7 @@ const required = [
   "game/charlie-game-doctor/apex-formula-pc-adapter.js",
   "game/charlie-game-doctor/electron/game-doctor-main.cjs",
   "package.json",
+  "game/apex-physics-v5213-worker.js",
   "assets/icon.ico",
   "assets/icon.png",
   "game-parts/manifest.json",
@@ -77,13 +80,44 @@ const required = [
   "patches/v52-scenery-2d.js",
   "scripts/inject-v529.cjs",
   "scripts/test-v529.cjs",
+  "patches/v52-performance-recovery.js",
+  "scripts/inject-v5210.cjs",
+  "scripts/test-v5210.cjs",
+  "patches/v52-physics-realism.js",
+  "scripts/inject-v5211.cjs",
+  "scripts/test-v5211.cjs",
+  "patches/v52-ai-trajectory.js",
+  "scripts/inject-v5212.cjs",
+  "scripts/test-v5212.cjs",
+  "patches/v52-external-physics.js",
+  "scripts/build-v5213-worker.cjs",
+  "scripts/v5213-worker-entry.js",
+  "scripts/inject-v5213.cjs",
+  "scripts/test-v5213.cjs",
+  "patches/v52-graphics-immersion.js",
+  "scripts/inject-v5214.cjs",
+  "scripts/test-v5214.cjs",
+  "patches/v52-effects-audio.js",
+  "scripts/inject-v5215.cjs",
+  "scripts/test-v5215.cjs",
+  "scripts/configure-windows-signing.cjs",
+  "scripts/verify-windows-signature.ps1",
+  "scripts/test-v5216.cjs",
   "scripts/test-v53-doctor.cjs",
   "scripts/smoke-v49-electron.cjs",
   "game/assets-runtime/manifest.json",
+  "assets/build-provenance.json",
   "MISE_A_JOUR_V49_GITKRAKEN.md",
   "MISE_A_JOUR_V50_GITKRAKEN.md",
   "MISE_A_JOUR_V51_GITKRAKEN.md",
   "MISE_A_JOUR_V52_GITKRAKEN.md",
+  "MISE_A_JOUR_V52_10_GITKRAKEN.md",
+  "MISE_A_JOUR_V52_11_GITKRAKEN.md",
+  "MISE_A_JOUR_V52_12_GITKRAKEN.md",
+  "MISE_A_JOUR_V52_13_GITKRAKEN.md",
+  "MISE_A_JOUR_V52_14_GITKRAKEN.md",
+  "MISE_A_JOUR_V52_15_GITKRAKEN.md",
+  "MISE_A_JOUR_V52_16_SIGNATURE_GITKRAKEN.md",
   "SOURCES_WEEKEND_V48.md",
 ];
 
@@ -105,6 +139,24 @@ for (const key of ["installerIcon", "uninstallerIcon", "installerHeaderIcon"]) {
 if (!packageJson.build?.files?.includes("assets/icon.ico")) {
   errors.push("L’icône d’exécution n’est pas incluse dans l’application.");
 }
+if (packageJson.build?.forceCodeSigning !== true) {
+  errors.push("La construction doit refuser les exécutables Windows non signés.");
+}
+if (packageJson.build?.win?.executableName !== "APEX FORMULA 2026" ||
+    packageJson.build?.win?.requestedExecutionLevel !== "asInvoker") {
+  errors.push("Les métadonnées stables de l’exécutable Windows sont incomplètes.");
+}
+if (packageJson.build?.win?.verifyUpdateCodeSignature !== true) {
+  errors.push("La signature des mises à jour Windows doit être vérifiée.");
+}
+if (packageJson.build?.win?.signtoolOptions?.signingHashAlgorithms?.join(",") !== "sha256" ||
+    packageJson.build?.win?.signtoolOptions?.rfc3161TimeStampServer !== "http://timestamp.digicert.com") {
+  errors.push("La signature SHA-256 avec horodatage RFC3161 n’est pas configurée.");
+}
+if (!packageJson.build?.extraResources?.some((entry) =>
+  entry?.from === "assets/build-provenance.json" && entry?.to === "build-provenance.json")) {
+  errors.push("Le manifeste de provenance n’est pas intégré à l’application.");
+}
 if (!/^\d+\.\d+\.\d+$/.test(packageJson.version)) {
   errors.push(`Version invalide : ${packageJson.version}`);
 }
@@ -120,6 +172,35 @@ if (manifest.gameVersion !== expectedGameVersion) {
 }
 if (manifest.applicationVersion !== packageJson.version) {
   errors.push(`Version d’application du manifeste incorrecte : ${manifest.applicationVersion || "absente"}.`);
+}
+
+if (fs.existsSync(provenancePath)) {
+  const provenance = JSON.parse(fs.readFileSync(provenancePath, "utf8"));
+  if (provenance.version !== packageJson.version || provenance.authenticode?.required !== true) {
+    errors.push("Le manifeste de provenance Windows est désynchronisé.");
+  }
+  if (provenance.authenticode?.digest !== "SHA256" || provenance.authenticode?.timestamp !== "RFC3161") {
+    errors.push("Le manifeste de provenance n’impose pas SHA-256 et RFC3161.");
+  }
+}
+
+if (fs.existsSync(windowsWorkflowPath)) {
+  const workflow = fs.readFileSync(windowsWorkflowPath, "utf8");
+  for (const marker of [
+    "vars.WINDOWS_PUBLISHER_NAME",
+    "secrets.WIN_CSC_LINK",
+    "secrets.WIN_CSC_KEY_PASSWORD",
+    "scripts/configure-windows-signing.cjs",
+    "scripts/verify-windows-signature.ps1",
+    "actions/attest@v4",
+  ]) {
+    if (!workflow.includes(marker)) errors.push(`Chaîne de publication signée incomplète : ${marker}.`);
+  }
+  const verifyIndex = workflow.indexOf("Vérifier la signature, l’éditeur et l’horodatage");
+  const releaseIndex = workflow.indexOf("Créer la version téléchargeable");
+  if (verifyIndex < 0 || releaseIndex < 0 || verifyIndex >= releaseIndex) {
+    errors.push("La Release pourrait être créée avant la vérification Authenticode.");
+  }
 }
 
 if (fs.existsSync(iconPngPath)) {
@@ -215,7 +296,7 @@ if (!fs.existsSync(gamePath)) {
   const gameBuffer = fs.readFileSync(gamePath);
   const hash = crypto.createHash("sha256").update(gameBuffer).digest("hex");
   const head = gameBuffer.subarray(0, 200000).toString("utf8");
-  const tail = normalizeText(gameBuffer.subarray(Math.max(0, gameBuffer.length - 500000)).toString("utf8"));
+  const tail = normalizeText(gameBuffer.subarray(Math.max(0, gameBuffer.length - 800000)).toString("utf8"));
   if (bytes !== manifest.bytes) errors.push(`Taille du jeu incorrecte : ${bytes}.`);
   if (hash !== manifest.sha256) errors.push("Empreinte SHA-256 du jeu incorrecte.");
   if (bytes > 20 * 1024 * 1024 || bytes < 1024 * 1024) {
@@ -255,8 +336,20 @@ if (!fs.existsSync(gamePath)) {
     !tail.includes("__APEX_FINAL_POLISH_V52__") ||
     !tail.includes("__APEX_FINAL_POLISH_V52_REPORT__") ||
     !tail.includes('id="apex-v529-scenery-2d"') ||
-    !tail.includes("__APEX_SCENERY_V529__")) {
-    errors.push("Les modules de finition V45 à V52.9 sont absents du moteur assemblé.");
+    !tail.includes("__APEX_SCENERY_V529__") ||
+    !tail.includes('id="apex-v5210-performance-recovery"') ||
+    !tail.includes("__APEX_PERFORMANCE_V5210__") ||
+    !tail.includes('id="apex-v5211-physics-realism"') ||
+    !tail.includes("__APEX_PHYSICS_V5211__") ||
+    !tail.includes('id="apex-v5212-ai-trajectory"') ||
+    !tail.includes("__APEX_AI_V5212__") ||
+    !tail.includes('id="apex-v5213-external-physics"') ||
+    !tail.includes("__APEX_PHYSICS_V5213__") ||
+    !tail.includes('id="apex-v5214-graphics-immersion"') ||
+    !tail.includes("__APEX_GRAPHICS_V5214__") ||
+    !tail.includes('id="apex-v5215-effects-audio"') ||
+    !tail.includes("__APEX_EFFECTS_V5215__")) {
+    errors.push("Les modules de finition V45 à V52.15 sont absents du moteur assemblé.");
   }
   for (const [id, relative] of [
     ["apex-v45-polish", "patches/v45-polish.js"],
@@ -274,6 +367,12 @@ if (!fs.existsSync(gamePath)) {
     ["apex-v526-reliability", "patches/v52-reliability.js"],
     ["apex-v527-global-polish", "patches/v52-global-polish.js"],
     ["apex-v529-scenery-2d", "patches/v52-scenery-2d.js"],
+    ["apex-v5210-performance-recovery", "patches/v52-performance-recovery.js"],
+    ["apex-v5211-physics-realism", "patches/v52-physics-realism.js"],
+    ["apex-v5212-ai-trajectory", "patches/v52-ai-trajectory.js"],
+    ["apex-v5213-external-physics", "patches/v52-external-physics.js"],
+    ["apex-v5214-graphics-immersion", "patches/v52-graphics-immersion.js"],
+    ["apex-v5215-effects-audio", "patches/v52-effects-audio.js"],
   ]) {
     const source = normalizeText(fs.readFileSync(path.join(root, relative), "utf8")).trim();
     const expectedBlock = `<script id="${id}">\n${source}\n</script>`;
@@ -381,9 +480,63 @@ if (fs.existsSync(gamePath)) {
       !html.includes("preserves: { track: true, barriers: true, pitLane: true")) {
     errors.push("Le décor panoramique 2D V52.9 est absent ou incomplet.");
   }
+  if (!html.includes('id="apex-v5210-performance-recovery"') ||
+      !html.includes("__APEX_PERFORMANCE_V5210__") ||
+      !html.includes("APEX_V5210_RACE_SCAN_DISABLED") ||
+      !html.includes("circuitBreakerBypassed: state.circuitBreakerBypassed") ||
+      !html.includes("progressiveSceneWork: true")) {
+    errors.push("La récupération FPS et le démarrage non bloquant V52.10 sont absents ou incomplets.");
+  }
+  if (!html.includes('id="apex-v5211-physics-realism"') ||
+      !html.includes("__APEX_PHYSICS_V5211__") ||
+      !html.includes("speedSensitiveCornerGrip: true") ||
+      !html.includes("tyreTemperature: true") ||
+      !html.includes("visibleWallCollisionOnly: true") ||
+      !html.includes("sweptMovementGuard: true")) {
+    errors.push("La physique réaliste V52.11 (adhérence, pneus et collisions) est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v5212-ai-trajectory"') ||
+      !html.includes("__APEX_AI_V5212__") ||
+      !html.includes("outside-entry / inside-apex / outside-exit") ||
+      !html.includes("freeLaneCheck: true") ||
+      !html.includes("noInstantRubberBanding: true")) {
+    errors.push("La couche IA V52.12 (waypoints, dépassements et rythme adaptatif) est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v5213-external-physics"') ||
+      !html.includes("__APEX_PHYSICS_V5213__") ||
+      !html.includes("engine: \"cannon-es\"") ||
+      !html.includes("raycastSuspension: true") ||
+      !html.includes("pacejka: true") ||
+      !html.includes("worker-src 'self' blob:")) {
+    errors.push("La physique externe V52.13 (Cannon-es Worker, raycasts et Pacejka) est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v5214-graphics-immersion"') ||
+      !html.includes("__APEX_GRAPHICS_V5214__") ||
+      !html.includes("InstancedMesh") ||
+      !html.includes("image/webp") ||
+      !html.includes("apexV5214ShadowMode") ||
+      !html.includes("shakeAmount")) {
+    errors.push("La couche graphique V52.14 (InstancedMesh, WebP baked, ombres légères et caméra TV) est absente ou incomplète.");
+  }
+  if (!html.includes('id="apex-v5215-effects-audio"') ||
+      !html.includes("__APEX_EFFECTS_V5215__") ||
+      !html.includes("createBufferSource") ||
+      !html.includes("source.loop = true") ||
+      !html.includes("playbackRateFollowsRpm: true") ||
+      !html.includes("smokeOnWheelLock: true") ||
+      !html.includes("sparksUnderFloor: true") ||
+      !html.includes("createsAudioContext: false")) {
+    errors.push("La couche V52.15 (étincelles, fumée de blocage et moteur Web Audio piloté par RPM) est absente ou incomplète.");
+  }
 }
 if (!packageJson.dependencies?.["electron-updater"]) {
   errors.push("electron-updater est absent.");
+}
+if (!packageJson.dependencies?.["cannon-es"]) {
+  errors.push("cannon-es est absent : la physique externe V52.13 ne peut pas être reconstruite.");
+}
+if (!packageJson.devDependencies?.esbuild) {
+  errors.push("esbuild est absent : le Worker Cannon-es ne peut pas être reconstruit.");
 }
 if (errors.length) {
   console.error(errors.map((error) => `ERREUR : ${error}`).join("\n"));

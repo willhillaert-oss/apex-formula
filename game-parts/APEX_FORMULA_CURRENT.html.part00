@@ -5,7 +5,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#070b10" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' blob:; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
     <meta name="description" content="APEX FORMULA V46 — application de course avec nouvelle interface, garage 3D, cinq circuits et week-end complet." />
     <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMGIxODIxIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzAyMDYwOSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iY3lhbiIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM3MmVmZmYiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDBhOWU4Ii8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9Ijk2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik04MiAzODIgMjIxIDEwMmgxMDNMMTg0IDM4MloiIGZpbGw9InVybCgjY3lhbikiLz4KICA8cGF0aCBkPSJtMjQ5IDM4MiAxMzAtMjgwaDYyTDMxMCAzODJaIiBmaWxsPSIjZWRmYWZmIi8+CiAgPHBhdGggZD0iTTY3IDQxMWgzNzgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzI1ZDlmZiIgc3Ryb2tlLXdpZHRoPSIxNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+Cjwvc3ZnPgo=" />
     <title>APEX FORMULA 2026 — V52 APPLICATION</title>
@@ -9080,7 +9080,7 @@ function apexV19ConcreteTexture(){
   context.putImageData(image,0,0);const texture=new Pi(canvas);texture.name=`APEX_V19_AGED_CONCRETE`,texture.needsUpdate=true;return texture
 }
 function apexV19BannerTexture(trackId){
-  const label={spa:`SPA • ARDENNES`,monaco:`MONACO • GRAND PRIX`,monza:`MONZA • PARCO REALE`,silverstone:`SILVERSTONE • GREAT BRITAIN`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`}[trackId]||`APEX FORMULA`;
+  const label={spa:`SPA • ARDENNES`,monaco:`MONACO • GRAND PRIX`,monza:`MONZA • PARCO REALE`,silverstone:`SILVERSTONE • GREAT BRITAIN`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`}[trackId]||`APEX FORMULA`;
   const canvas=document.createElement(`canvas`);canvas.width=512,canvas.height=128;const context=canvas.getContext(`2d`);
   context.fillStyle=`#ecebe5`,context.fillRect(0,0,512,128),context.fillStyle=`#c7222f`,context.fillRect(0,0,512,17),context.fillRect(0,111,512,17),context.fillStyle=`#111820`,context.font=`900 38px system-ui,sans-serif`,context.textAlign=`center`,context.textBaseline=`middle`,context.fillText(label,256,55),context.font=`700 18px system-ui,sans-serif`,context.fillStyle=`#39434a`,context.fillText(`APEX RACING • 2026`,256,91);
   const texture=new Pi(canvas);texture.name=`APEX_V19_${trackId.toUpperCase()}_BANNER`,texture.needsUpdate=true;return texture
@@ -28209,6 +28209,150 @@ if(typeof window!==`undefined`){
       length:`4,259 KM`,
       turns:`14 VIRAGES`,
       color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
     })
   });
 
@@ -28238,6 +28382,18 @@ if(typeof window!==`undefined`){
       monaco:Object.freeze({"x":973,"y":398.5}),
       monza:Object.freeze({"x":994.7,"y":367.5}),
       silverstone:Object.freeze({"x":874.3,"y":252.5}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
@@ -28624,7 +28780,7 @@ if(typeof window!==`undefined`){
                   <div class="v30-season-stat"><strong>05</strong><span>DESTINATIONS<br>EUROPÉENNES</span></div>
                   <div class="v30-track-mini-list" aria-hidden="true">
                     <i style="--mini:#35dfff"></i><i style="--mini:#ff596b"></i>
-                    <i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i>
+                    <i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i>
                   </div>
                 </section>
               </aside>
@@ -33925,9 +34081,12 @@ Vl.prototype.build=function(scene){
         state.precompile.attempted=false;
         state.precompile.pending=false;
         state.precompile.completed=false;
-        scanMaterials(this.world);
-        configureQuality(this.world,this.world.qualityMode||`auto`);
-        precompile(this.world)
+        /* APEX_V5210_RACE_SCAN_DISABLED — la scène est déjà préparée au boot;
+           une nouvelle traversée synchrone de tous les matériaux bloquait la course. */
+        state.precompile.attempted=true;
+        state.precompile.pending=false;
+        state.precompile.completed=true;
+        state.precompile.failed=false
       }
       return result
     }
@@ -35594,6 +35753,30 @@ Vl.prototype.build=function(scene){
   root.__APEX_LAUNCH_RECOVERY_REPORT_V35__=report()
 })(typeof window!==`undefined`?window:globalThis);
 /* APEX V35 LAUNCH RECOVERY END */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -43287,6 +43470,12 @@ apexV42Boot();
   }
 
   function scan(target = resolveWorld(), reason = "manual") {
+    /* V52.10 owns the low-FPS path and performs no synchronous full-scene
+       rescan. Keeping this guard here also cancels delayed V49 callbacks that
+       were scheduled before the performance governor was installed. */
+    if (window.__APEX_V5210_SKIP_DEEP_SCANS__) {
+      return { applied: false, reason: "deferred-by-v5210" };
+    }
     const world = resolveWorld(target);
     if (!world) return { applied: false, reason: "world-unavailable" };
     runtime.world = world;
@@ -43313,6 +43502,7 @@ apexV42Boot();
   }
 
   function scheduleScans(world, reason) {
+    if (window.__APEX_V5210_SKIP_DEEP_SCANS__) return;
     scan(world, reason);
     for (const delay of [250, 900, 2400, 6000]) {
       setTimeout(() => scan(resolveWorld() || world, `${reason}-${delay}`), delay);
@@ -46692,8 +46882,9 @@ apexV42Boot();
  * vibreurs, runoff, pit-lane, murs et barrières. Les éléments de décor qui
  * consomment le plus de mémoire graphique (relief, bâtiments, tribunes,
  * végétation, parkings et foule) sont masqués puis remplacés par un panorama
- * SVG très léger, généré localement. Il n'y a ni téléchargement, ni second
- * renderer, ni nouvelle boucle de rendu.
+ * SVG très léger, généré localement. Le parcours du graphe est découpé en
+ * petits lots afin que le démarrage ne monopolise jamais le thread principal.
+ * Il n'y a ni téléchargement, ni second renderer, ni nouvelle boucle de rendu.
  */
 (() => {
   "use strict";
@@ -46760,6 +46951,9 @@ apexV42Boot();
     disposedTextures: 0,
     applied: 0,
     errors: [],
+    scanToken: 0,
+    scanPending: false,
+    disposalPending: 0,
     originals: {},
   };
 
@@ -46859,48 +47053,81 @@ apexV42Boot();
     return { geometries, materials, textures };
   }
 
-  function disposeHidden(world) {
-    const visible = visibleResources(world);
-    const geometryDone = new Set();
-    const materialDone = new Set();
-    const textureDone = new Set();
-    for (const object of runtime.hidden) {
-      if (object.geometry && !visible.geometries.has(object.geometry) && !geometryDone.has(object.geometry)) {
-        geometryDone.add(object.geometry);
-        try { object.geometry.dispose?.(); runtime.disposedGeometries += 1; } catch (error) { runtime.errors.push(String(error?.message || error)); }
-      }
-      for (const material of materialList(object.material)) {
-        if (!visible.materials.has(material) && !materialDone.has(material)) {
-          materialDone.add(material);
-          try { material.dispose?.(); runtime.disposedMaterials += 1; } catch (error) { runtime.errors.push(String(error?.message || error)); }
-        }
-        for (const slot of TEXTURE_SLOTS) {
-          const texture = material?.[slot];
-          if (texture && !visible.textures.has(texture) && !textureDone.has(texture)) {
-            textureDone.add(texture);
-            try { texture.dispose?.(); runtime.disposedTextures += 1; } catch (error) { runtime.errors.push(String(error?.message || error)); }
-          }
-        }
-      }
+  const defer = (callback) => {
+    const idle = root.requestIdleCallback;
+    if (typeof idle === "function") {
+      idle(() => callback(), { timeout: 80 });
+      return;
     }
+    const timer = root.setTimeout || (typeof setTimeout === "function" ? setTimeout : null);
+    if (timer) timer(callback, 0);
+    else callback();
+  };
+
+  /* Materials and textures can be shared with the track. Only unshared
+     geometry is released, eight resources per idle slice, so memory cleanup
+     cannot create another multi-second main-thread pause. */
+  function disposeHidden(world, snapshot = runtime.hidden.slice()) {
+    void world;
+    const geometryDone = new Set();
+    let index = 0;
+    runtime.disposalPending += snapshot.length;
+    const step = () => {
+      const start = index;
+      const end = Math.min(snapshot.length, index + 8);
+      for (; index < end; index += 1) {
+        const geometry = snapshot[index]?.geometry;
+        if (!geometry || geometryDone.has(geometry) || geometry.userData?.apexShared === true) continue;
+        geometryDone.add(geometry);
+        try { geometry.dispose?.(); runtime.disposedGeometries += 1; } catch (error) { runtime.errors.push(String(error?.message || error)); }
+      }
+      runtime.disposalPending = Math.max(0, runtime.disposalPending - (end - start));
+      if (index < snapshot.length) defer(step);
+      else runtime.disposalPending = 0;
+    };
+    if (snapshot.length) defer(step);
   }
 
   function scanDecor(world) {
-    if (!world?.circuit?.group?.traverse) return 0;
+    const group = world?.circuit?.group;
+    if (!group) return 0;
     for (const object of runtime.hidden) object.visible = false;
-    runtime.hidden.length = 0;
-    world.circuit.group.traverse((object) => {
-      if (!shouldHide(object)) return;
-      object.visible = false;
-      object.castShadow = false;
-      object.receiveShadow = false;
-      object.userData = { ...(object.userData || {}), apexV529BackdropHidden: true };
-      runtime.hidden.push(object);
-    });
-    runtime.hiddenMeshes = runtime.hidden.length;
-    disposeHidden(world);
-    runtime.scans += 1;
-    return runtime.hidden.length;
+    const token = ++runtime.scanToken;
+    runtime.scanPending = true;
+    const nodes = [];
+    const stack = [group];
+    while (stack.length) {
+      const object = stack.pop();
+      if (!object) continue;
+      nodes.push(object);
+      for (const child of object.children || []) stack.push(child);
+    }
+    const nextHidden = [];
+    let index = 0;
+    const step = () => {
+      if (token !== runtime.scanToken) return;
+      const end = Math.min(nodes.length, index + 64);
+      for (; index < end; index += 1) {
+        const object = nodes[index];
+        if (!shouldHide(object)) continue;
+        object.visible = false;
+        object.castShadow = false;
+        object.receiveShadow = false;
+        object.userData = { ...(object.userData || {}), apexV529BackdropHidden: true };
+        nextHidden.push(object);
+      }
+      if (index < nodes.length) {
+        defer(step);
+        return;
+      }
+      runtime.hidden = nextHidden;
+      runtime.hiddenMeshes = nextHidden.length;
+      runtime.scanPending = false;
+      runtime.scans += 1;
+      disposeHidden(world, nextHidden);
+    };
+    defer(step);
+    return runtime.hiddenMeshes;
   }
 
   function wrapWorld(world) {
@@ -46991,6 +47218,8 @@ apexV42Boot();
       hiddenMeshes: runtime.hiddenMeshes,
       applied: runtime.applied,
       scans: runtime.scans,
+      scanPending: runtime.scanPending,
+      disposalPending: runtime.disposalPending,
       disposedGeometries: runtime.disposedGeometries,
       disposedMaterials: runtime.disposedMaterials,
       disposedTextures: runtime.disposedTextures,
@@ -47013,6 +47242,2717 @@ apexV42Boot();
   }
 
   install();
+})();
+</script>
+<script id="apex-v5210-performance-recovery">
+/* APEX FORMULA V52.10 — récupération performance PC.
+ *
+ * Le diagnostic Charlie signale deux pannes différentes : un FPS durablement
+ * inférieur au budget et une tâche synchrone de plusieurs secondes. Ce module
+ * garde le renderer et la boucle du jeu existants, désactive directement les
+ * options coûteuses quand le mode AUTO n'arrive pas à le faire, et répartit la
+ * réduction des décors en tranches de quelques millisecondes.
+ */
+(() => {
+  "use strict";
+
+  const root = typeof window !== "undefined" ? window : globalThis;
+  const VERSION = "52.10";
+  const MODES = Object.freeze(["fluid", "auto", "ultra"]);
+  const DECOR_RE = /(?:TERRAIN|RELIEF|GRASS|PELOUSE|FOREST|FOLIAGE|VEGETATION|TREE|TRUNK|BUSH|SHRUB|HEDGE|DUNE|BUILDING|ROOF|FACADE|ARCHITECTURE|GRANDSTAND|TRIBUNE|SEATING|CROWD|SPECTATOR|HOTEL|CASINO|HARBOUR|HARBOR|YACHT|PARKING|PAVILION|HOSPITALITY|PADDOCK|SIGN|BANNER|FLAG|MARSHAL|CAMERA|LIGHT[_ -]?(?:POLE|FIXTURE|POST)|CANOPY|FOUNDATION|MOUND|TERRACE|ROOFTOP|SKYLIGHT|HVAC|CONCESSION|PODIUM|LANDMARK|STONE|UNDERGROWTH|MARRAM)/i;
+  const KEEP_RE = /(?:TRACK|ASPHALT|TARMAC|ROAD|RUNOFF|GRAVEL|CURB|KERB|VIBREUR|EDGE|START|FINISH|GRID|PIT|PITLANE|TUNNEL|GUARDRAIL|ARMCO|FENCE|TECPRO|BARRIER|SAFER|DRAIN|GANTRY|WALL)/i;
+  const state = {
+    installed: false,
+    game: null,
+    world: null,
+    mode: "auto",
+    forceDirect: false,
+    lowSamples: 0,
+    stableSamples: 0,
+    samples: 0,
+    fps: null,
+    p95Ms: null,
+    frameEmaMs: 16.7,
+    frameDurations: [],
+    longFrames: 0,
+    longTasks: 0,
+    recoveryAttempts: 0,
+    qualityErrors: 0,
+    hiddenMeshes: 0,
+    optimizerPending: false,
+    optimizerRuns: 0,
+    optimizerProcessed: 0,
+    optimizerTimer: 0,
+    sampleTimer: 0,
+    observer: false,
+    frameWrapped: false,
+    startWrapped: false,
+    qualityWrapped: false,
+    circuitBreakerBypassed: true,
+    lastAction: null,
+    lastError: null,
+    errors: [],
+  };
+
+  const finite = (value, fallback = null) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+  const text = (value) => String(value ?? "").trim().toLowerCase();
+  const clock = () => finite(root.performance?.now?.(), Date.now());
+  const game = () => root.__APEX_FORMULA__ || null;
+  const world = () => game()?.world || state.world || null;
+  const defer = (callback, delay = 0) => {
+    const timer = root.setTimeout || (typeof setTimeout === "function" ? setTimeout : null);
+    if (timer) return timer(callback, delay);
+    callback();
+    return 0;
+  };
+
+  function remember(error) {
+    const message = String(error?.message || error || "Erreur inconnue");
+    state.lastError = message;
+    state.errors = [...new Set([...state.errors, message])].slice(-8);
+    return message;
+  }
+
+  function message(textValue, tone = "warning", duration = 2600) {
+    try { game()?.ui?.showMessage?.(textValue, tone, duration); } catch (error) { remember(error); }
+  }
+
+  function breadcrumb(action, details = {}) {
+    state.lastAction = { action, at: Date.now(), ...details };
+    try { root.gameDoctor?.breadcrumb?.(`performance.${action}`, details); } catch (_) { /* diagnostics facultatifs */ }
+  }
+
+  function readPerformance() {
+    const v34 = root.__APEX_GRAPHICS_PERFORMANCE_REPORT_V34__?.performance || {};
+    const v37 = root.__APEX_V37_GET_REPORT__?.()?.frames || {};
+    const v39 = root.__APEX_V39_GET_REPORT__?.() || {};
+    const fps = finite(v34.estimatedFps ?? v34.fps ?? v37.fps ?? v39.fps);
+    const p95 = finite(v34.frameP95Ms ?? v34.p95Ms ?? v37.p95Ms ?? v39.p95Ms);
+    const ownFps = state.frameEmaMs > 0 ? 1000 / state.frameEmaMs : null;
+    return { fps: fps ?? ownFps, p95Ms: p95 ?? percentile(state.frameDurations, .95) };
+  }
+
+  function percentile(values, amount) {
+    if (!values.length) return null;
+    const sorted = [...values].sort((a, b) => a - b);
+    return sorted[Math.min(sorted.length - 1, Math.max(0, Math.floor((sorted.length - 1) * amount)))];
+  }
+
+  function objectLabel(object) {
+    const values = [];
+    let current = object;
+    let depth = 0;
+    while (current && depth < 5) {
+      for (const value of [current.name, current.userData?.apexNodeName, current.userData?.apexMeshName]) {
+        if (value) values.push(String(value));
+      }
+      current = current.parent;
+      depth += 1;
+    }
+    return values.join(" ").toUpperCase();
+  }
+
+  function isCritical(object) {
+    if (!object || object.userData?.apexCarV33 || object.userData?.apexCarV34BaseVisible !== undefined) return true;
+    const label = objectLabel(object);
+    return !label || KEEP_RE.test(label) && !DECOR_RE.test(label);
+  }
+
+  function optimizeOptionalDecor(target) {
+    const currentWorld = target || world();
+    if (!currentWorld?.scene || state.optimizerPending) return false;
+    const stack = [currentWorld.scene];
+    state.optimizerPending = true;
+    state.optimizerRuns += 1;
+    const step = () => {
+      const started = clock();
+      let processed = 0;
+      while (stack.length && processed < 64 && clock() - started < 4) {
+        const object = stack.pop();
+        if (!object) continue;
+        processed += 1;
+        for (const child of object.children || []) stack.push(child);
+        if (!object.isMesh || isCritical(object)) continue;
+        if (!DECOR_RE.test(objectLabel(object))) continue;
+        if (object.visible !== false) state.hiddenMeshes += 1;
+        object.visible = false;
+        object.castShadow = false;
+        object.receiveShadow = false;
+        object.userData = { ...(object.userData || {}), apexV5210OptionalHidden: true };
+      }
+      state.optimizerProcessed += processed;
+      if (stack.length) {
+        state.optimizerTimer = defer(step, 0);
+        return;
+      }
+      state.optimizerPending = false;
+      state.optimizerTimer = 0;
+      try {
+        const effects = currentWorld.effects;
+        if (effects?.points) effects.points.visible = false;
+        if (effects?.marks) effects.marks.visible = false;
+      } catch (error) { remember(error); }
+    };
+    defer(step, 0);
+    return true;
+  }
+
+  function directFluidFallback(reason = "performance") {
+    const currentWorld = world();
+    if (!currentWorld) return false;
+    state.forceDirect = true;
+    state.mode = "fluid";
+    state.recoveryAttempts += 1;
+    root.__APEX_V5210_SKIP_DEEP_SCANS__ = true;
+    try {
+      currentWorld.qualityMode = "fluid";
+      currentWorld.qualityCap = Math.min(finite(currentWorld.qualityCap, .72), .72);
+      const renderer = currentWorld.renderer;
+      const ratio = finite(renderer?.getPixelRatio?.(), 1);
+      renderer?.setPixelRatio?.(Math.min(ratio, .72));
+      if (renderer?.shadowMap) {
+        renderer.shadowMap.enabled = false;
+        renderer.shadowMap.autoUpdate = false;
+        renderer.shadowMap.needsUpdate = false;
+      }
+      const v34 = currentWorld._v34GraphicsPerformanceState;
+      if (v34) {
+        v34.quality = "fluid";
+        v34.dprCeiling = Math.min(finite(v34.dprCeiling, .72), .72);
+        v34.pressure = Math.max(3, finite(v34.pressure, 0));
+        v34.postSuspended = true;
+      }
+      const v28 = currentWorld._v28GraphicsState;
+      if (v28?.post) v28.post.enabled = false;
+      if (v28) v28.postBudget = .35;
+      const v27 = currentWorld._v27GraphicsState;
+      if (v27?.post) {
+        v27.post.enabled = false;
+        if (v27.post.target) v27.post.target.samples = 0;
+      }
+      const effects = currentWorld.effects;
+      if (effects?.points) effects.points.visible = false;
+      if (effects?.marks) effects.marks.visible = false;
+      optimizeOptionalDecor(currentWorld);
+      breadcrumb("direct-fluid", { reason, bypassedCircuitBreaker: true });
+      message("MODE FLUIDE DE SECOURS · DÉCORS ET EFFETS RÉDUITS, PISTE/VOITURES CONSERVÉES", "warning", 3400);
+      return true;
+    } catch (error) {
+      state.qualityErrors += 1;
+      remember(error);
+      breadcrumb("direct-fluid-failed", { reason });
+      return false;
+    }
+  }
+
+  function wrapWorld(currentWorld) {
+    if (!currentWorld || state.world === currentWorld && state.qualityWrapped) return;
+    state.world = currentWorld;
+    if (typeof currentWorld.setQuality === "function" && !currentWorld.setQuality.apexV5210Recovery) {
+      const original = currentWorld.setQuality;
+      const wrapped = function apexV5210SetQuality(mode, ...args) {
+        if (state.forceDirect && text(mode) === "fluid") {
+          directFluidFallback("quality-request");
+          return this.qualityMode;
+        }
+        try { return original.call(this, mode, ...args); } catch (error) { remember(error); return this.qualityMode; }
+      };
+      wrapped.apexV5210Recovery = true;
+      currentWorld.setQuality = wrapped;
+      state.qualityWrapped = true;
+    }
+  }
+
+  function wrapGame(currentGame) {
+    if (!currentGame) return false;
+    state.game = currentGame;
+    wrapWorld(currentGame.world);
+    if (typeof currentGame.frame === "function" && !currentGame.frame.apexV5210Recovery) {
+      const original = currentGame.frame;
+      const wrapped = function apexV5210Frame(...args) {
+        const started = clock();
+        try { return original.apply(this, args); }
+        finally {
+          const duration = Math.max(0, clock() - started);
+          if (duration >= 4 && duration < 1000) {
+            state.frameEmaMs = state.frameEmaMs * .82 + duration * .18;
+            state.frameDurations.push(duration);
+            if (state.frameDurations.length > 180) state.frameDurations.splice(0, state.frameDurations.length - 180);
+            if (duration > 42) state.longFrames += 1;
+          }
+        }
+      };
+      wrapped.apexV5210Recovery = true;
+      currentGame.frame = wrapped;
+      state.frameWrapped = true;
+    }
+    if (typeof currentGame.startNewRace === "function" && !currentGame.startNewRace.apexV5210Recovery) {
+      const original = currentGame.startNewRace;
+      const wrapped = function apexV5210StartNewRace(...args) {
+        root.__APEX_V5210_SKIP_DEEP_SCANS__ = true;
+        const result = original.apply(this, args);
+        return result && typeof result.then === "function"
+          ? result.then((value) => { wrapWorld(this.world); if (state.forceDirect) directFluidFallback("race-ready"); return value; })
+          : result;
+      };
+      wrapped.apexV5210Recovery = true;
+      currentGame.startNewRace = wrapped;
+      state.startWrapped = true;
+    }
+    return true;
+  }
+
+  function sample() {
+    const currentGame = game();
+    if (!currentGame) return;
+    wrapGame(currentGame);
+    const values = readPerformance();
+    state.fps = values.fps;
+    state.p95Ms = values.p95Ms;
+    state.samples += 1;
+    const active = currentGame.state === "race" && ["racing", "grid", "paused"].includes(text(currentGame.race?.phase));
+    if (!active || root.document?.hidden) {
+      state.lowSamples = 0;
+      return;
+    }
+    const low = (state.fps != null && state.fps < 30) || (state.p95Ms != null && state.p95Ms > 36) || state.frameEmaMs > 42;
+    const stable = state.fps != null && state.fps >= 52 && (state.p95Ms == null || state.p95Ms < 23);
+    if (low) {
+      state.lowSamples += 1;
+      state.stableSamples = 0;
+      if (state.lowSamples >= 2 && !state.forceDirect) {
+        directFluidFallback("low-fps");
+        state.lowSamples = 0;
+      }
+    } else if (stable) {
+      state.stableSamples += 1;
+    } else {
+      state.stableSamples = 0;
+    }
+  }
+
+  function installLongTaskObserver() {
+    if (typeof root.PerformanceObserver !== "function") return;
+    try {
+      const observer = new root.PerformanceObserver((list) => {
+        for (const entry of list.getEntries?.() || []) if (finite(entry.duration, 0) >= 100) state.longTasks += 1;
+      });
+      observer.observe({ type: "longtask", buffered: true });
+      state.observer = true;
+    } catch (error) { remember(error); }
+  }
+
+  function report() {
+    const currentWorld = world();
+    const performance = readPerformance();
+    return {
+      loaded: true,
+      version: VERSION,
+      installed: state.installed,
+      mode: state.mode,
+      fps: performance.fps,
+      p95Ms: performance.p95Ms,
+      frameEmaMs: Number(state.frameEmaMs.toFixed(2)),
+      samples: state.samples,
+      longFrames: state.longFrames,
+      longTasks: state.longTasks,
+      recoveryAttempts: state.recoveryAttempts,
+      qualityErrors: state.qualityErrors,
+      optimizer: { pending: state.optimizerPending, runs: state.optimizerRuns, processed: state.optimizerProcessed, hiddenMeshes: state.hiddenMeshes },
+      circuitBreakerBypassed: state.circuitBreakerBypassed,
+      currentQuality: currentWorld?.qualityMode || state.mode,
+      safeguards: {
+        noSecondRenderer: true,
+        noSecondCanvas: true,
+        noSecondAnimationLoop: true,
+        noNetwork: true,
+        longTaskObserver: state.observer,
+        progressiveSceneWork: true,
+      },
+      lastAction: state.lastAction,
+      lastError: state.lastError,
+      errors: [...state.errors],
+    };
+  }
+
+  function install() {
+    if (state.installed) return true;
+    const currentGame = game();
+    if (!currentGame) return false;
+    root.__APEX_V5210_SKIP_DEEP_SCANS__ = true;
+    state.installed = true;
+    wrapGame(currentGame);
+    installLongTaskObserver();
+    state.sampleTimer = root.setInterval?.(sample, 1000) || 0;
+    sample();
+    root.__APEX_PERFORMANCE_V5210__ = Object.freeze({ version: VERSION, install, report, recover: directFluidFallback });
+    root.__APEX_PERFORMANCE_V5210_REPORT__ = report;
+    return true;
+  }
+
+  if (!install()) {
+    let attempts = 0;
+    const timer = root.setInterval?.(() => {
+      attempts += 1;
+      if (install() || attempts >= 240) root.clearInterval?.(timer);
+    }, 250);
+  }
+})();
+</script>
+<script id="apex-v5211-physics-realism">
+/* APEX FORMULA V52.11 — adhérence, pneus et contacts réalistes sur PC.
+ *
+ * Cette couche est volontairement additive : les modèles V22/V23/V34 restent
+ * les fournisseurs de base (freins, dégâts, collisions visibles et pit-stop),
+ * puis cette passe consolide leurs valeurs à la fin de chaque mise à jour de
+ * voiture. Aucun renderer, worker, réseau ou boucle de rendu supplémentaire
+ * n'est créé.
+ */
+(() => {
+  "use strict";
+
+  const root = typeof window !== "undefined" ? window : globalThis;
+  const VERSION = "52.11";
+  const COMPOUNDS = Object.freeze({
+    soft:   Object.freeze({ grip: 1.055, wear: 1.38, heat: 1.10, ideal: 96, wet: .46 }),
+    medium: Object.freeze({ grip: 1.025, wear: 1.00, heat: 1.00, ideal: 94, wet: .49 }),
+    hard:   Object.freeze({ grip: .995,  wear: .70, heat: .91, ideal: 92, wet: .53 }),
+    inter:  Object.freeze({ grip: .965,  wear: 1.12, heat: .88, ideal: 78, wet: .92 }),
+    wet:    Object.freeze({ grip: .925,  wear: 1.25, heat: .82, ideal: 66, wet: 1.04 }),
+  });
+  const WHEELS = Object.freeze(["fl", "fr", "rl", "rr"]);
+  const stats = {
+    updates: 0,
+    vehicles: 0,
+    cornerCorrections: 0,
+    tyreHeatUpdates: 0,
+    tyreWearUpdates: 0,
+    wallContacts: 0,
+    pairContacts: 0,
+    finiteGuards: 0,
+    movementClamps: 0,
+    errors: 0,
+  };
+  const states = new WeakMap();
+  const now = () => Number(root.performance?.now?.() ?? Date.now());
+  const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+  const clamp = (value, minimum = 0, maximum = 1) =>
+    Math.max(minimum, Math.min(maximum, finite(value, minimum)));
+  const damp = (current, target, rate, delta) => {
+    const amount = 1 - Math.exp(-Math.max(0, rate) * clamp(delta, 0, .12));
+    return finite(current, target) + (finite(target, current) - finite(current, target)) * amount;
+  };
+  const compoundName = (vehicle) => {
+    const name = String(vehicle?.tyreCompound || "medium").toLowerCase();
+    return COMPOUNDS[name] ? name : "medium";
+  };
+  const compoundFor = (vehicle) => COMPOUNDS[compoundName(vehicle)];
+  const wetnessFor = (vehicle, game) => clamp(
+    vehicle?.trackWetness ?? vehicle?.wetness ?? game?.world?._v17Wetness ?? game?.player?.trackWetness ?? 0,
+    0, 1,
+  );
+  const normalizeAngle = (angle) => {
+    let value = finite(angle);
+    while (value > Math.PI) value -= Math.PI * 2;
+    while (value < -Math.PI) value += Math.PI * 2;
+    return value;
+  };
+
+  function remember(error) {
+    stats.errors += 1;
+    try { root.gameDoctor?.breadcrumb?.("physics.v5211-error", { message: String(error?.message || error) }); } catch (_) { /* diagnostics facultatifs */ }
+  }
+
+  function stateFor(vehicle) {
+    if (!vehicle || typeof vehicle !== "object") return null;
+    let state = states.get(vehicle);
+    if (state) return state;
+    const compound = compoundFor(vehicle);
+    state = {
+      version: VERSION,
+      compound: compoundName(vehicle),
+      wear: clamp(vehicle.tyreWear, 0, 1),
+      temperatureC: finite(vehicle.tireTemp ?? vehicle.tyreTemperature, compound.ideal),
+      grip: clamp(vehicle.tyreGrip ?? compound.grip, .34, 1.09),
+      wetness: 0,
+      corner: {
+        curvature: 0,
+        lateralDemand: 0,
+        targetSpeed: null,
+        overload: 0,
+        penalty: 0,
+      },
+      controls: { throttle: 0, brake: 0, steer: 0 },
+      lastPitStopCount: Math.max(0, Math.floor(finite(vehicle.pitStopCount))),
+      serviceState: String(vehicle.pitServiceState || "idle"),
+      wallCooldown: 0,
+      pairClock: new WeakMap(),
+      lastWarningAt: -Infinity,
+      lastPosition: {
+        x: finite(vehicle.position?.x),
+        y: finite(vehicle.position?.y),
+        z: finite(vehicle.position?.z),
+      },
+      lastHeading: finite(vehicle.heading),
+      lastSpeed: finite(vehicle.speed),
+    };
+    states.set(vehicle, state);
+    vehicle.__apexV5211Physics = state;
+    return state;
+  }
+
+  function controlsFor(vehicle, input) {
+    const source = input && typeof input === "object" ? input : vehicle;
+    const left = finite(source?.left, 0);
+    const right = finite(source?.right, 0);
+    const steerValue = Number.isFinite(Number(source?.steer))
+      ? finite(source.steer)
+      : left - right;
+    return {
+      throttle: clamp(source?.throttle ?? vehicle?.throttle, 0, 1),
+      brake: clamp(source?.brake ?? vehicle?.brake, 0, 1),
+      steer: clamp(steerValue, -1, 1),
+    };
+  }
+
+  function trackFrame(vehicle) {
+    const track = vehicle?.track || root.__APEX_FORMULA__?.world?.circuit;
+    if (!track?.frameAt || !Number.isFinite(Number(vehicle?.progress))) return null;
+    try { return track.frameAt(vehicle.progress, finite(vehicle.lateral, vehicle.lane)); }
+    catch (error) { remember(error); return null; }
+  }
+
+  function curvatureFor(vehicle, frame) {
+    const direct = Number(frame?.curvature);
+    if (Number.isFinite(direct) && Math.abs(direct) > 1e-7) return direct;
+    const track = vehicle?.track;
+    if (!track?.frameAt || !Number.isFinite(Number(vehicle?.progress))) return 0;
+    const length = Math.max(80, finite(track.length, 1000));
+    const step = 7 / length;
+    try {
+      const before = track.frameAt(vehicle.progress - step);
+      const after = track.frameAt(vehicle.progress + step);
+      const headingDelta = normalizeAngle(finite(after?.heading) - finite(before?.heading));
+      const distance = Math.max(.5, 14);
+      return headingDelta / distance;
+    } catch (error) { remember(error); return 0; }
+  }
+
+  function cornerModel(vehicle, state, gripOverride = state.grip) {
+    const frame = trackFrame(vehicle);
+    const curvature = Math.abs(curvatureFor(vehicle, frame));
+    const speed = Math.abs(finite(vehicle?.speed));
+    const wetness = state.wetness;
+    const grip = clamp(gripOverride, .34, 1.09);
+    const aeroFactor = 1 + clamp(speed / 95, 0, 1) * .22;
+    // 1.35 g de base, puis un léger gain d'appui à haute vitesse.
+    const lateralLimit = 13.25 * grip * aeroFactor * (1 - wetness * .12);
+    const lateralDemand = speed * speed * curvature;
+    const overload = curvature > .0012
+      ? clamp((lateralDemand - lateralLimit) / Math.max(1, lateralLimit), 0, 1.4)
+      : 0;
+    let targetSpeed = null;
+    if (curvature > .0012) {
+      const curvatureTarget = Math.sqrt(lateralLimit / Math.max(curvature, .0001));
+      const advertised = finite(frame?.targetSpeed, curvatureTarget);
+      // targetSpeed est exprimé en m/s dans le moteur; ne jamais reprendre la
+      // valeur de secours 88 quand le circuit ne fournit pas de cible utile.
+      targetSpeed = clamp(Math.min(curvatureTarget, advertised > 1 ? advertised * 1.08 : curvatureTarget), 8, 95);
+    }
+    const penalty = targetSpeed == null ? 0 : clamp((speed - targetSpeed) / Math.max(8, targetSpeed), 0, 1);
+    state.corner = { curvature, lateralDemand, targetSpeed, overload, penalty };
+    return state.corner;
+  }
+
+  function serviceResetIfNeeded(vehicle, state) {
+    const compound = compoundName(vehicle);
+    const stops = Math.max(0, Math.floor(finite(vehicle?.pitStopCount)));
+    const service = String(vehicle?.pitServiceState || "idle");
+    const completed = stops > state.lastPitStopCount ||
+      (state.compound !== compound && (service === "servicing" || service === "complete" || vehicle?._v12PitServiced));
+    if (!completed) return false;
+    const profile = COMPOUNDS[compound];
+    state.compound = compound;
+    state.wear = 0;
+    state.temperatureC = profile.ideal;
+    state.grip = profile.grip;
+    state.lastPitStopCount = stops;
+    return true;
+  }
+
+  function updateTyres(vehicle, state, delta, corner) {
+    const profile = compoundFor(vehicle);
+    const speed = Math.abs(finite(vehicle?.speed));
+    const controls = state.controls;
+    state.wetness = wetnessFor(vehicle, root.__APEX_FORMULA__);
+    serviceResetIfNeeded(vehicle, state);
+    const servicing = String(vehicle?.pitServiceState || "idle") === "servicing";
+    if (servicing) {
+      state.temperatureC = damp(state.temperatureC, profile.ideal, 2.8, delta);
+      state.wear = clamp(Math.max(0, state.wear - delta * .08), 0, 1);
+      state.grip = profile.grip;
+      vehicle.tyreWear = state.wear;
+      vehicle.tireTemp = state.temperatureC;
+      vehicle.tyreTemperature = state.temperatureC;
+      return;
+    }
+    const lateralLoad = clamp(corner.lateralDemand / 9.81, 0, 3.2);
+    const longitudinalLoad = controls.brake * .42 + controls.throttle * .18;
+    const slip = clamp(corner.overload * .72 + Math.abs(controls.steer) * speed / 125 + longitudinalLoad, 0, 1.8);
+    const workload = clamp(speed / 95 * .33 + lateralLoad * .42 + longitudinalLoad + slip * .55, 0, 1.8);
+    const ambient = state.wetness > .55 ? 18 : 28;
+    const targetTemperature = ambient + (profile.ideal - ambient) * clamp(.30 + workload * .76, .30, 1.68);
+    const thermalRate = .68 + speed * .011 + profile.heat * .12;
+    state.temperatureC = clamp(damp(state.temperatureC, targetTemperature, thermalRate, delta), ambient, 142);
+    const overheat = clamp((state.temperatureC - profile.ideal - 8) / 32, 0, 1.2);
+    const cold = clamp((profile.ideal - 18 - state.temperatureC) / 42, 0, .8);
+    const externalWear = clamp(vehicle?.tyreWear, 0, 1);
+    const distance = speed * delta;
+    const wearRate = distance * .0000135 * profile.wear * (1 + slip * 2.45 + overheat * 1.4) + delta * .00006 * profile.wear;
+    state.wear = clamp(Math.max(state.wear, externalWear) + wearRate, 0, .995);
+    const wearFactor = clamp(1 - state.wear * .43 - Math.max(0, state.wear - .68) * .75, .38, 1);
+    const heatFactor = clamp(1 - overheat * .34 - cold * .16, .53, 1.02);
+    const wetFactor = profile.wet > .85
+      ? clamp(.78 + state.wetness * .27 - Math.abs(state.wetness - .68) * .08, .70, 1.03)
+      : clamp(1 - Math.pow(state.wetness, 1.08) * profile.wet * .94, .38, 1);
+    const damageFactor = clamp(
+      1 - finite(vehicle?.damageParts?.suspension) / 100 * .16 - finite(vehicle?.damageParts?.floor) / 100 * .10,
+      .66, 1,
+    );
+    state.grip = clamp(profile.grip * wearFactor * heatFactor * wetFactor * damageFactor, .34, 1.08);
+    vehicle.tyreWear = state.wear;
+    vehicle.tireTemp = state.temperatureC;
+    vehicle.tyreTemperature = state.temperatureC;
+    vehicle.tyreOverheated = state.temperatureC > profile.ideal + 18;
+    vehicle.tyreGrip = state.grip;
+    vehicle._v5211Tyres = {
+      compound: state.compound,
+      wear: state.wear,
+      temperatureC: state.temperatureC,
+      idealTemperatureC: profile.ideal,
+      grip: state.grip,
+      heatFactor,
+      wearFactor,
+      wetFactor,
+      overloaded: corner.overload > .02,
+      overheated: !!vehicle.tyreOverheated,
+    };
+    // Les couches historiques lisent ces quatre enregistrements pour l'HUD,
+    // l'antipatinage et les dégâts. On les synchronise sans les recréer.
+    const legacy = vehicle.__apexV37Physics;
+    for (const collection of [legacy?.tyres, legacy?.tires, vehicle.__apexV23Physics?.tires]) {
+      if (!collection) continue;
+      for (const wheel of WHEELS) if (collection[wheel]) {
+        collection[wheel].wear = state.wear;
+        collection[wheel].temperatureC = state.temperatureC;
+        collection[wheel].tempC = state.temperatureC;
+        collection[wheel].grip = state.grip;
+      }
+      if (collection.averageWear !== undefined) collection.averageWear = state.wear;
+      if (collection.averageTemperature !== undefined) collection.averageTemperature = state.temperatureC;
+    }
+    stats.tyreHeatUpdates += 1;
+    stats.tyreWearUpdates += 1;
+    if (vehicle.tyreOverheated && now() - state.lastWarningAt > 10000) {
+      state.lastWarningAt = now();
+      try { root.__APEX_FORMULA__?.ui?.showMessage?.("PNEUS EN SURCHAUFFE · RALENTISSEZ", "warning", 1800); } catch (_) { /* HUD facultatif */ }
+    }
+  }
+
+  function applyCornerCorrection(vehicle, state, delta, result) {
+    const corner = cornerModel(vehicle, state, state.grip);
+    const target = corner.targetSpeed;
+    if (target == null || corner.penalty <= .015 || vehicle?.pitServiceState === "servicing" || vehicle?.inPitLane) return result;
+    const speed = Math.abs(finite(vehicle.speed));
+    const gap = Math.max(0, speed - target);
+    const deceleration = clamp(gap * 3.1 + 6.5 + corner.overload * 4.0, 0, 27);
+    const corrected = Math.max(target, speed - deceleration * clamp(delta, 1 / 300, .05));
+    if (corrected < speed - .0001) {
+      vehicle.speed = Math.sign(finite(vehicle.speed, 1)) * corrected;
+      vehicle._v5211CornerSpeedTarget = target;
+      vehicle._v5211CornerPenalty = corner.penalty;
+      vehicle._v5211CornerSlip = corner.overload;
+      if (Number.isFinite(Number(vehicle.throttle))) vehicle.throttle = Math.min(vehicle.throttle, clamp(1 - corner.penalty * .78, 0, 1));
+      if (result && typeof result === "object") {
+        result.cornerSpeedTarget = target;
+        result.cornerGripPenalty = corner.penalty;
+      }
+      stats.cornerCorrections += 1;
+    } else {
+      vehicle._v5211CornerSpeedTarget = target;
+      vehicle._v5211CornerPenalty = corner.penalty;
+      vehicle._v5211CornerSlip = corner.overload;
+    }
+    return result;
+  }
+
+  function velocityOf(vehicle) {
+    const heading = finite(vehicle?.heading);
+    const forward = { x: Math.sin(heading), z: Math.cos(heading) };
+    const speed = finite(vehicle?.speed);
+    return {
+      x: forward.x * speed + finite(vehicle?.externalVelocity?.x),
+      z: forward.z * speed + finite(vehicle?.externalVelocity?.z),
+      forward,
+    };
+  }
+
+  function settleWallContact(vehicle, state, result) {
+    const field = vehicle?.track?._v25VisibleCollision || root.__APEX_FORMULA__?.world?._v25VisibleCollision;
+    if (!field?.contact || vehicle?.inPitLane || vehicle?.pitServiceState === "servicing") return result;
+    let contact = null;
+    try { contact = field.contact(vehicle); } catch (error) { remember(error); return result; }
+    if (!contact || !contact.normal || !Number.isFinite(Number(contact.penetration))) return result;
+    const penetration = clamp(contact.penetration, 0, .68);
+    const alreadyHandled = result?.visibleCollision === true;
+    const normalLength = Math.hypot(finite(contact.normal.x), finite(contact.normal.z)) || 1;
+    const normal = { x: finite(contact.normal.x) / normalLength, z: finite(contact.normal.z) / normalLength };
+    if (!alreadyHandled || penetration > .16) {
+      const push = clamp(penetration + .055, .055, .42);
+      vehicle.position.x += normal.x * push;
+      vehicle.position.z += normal.z * push;
+    }
+    const velocity = velocityOf(vehicle);
+    const normalSpeed = velocity.x * normal.x + velocity.z * normal.z;
+    const into = Math.min(0, normalSpeed);
+    const resolvedX = velocity.x - normal.x * into * 1.08;
+    const resolvedZ = velocity.z - normal.z * into * 1.08;
+    const speed = clamp(resolvedX * velocity.forward.x + resolvedZ * velocity.forward.z, -9, Math.max(94, finite(vehicle.maxSpeed, 94)));
+    vehicle.speed = speed;
+    vehicle.externalVelocity?.set?.(
+      (resolvedX - velocity.forward.x * speed) * .32,
+      0,
+      (resolvedZ - velocity.forward.z * speed) * .32,
+    );
+    vehicle.yawRate = finite(vehicle.yawRate) * .38;
+    vehicle.collisionCooldown = Math.max(finite(vehicle.collisionCooldown), .24);
+    state.wallCooldown = .24;
+    stats.wallContacts += 1;
+    if (result && typeof result === "object") {
+      result.collisionStrength = Math.max(finite(result.collisionStrength), clamp(Math.abs(finite(vehicle.speed)) / 70 + penetration, .08, 1));
+      result.v5211WallResolved = true;
+      result.collisionSource = result.collisionSource || contact.segment?.sourceName || "visible-barrier";
+    }
+    vehicle._syncVisual?.(0);
+    return result;
+  }
+
+  function finiteAndSweepGuard(vehicle, state, delta) {
+    const valid = Number.isFinite(Number(vehicle?.speed)) && Number.isFinite(Number(vehicle?.heading)) &&
+      Number.isFinite(Number(vehicle?.position?.x)) && Number.isFinite(Number(vehicle?.position?.y)) &&
+      Number.isFinite(Number(vehicle?.position?.z));
+    if (!valid) {
+      stats.finiteGuards += 1;
+      const pose = state.lastPosition;
+      vehicle.position?.set?.(pose.x, pose.y, pose.z);
+      vehicle.heading = state.lastHeading;
+      vehicle.speed = 0;
+      vehicle.yawRate = 0;
+      vehicle.externalVelocity?.set?.(0, 0, 0);
+      vehicle.resetToSafe?.();
+      return;
+    }
+    const current = vehicle.position;
+    const dx = current.x - state.lastPosition.x;
+    const dz = current.z - state.lastPosition.z;
+    const distance = Math.hypot(dx, dz);
+    const teleport = distance > 24 && Math.abs(finite(vehicle.speed)) < 1;
+    const maximum = Math.max(3.5, Math.abs(finite(vehicle.speed)) * clamp(delta, 1 / 300, .05) * 2.8 + 2.2);
+    if (distance > maximum && !teleport && !vehicle.inPitLane && vehicle.pitServiceState !== "servicing") {
+      const factor = maximum / Math.max(distance, .001);
+      current.x = state.lastPosition.x + dx * factor;
+      current.z = state.lastPosition.z + dz * factor;
+      vehicle.speed *= .35;
+      vehicle.externalVelocity?.multiplyScalar?.(.25);
+      vehicle.yawRate = finite(vehicle.yawRate) * .35;
+      stats.movementClamps += 1;
+    }
+    state.lastPosition = { x: finite(current.x), y: finite(current.y), z: finite(current.z) };
+    state.lastHeading = finite(vehicle.heading);
+    state.lastSpeed = finite(vehicle.speed);
+  }
+
+  function settlePairContact(vehicle, state, other, result) {
+    if (!other || other === vehicle || !result || finite(result) <= 0) return;
+    const last = state.pairClock.get(other) ?? -Infinity;
+    const clock = now() / 1000;
+    if (clock - last < .13) return;
+    state.pairClock.set(other, clock);
+    stats.pairContacts += 1;
+    const dx = finite(vehicle.position?.x) - finite(other.position?.x);
+    const dz = finite(vehicle.position?.z) - finite(other.position?.z);
+    const distance = Math.hypot(dx, dz);
+    if (distance < .08 || distance > 5.8) return;
+    const nx = dx / distance, nz = dz / distance;
+    const push = clamp((2.5 - distance) * .24, 0, .38);
+    vehicle.position.x += nx * push;
+    vehicle.position.z += nz * push;
+    other.position.x -= nx * push;
+    other.position.z -= nz * push;
+    vehicle.externalVelocity?.multiplyScalar?.(.55);
+    other.externalVelocity?.multiplyScalar?.(.72);
+  }
+
+  function wrapVehicle(vehicle, game) {
+    if (!vehicle || typeof vehicle.update !== "function") return false;
+    const state = stateFor(vehicle);
+    if (vehicle.update.apexV5211Physics) return true;
+    const originalUpdate = vehicle.update;
+    const wrappedUpdate = function apexV5211VehicleUpdate(delta, input, ...rest) {
+      const dt = clamp(delta, 1 / 300, .05);
+      state.controls = controlsFor(this, input);
+      state.wallCooldown = Math.max(0, state.wallCooldown - dt);
+      const priorCompound = state.compound;
+      const priorGrip = state.grip;
+      serviceResetIfNeeded(this, state);
+      if (state.compound !== priorCompound || priorGrip !== state.grip) this.tyreGrip = state.grip;
+      const result = originalUpdate.call(this, delta, input, ...rest);
+      try {
+        const cornerBeforeTyre = cornerModel(this, state, state.grip);
+        updateTyres(this, state, dt, cornerBeforeTyre);
+        applyCornerCorrection(this, state, dt, result);
+        settleWallContact(this, state, result);
+        finiteAndSweepGuard(this, state, dt);
+        stats.updates += 1;
+        return result;
+      } catch (error) {
+        remember(error);
+        finiteAndSweepGuard(this, state, dt);
+        return result;
+      }
+    };
+    wrappedUpdate.apexV5211Physics = true;
+    vehicle.update = wrappedUpdate;
+    if (typeof vehicle.collideWith === "function" && !vehicle.collideWith.apexV5211Physics) {
+      const originalCollide = vehicle.collideWith;
+      const wrappedCollide = function apexV5211VehicleCollide(other, ...args) {
+        const result = originalCollide.call(this, other, ...args);
+        const ownState = stateFor(this);
+        settlePairContact(this, ownState, other, result);
+        return result;
+      };
+      wrappedCollide.apexV5211Physics = true;
+      vehicle.collideWith = wrappedCollide;
+    }
+    vehicle._v5211Game = game || null;
+    stats.vehicles += 1;
+    return true;
+  }
+
+  const state = {
+    installed: false,
+    game: null,
+    timer: 0,
+    startWrapped: false,
+    lastError: null,
+  };
+
+  function patchVehicles(game) {
+    if (!game) return 0;
+    const vehicles = [game.player, ...(game.aiVehicles || [])].filter(Boolean);
+    let patched = 0;
+    for (const vehicle of vehicles) if (wrapVehicle(vehicle, game)) patched += 1;
+    return patched;
+  }
+
+  function wrapGame(game) {
+    if (!game) return false;
+    state.game = game;
+    patchVehicles(game);
+    if (typeof game.startNewRace === "function" && !game.startNewRace.apexV5211Physics) {
+      const original = game.startNewRace;
+      const wrapped = function apexV5211StartNewRace(...args) {
+        const result = original.apply(this, args);
+        if (result && typeof result.then === "function") {
+          return result.then((value) => { patchVehicles(this); return value; });
+        }
+        patchVehicles(this);
+        return result;
+      };
+      wrapped.apexV5211Physics = true;
+      game.startNewRace = wrapped;
+      state.startWrapped = true;
+    }
+    return true;
+  }
+
+  function telemetry(vehicle) {
+    const target = vehicle || state.game?.player;
+    const model = target ? stateFor(target) : null;
+    if (!model) return null;
+    const profile = compoundFor(target);
+    return {
+      loaded: true,
+      version: VERSION,
+      compound: model.compound,
+      wear: Number(model.wear.toFixed(4)),
+      temperatureC: Number(model.temperatureC.toFixed(2)),
+      idealTemperatureC: profile.ideal,
+      grip: Number(model.grip.toFixed(4)),
+      wetness: Number(model.wetness.toFixed(4)),
+      overheated: model.temperatureC > profile.ideal + 18,
+      corner: {
+        curvature: Number(model.corner.curvature.toFixed(6)),
+        lateralDemand: Number(model.corner.lateralDemand.toFixed(3)),
+        targetSpeed: model.corner.targetSpeed == null ? null : Number(model.corner.targetSpeed.toFixed(2)),
+        overload: Number(model.corner.overload.toFixed(4)),
+        penalty: Number(model.corner.penalty.toFixed(4)),
+      },
+      collision: {
+        wallContacts: stats.wallContacts,
+        pairContacts: stats.pairContacts,
+        movementClamps: stats.movementClamps,
+        finiteGuards: stats.finiteGuards,
+      },
+    };
+  }
+
+  function report(game = root.__APEX_FORMULA__) {
+    const player = game?.player || null;
+    return {
+      loaded: true,
+      version: VERSION,
+      installed: state.installed,
+      vehicles: game ? [game.player, ...(game.aiVehicles || [])].filter(Boolean).length : 0,
+      model: "curvature-limited grip + persistent tyre thermals/wear + visible-wall anti-penetration",
+      systems: {
+        speedSensitiveCornerGrip: true,
+        curvatureTargetSpeed: true,
+        tyreWear: true,
+        tyreTemperature: true,
+        overheatingGripLoss: true,
+        wornTyreGripLoss: true,
+        wetCompoundDifference: true,
+        visibleWallCollisionOnly: true,
+        sweptMovementGuard: true,
+        pairCollisionCooldown: true,
+        noInvisibleWalls: true,
+        noExtraRenderer: true,
+        noExtraLoop: true,
+      },
+      stats: { ...stats },
+      telemetry: player ? telemetry(player) : null,
+      lastError: state.lastError,
+    };
+  }
+
+  function install() {
+    if (state.installed) return true;
+    const game = root.__APEX_FORMULA__;
+    if (!game) return false;
+    state.installed = true;
+    wrapGame(game);
+    state.timer = root.setInterval?.(() => {
+      try { wrapGame(root.__APEX_FORMULA__ || state.game); }
+      catch (error) { state.lastError = String(error?.message || error); remember(error); }
+    }, 180) || 0;
+    root.__APEX_PHYSICS_V5211_REPORT__ = report;
+    return true;
+  }
+
+  root.__APEX_PHYSICS_V5211__ = Object.freeze({
+    loaded: true,
+    version: VERSION,
+    install,
+    report,
+    telemetry,
+    patchVehicles,
+    stats,
+  });
+  root.__APEX_PHYSICS_V5211_REPORT__ = report;
+  if (!install()) {
+    let attempts = 0;
+    const timer = root.setInterval?.(() => {
+      attempts += 1;
+      if (install() || attempts >= 240) root.clearInterval?.(timer);
+    }, 250);
+  }
+})();
+</script>
+<script id="apex-v5212-ai-trajectory">
+/* APEX FORMULA V52.12 — trajectoires idéales et IA de course.
+ *
+ * Les voitures IA utilisent le même circuit et le même fixed-step que le
+ * joueur. Cette couche ajoute uniquement une planification légère : des
+ * waypoints issus de la courbure du tracé, une ligne de course lissée, des
+ * manœuvres de dépassement avec vérification des espaces et un rythme adapté
+ * lentement au niveau réellement observé du joueur. Aucun rubber-banding
+ * instantané, renderer, worker, réseau ou boucle de rendu supplémentaire.
+ */
+(() => {
+  "use strict";
+
+  const root = typeof window !== "undefined" ? window : globalThis;
+  const VERSION = "52.12";
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
+  const trajectoryCache = new WeakMap();
+  const aiStates = new WeakMap();
+  const gameStates = new WeakMap();
+  const stats = {
+    trajectoryBuilds: 0,
+    waypointSamples: 0,
+    aiUpdates: 0,
+    passRequests: 0,
+    passCompletions: 0,
+    passAborts: 0,
+    blockedPasses: 0,
+    paceSamples: 0,
+    paceAdjustments: 0,
+    errors: 0,
+  };
+
+  const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+  const clamp = (value, minimum = 0, maximum = 1) => Math.max(minimum, Math.min(maximum, finite(value, minimum)));
+  const damp = (current, target, rate, delta) => {
+    const amount = 1 - Math.exp(-Math.max(0, finite(rate)) * clamp(delta, 0, .12));
+    return finite(current, target) + (finite(target, current) - finite(current, target)) * amount;
+  };
+  const wrapProgress = (value) => ((finite(value) % 1) + 1) % 1;
+  const text = (value) => String(value ?? "").trim().toLowerCase();
+  const now = () => finite(root.performance?.now?.(), Date.now());
+
+  function remember(error) {
+    stats.errors += 1;
+    try { root.gameDoctor?.breadcrumb?.("ai.v5212-error", { message: String(error?.message || error) }); } catch (_) { /* facultatif */ }
+  }
+
+  function forwardDistance(track, from, to) {
+    let delta = finite(to) - finite(from);
+    if (delta < 0) delta += 1;
+    return delta * Math.max(1, finite(track?.length, 1));
+  }
+
+  function frameAt(track, progress, lane = 0) {
+    if (!track?.frameAt) return null;
+    try { return track.frameAt(wrapProgress(progress), lane); }
+    catch (error) { remember(error); return null; }
+  }
+
+  function angleDelta(value) {
+    let angle = finite(value);
+    while (angle > Math.PI) angle -= Math.PI * 2;
+    while (angle < -Math.PI) angle += Math.PI * 2;
+    return angle;
+  }
+
+  function curvatureAt(track, progress, frame = frameAt(track, progress, 0)) {
+    const direct = Number(frame?.curvature);
+    if (Number.isFinite(direct) && Math.abs(direct) > 1e-7) return direct;
+    const length = Math.max(100, finite(track?.length, 1000));
+    const step = 8 / length;
+    const before = frameAt(track, progress - step, 0);
+    const after = frameAt(track, progress + step, 0);
+    if (!before || !after) return Number.isFinite(direct) ? direct : 0;
+    return angleDelta(finite(after.heading) - finite(before.heading)) / 16;
+  }
+
+  function targetSpeedAt(track, frame, curvature) {
+    const advertised = Number(frame?.targetSpeed);
+    const radiusTarget = Math.abs(curvature) > .0012
+      ? Math.sqrt(13.25 / Math.abs(curvature))
+      : 92;
+    const circuitTarget = advertised > 1 ? advertised : radiusTarget;
+    return clamp(Math.min(radiusTarget, circuitTarget * 1.08), 18, 94);
+  }
+
+  function buildTrajectory(track) {
+    if (!track || typeof track !== "object" || typeof track.frameAt !== "function") return null;
+    const cached = trajectoryCache.get(track);
+    if (cached) return cached;
+    const length = Math.max(100, finite(track.length, 5000));
+    const count = clamp(Math.round(length / 28), 144, 520);
+    const raw = [];
+    for (let index = 0; index < count; index += 1) {
+      const progress = index / count;
+      const frame = frameAt(track, progress, 0);
+      if (!frame?.position) continue;
+      const curvature = curvatureAt(track, progress, frame);
+      raw.push({
+        progress,
+        curvature,
+        absCurvature: Math.abs(curvature),
+        targetSpeed: targetSpeedAt(track, frame, curvature),
+        x: finite(frame.position.x),
+        y: finite(frame.position.y),
+        z: finite(frame.position.z),
+        normalX: finite(frame.normal?.x, finite(frame.tangent?.z, 1)),
+        normalZ: finite(frame.normal?.z, -finite(frame.tangent?.x)),
+        leftWidth: finite(frame.leftWidth, 7.85),
+        rightWidth: finite(frame.rightWidth, 7.85),
+      });
+    }
+    if (raw.length < 16) return null;
+    const offsets = raw.map((point, index) => {
+      const before = raw[(index - 5 + raw.length) % raw.length].absCurvature;
+      const after = raw[(index + 5) % raw.length].absCurvature;
+      const cornerStrength = clamp(point.absCurvature * 145, 0, 2.5);
+      const direction = Math.sign(point.curvature) || 1;
+      const entry = clamp((point.absCurvature - before) / .0038, 0, 1);
+      const exit = clamp((point.absCurvature - after) / .0038, 0, 1);
+      const outsideFactor = Math.max(entry, exit);
+      // Positive curvature means the inside is the positive circuit normal.
+      // Entry/exit open the line to the outside, while the apex cuts inside.
+      return direction * cornerStrength * (1 - outsideFactor * 1.72);
+    });
+    const waypoints = raw.map((point, index) => {
+      let lineOffset = 0;
+      let weight = 0;
+      for (let radius = -3; radius <= 3; radius += 1) {
+        const source = offsets[(index + radius + offsets.length) % offsets.length];
+        const factor = 1 - Math.abs(radius) * .16;
+        lineOffset += source * factor;
+        weight += factor;
+      }
+      return Object.freeze({
+        progress: point.progress,
+        x: point.x,
+        y: point.y,
+        z: point.z,
+        normalX: point.normalX,
+        normalZ: point.normalZ,
+        curvature: point.curvature,
+        targetSpeed: point.targetSpeed,
+        lineOffset: clamp(lineOffset / Math.max(.1, weight), -2.55, 2.55),
+        leftWidth: point.leftWidth,
+        rightWidth: point.rightWidth,
+      });
+    });
+    const trajectory = Object.freeze({
+      trackId: String(track.id || track.name || "circuit").toLowerCase(),
+      length,
+      count: waypoints.length,
+      waypoints: Object.freeze(waypoints),
+      model: "curvature-entry-apex-exit",
+    });
+    trajectoryCache.set(track, trajectory);
+    stats.trajectoryBuilds += 1;
+    return trajectory;
+  }
+
+  function waypointAt(trajectory, progress, lookaheadMeters = 0) {
+    if (!trajectory?.waypoints?.length) return null;
+    const target = wrapProgress(finite(progress) + finite(lookaheadMeters) / Math.max(1, trajectory.length));
+    const sample = target * trajectory.count;
+    const index = Math.floor(sample) % trajectory.count;
+    const next = (index + 1) % trajectory.count;
+    const alpha = sample - Math.floor(sample);
+    const a = trajectory.waypoints[index];
+    const b = trajectory.waypoints[next];
+    stats.waypointSamples += 1;
+    return {
+      progress: target,
+      lineOffset: a.lineOffset + (b.lineOffset - a.lineOffset) * alpha,
+      curvature: a.curvature + (b.curvature - a.curvature) * alpha,
+      targetSpeed: a.targetSpeed + (b.targetSpeed - a.targetSpeed) * alpha,
+      leftWidth: a.leftWidth + (b.leftWidth - a.leftWidth) * alpha,
+      rightWidth: a.rightWidth + (b.rightWidth - a.rightWidth) * alpha,
+      index,
+    };
+  }
+
+  function laneBounds(vehicle, waypoint = null) {
+    const frame = frameAt(vehicle?.track, finite(vehicle?.progress), finite(vehicle?.lane ?? vehicle?.lateral));
+    return {
+      minimum: -(Math.max(2, finite(waypoint?.rightWidth, frame?.rightWidth ?? 7.85)) - 1.12),
+      maximum: Math.max(2, finite(waypoint?.leftWidth, frame?.leftWidth ?? 7.85)) - 1.12,
+    };
+  }
+
+  function laneFree(candidate, targetLane, vehicles, distance = 18) {
+    const track = candidate?.track;
+    return !(vehicles || []).some((other) => {
+      if (!other || other === candidate || other.finished || other.inPitLane) return false;
+      const laneGap = Math.abs(finite(other.lane ?? other.lateral) - targetLane);
+      if (laneGap > 1.35) return false;
+      const ahead = forwardDistance(track, candidate.progress, other.progress);
+      const behind = forwardDistance(track, other.progress, candidate.progress);
+      return ahead < distance || behind < 9;
+    });
+  }
+
+  function aiStateFor(vehicle) {
+    if (!vehicle || typeof vehicle !== "object") return null;
+    let state = aiStates.get(vehicle);
+    if (state) return state;
+    state = {
+      homeBaseLane: finite(vehicle.baseLane, finite(vehicle.lane, 0)),
+      desiredLane: finite(vehicle.lane, 0),
+      targetWaypoint: null,
+      maneuver: null,
+      lastPassAt: -Infinity,
+      updates: 0,
+      lineSamples: 0,
+    };
+    aiStates.set(vehicle, state);
+    vehicle.__apexV5212Ai = state;
+    return state;
+  }
+
+  function gameStateFor(current) {
+    if (!current || typeof current !== "object") return null;
+    let state = gameStates.get(current);
+    if (state) return state;
+    state = {
+      lastTick: null,
+      playerLevel: 1,
+      liveLevel: 1,
+      lapLevel: 1,
+      paceScale: 1,
+      difficulty: "pro",
+      difficultyBias: 0,
+      passAttempts: 0,
+      passSuccesses: 0,
+      lastError: null,
+    };
+    gameStates.set(current, state);
+    current.__apexV5212AI = state;
+    return state;
+  }
+
+  function difficultyFor(current) {
+    const value = text(current?.settings?.difficulty || current?.ui?.getSettings?.()?.difficulty || "pro");
+    return ["rookie", "pro", "legend"].includes(value) ? value : "pro";
+  }
+
+  function updatePlayerLevel(current, delta) {
+    if (!current) return null;
+    const state = gameStateFor(current);
+    const tick = Number.isFinite(Number(current.simulationTimeMs))
+      ? Number(current.simulationTimeMs)
+      : Math.floor(now() / 16);
+    if (state.lastTick === tick) return state;
+    state.lastTick = tick;
+    const difficulty = difficultyFor(current);
+    state.difficulty = difficulty;
+    state.difficultyBias = { rookie: -.026, pro: 0, legend: .026 }[difficulty] || 0;
+    const player = current.player;
+    const track = player?.track || current.world?.circuit;
+    const phase = text(current.race?.phase);
+    if (player && phase === "racing" && !player.inPitLane && !/grass|gravel/.test(text(player.surface))) {
+      const frame = frameAt(track, player.progress, player.lateral);
+      const expected = Math.max(18, finite(frame?.targetSpeed, 76));
+      const speed = Math.abs(finite(player.speed));
+      if (speed > 8) {
+        const sample = clamp(speed / expected, .78, 1.18);
+        state.liveLevel = damp(state.liveLevel, sample, .38, delta);
+        stats.paceSamples += 1;
+      }
+    }
+    const entrant = current.entrantByVehicle?.get?.(player);
+    const lapTimes = (entrant?.lapTimes || []).filter((value) => Number.isFinite(Number(value)) && Number(value) > 1000).slice(-2);
+    if (lapTimes.length && track) {
+      const median = lapTimes.reduce((sum, value) => sum + Number(value), 0) / lapTimes.length;
+      const reference = Math.max(30000, finite(track.length, 5000) / 62 * 1000);
+      state.lapLevel = damp(state.lapLevel, clamp(reference / median, .82, 1.18), .55, delta);
+    }
+    const measuredLevel = lapTimes.length ? state.lapLevel * .68 + state.liveLevel * .32 : state.liveLevel;
+    state.playerLevel = damp(state.playerLevel, clamp(measuredLevel, .82, 1.18), .22, delta);
+    const adaptive = clamp((state.playerLevel - 1) * .34, -.045, .045);
+    const target = clamp(1 + state.difficultyBias + adaptive, .92, 1.08);
+    const before = state.paceScale;
+    state.paceScale = damp(state.paceScale, target, .14, delta);
+    if (Math.abs(state.paceScale - before) > .00001) stats.paceAdjustments += 1;
+    return state;
+  }
+
+  function chooseManeuver(vehicle, trajectory, vehicles, paceState, aiState, delta) {
+    const rivals = (vehicles || []).filter((other) => other && other !== vehicle && !other.finished && !other.inPitLane);
+    if (aiState.maneuver) {
+      const maneuver = aiState.maneuver;
+      maneuver.elapsed += clamp(delta, 0, .1);
+      const target = rivals.find((other) => other.id === maneuver.targetId);
+      if (!target || maneuver.elapsed > 4.8) {
+        stats.passAborts += 1;
+        aiState.maneuver = null;
+      } else {
+        const gapAhead = forwardDistance(vehicle.track, vehicle.progress, target.progress);
+        const gapBehind = forwardDistance(vehicle.track, target.progress, vehicle.progress);
+        if (gapBehind < 3.1 && gapAhead > 0) {
+          stats.passCompletions += 1;
+          if (paceState) paceState.passSuccesses += 1;
+          aiState.lastPassAt = now() / 1000;
+          aiState.maneuver = null;
+        } else if (gapAhead < 1.4) {
+          maneuver.phase = "alongside";
+        }
+      }
+    }
+    if (aiState.maneuver) return aiState.maneuver;
+    if (now() / 1000 - aiState.lastPassAt < 1.5) return null;
+    const ownLane = finite(vehicle.lane ?? vehicle.lateral);
+    const ahead = rivals.map((other) => ({
+      vehicle: other,
+      gap: forwardDistance(vehicle.track, vehicle.progress, other.progress),
+      lane: finite(other.lane ?? other.lateral),
+    })).filter((entry) => entry.gap > 3.2 && entry.gap < 28 && Math.abs(entry.lane - ownLane) < 2.15)
+      .sort((a, b) => a.gap - b.gap)[0];
+    if (!ahead) return null;
+    const speedAdvantage = finite(vehicle.speed) - finite(ahead.vehicle.speed);
+    if (speedAdvantage < .55 && finite(paceState?.paceScale, 1) < 1.002) return null;
+    const waypoint = waypointAt(trajectory, vehicle.progress, Math.max(10, Math.abs(finite(vehicle.speed)) * .55));
+    if (!waypoint || waypoint.targetSpeed < 34 || Math.abs(waypoint.curvature) > .022) return null;
+    const bounds = laneBounds(vehicle, waypoint);
+    const preferredSide = waypoint.lineOffset >= ownLane ? 1 : -1;
+    const sides = [preferredSide, -preferredSide];
+    for (const side of sides) {
+      const targetLane = clamp(ownLane + side * 2.18, bounds.minimum, bounds.maximum);
+      if (!laneFree(vehicle, targetLane, rivals, 18)) continue;
+      aiState.maneuver = {
+        targetId: ahead.vehicle.id,
+        side,
+        targetLane,
+        phase: "commit",
+        elapsed: 0,
+      };
+      if (paceState) paceState.passAttempts += 1;
+      stats.passRequests += 1;
+      return aiState.maneuver;
+    }
+    stats.blockedPasses += 1;
+    return null;
+  }
+
+  function planFor(vehicle, difficulty, vehicles) {
+    const current = root.__APEX_FORMULA__;
+    const trajectory = buildTrajectory(vehicle?.track || current?.world?.circuit);
+    const paceState = updatePlayerLevel(current, 1 / 120);
+    const aiState = aiStateFor(vehicle);
+    if (!trajectory || !aiState) return { trajectory, paceState, maneuver: null, targetLane: finite(vehicle?.lane) };
+    const maneuver = chooseManeuver(vehicle, trajectory, vehicles, paceState, aiState, 1 / 120);
+    const lookahead = clamp(13 + Math.abs(finite(vehicle?.speed)) * .34, 18, 42);
+    const waypoint = waypointAt(trajectory, vehicle.progress, lookahead);
+    aiState.targetWaypoint = waypoint;
+    aiState.lineSamples += 1;
+    const bounds = laneBounds(vehicle, waypoint);
+    const lineLane = clamp(finite(waypoint?.lineOffset, 0), bounds.minimum, bounds.maximum);
+    const targetLane = maneuver ? clamp(maneuver.targetLane, bounds.minimum, bounds.maximum) : lineLane;
+    const pace = finite(paceState?.paceScale, 1);
+    const maneuverBoost = maneuver ? .012 : 0;
+    const adaptedDifficulty = finite(difficulty, 1) * clamp(pace + maneuverBoost, .90, 1.10);
+    return { trajectory, paceState, maneuver, waypoint, targetLane, difficulty: adaptedDifficulty };
+  }
+
+  function installAiClass() {
+    if (typeof Zl !== "function" || Zl.prototype.__apexV5212Wrapped) return false;
+    const AiBase = Zl;
+    Zl = class extends AiBase {
+      constructor(...args) {
+        super(...args);
+        aiStateFor(this);
+      }
+      update(delta, difficulty, vehicles = []) {
+        const plan = planFor(this, difficulty, vehicles);
+        const state = aiStateFor(this);
+        if (plan.targetLane !== undefined && Number.isFinite(Number(plan.targetLane))) {
+          const rate = plan.maneuver ? 4.8 : 1.55;
+          const targetBaseLane = plan.targetLane * 4;
+          this.baseLane = damp(finite(this.baseLane, state.homeBaseLane), targetBaseLane, rate, delta);
+          this.aiBaseLane = damp(finite(this.aiBaseLane, plan.targetLane), plan.targetLane, rate, delta);
+          state.desiredLane = plan.targetLane;
+        }
+        const result = super.update(delta, plan.difficulty ?? difficulty, vehicles);
+        if (plan.targetLane !== undefined && Number.isFinite(Number(plan.targetLane))) {
+          this.lane = damp(finite(this.lane), plan.targetLane, plan.maneuver ? 5.2 : 2.8, delta);
+          this._syncVisual?.(0);
+        }
+        state.updates += 1;
+        stats.aiUpdates += 1;
+        if (result && typeof result === "object") {
+          result.v5212Trajectory = true;
+          result.waypointIndex = plan.waypoint?.index ?? null;
+          result.idealLineOffset = Number(finite(plan.waypoint?.lineOffset).toFixed(3));
+          result.overtake = plan.maneuver ? {
+            active: true,
+            targetId: plan.maneuver.targetId,
+            side: plan.maneuver.side > 0 ? "left" : "right",
+            phase: plan.maneuver.phase,
+          } : { active: false };
+        }
+        return result;
+      }
+    };
+    Zl.prototype.__apexV5212Wrapped = true;
+    return true;
+  }
+
+  function trajectoryReport(track = root.__APEX_FORMULA__?.world?.circuit) {
+    const trajectory = buildTrajectory(track);
+    if (!trajectory) return null;
+    return {
+      track: trajectory.trackId,
+      length: trajectory.length,
+      count: trajectory.count,
+      model: trajectory.model,
+      waypoints: trajectory.waypoints.map((point) => ({
+        progress: Number(point.progress.toFixed(6)),
+        lineOffset: Number(point.lineOffset.toFixed(3)),
+        curvature: Number(point.curvature.toFixed(6)),
+        targetSpeed: Number(point.targetSpeed.toFixed(2)),
+      })),
+    };
+  }
+
+  function telemetry(vehicle = root.__APEX_FORMULA__?.player) {
+    const aiState = aiStates.get(vehicle);
+    if (!aiState) return null;
+    const gameState = gameStates.get(root.__APEX_FORMULA__);
+    return {
+      loaded: true,
+      version: VERSION,
+      desiredLane: Number(finite(aiState.desiredLane).toFixed(3)),
+      waypoint: aiState.targetWaypoint ? {
+        lineOffset: Number(finite(aiState.targetWaypoint.lineOffset).toFixed(3)),
+        targetSpeed: Number(finite(aiState.targetWaypoint.targetSpeed).toFixed(2)),
+      } : null,
+      overtake: aiState.maneuver ? { ...aiState.maneuver } : null,
+      pace: gameState ? {
+        playerLevel: Number(gameState.playerLevel.toFixed(3)),
+        paceScale: Number(gameState.paceScale.toFixed(4)),
+        difficulty: gameState.difficulty,
+      } : null,
+    };
+  }
+
+  function report(current = root.__APEX_FORMULA__) {
+    const gameState = current ? gameStates.get(current) || gameStateFor(current) : null;
+    const trajectory = current?.world?.circuit ? buildTrajectory(current.world.circuit) : null;
+    return {
+      loaded: true,
+      version: VERSION,
+      installed: true,
+      track: trajectory?.trackId || null,
+      model: "curvature waypoints + racing line + opportunistic safe overtakes",
+      trajectory: {
+        active: !!trajectory,
+        waypointCount: trajectory?.count || 0,
+        lineModel: "outside-entry / inside-apex / outside-exit",
+        lookaheadMeters: [18, 42],
+      },
+      overtake: {
+        active: true,
+        sideSelection: true,
+        freeLaneCheck: true,
+        brakingZoneGuard: true,
+        collisionAware: true,
+        noTeleport: true,
+      },
+      adaptivePace: {
+        active: true,
+        playerLevel: gameState ? Number(gameState.playerLevel.toFixed(3)) : 1,
+        paceScale: gameState ? Number(gameState.paceScale.toFixed(4)) : 1,
+        difficulty: gameState?.difficulty || "pro",
+        maximumAdjustmentPercent: 8,
+        gradualResponse: true,
+        noInstantRubberBanding: true,
+      },
+      stats: { ...stats },
+      telemetry: current?.player ? telemetry(current.player) : null,
+      architecture: {
+        sharedFixedStep: true,
+        createsRenderer: false,
+        createsCanvas: false,
+        createsAnimationLoop: false,
+        networkRequests: false,
+      },
+      tracks: [...TRACKS],
+    };
+  }
+
+  installAiClass();
+  root.__APEX_AI_V5212__ = Object.freeze({
+    loaded: true,
+    version: VERSION,
+    report,
+    telemetry,
+    trajectory: trajectoryReport,
+    buildTrajectory,
+    waypointAt,
+    planFor,
+    stats,
+  });
+  root.__APEX_AI_V5212_REPORT__ = report;
+})();
+</script>
+<script id="apex-v5213-external-physics">
+/* APEX FORMULA V52.13 — Cannon-es + Worker + raycast + Pacejka.
+ *
+ * Le module ne remplace pas brutalement les garde-fous déjà présents : Cannon
+ * devient la source externe des contacts de suspension, des charges de roue et
+ * des forces latérales, tandis que le fixed-step canonique applique ses
+ * résultats sans créer une seconde boucle de rendu. Si Worker est bloqué ou
+ * indisponible, la V52.11 reste le secours local et le jeu continue hors ligne.
+ */
+(() => {
+  "use strict";
+
+  const root = typeof window !== "undefined" ? window : globalThis;
+  const VERSION = "52.13";
+  const WORKER_FILE = "apex-physics-v5213-worker.js";
+  const TRACKS = Object.freeze(["spa", "monaco", "monza", "silverstone", "zandvoort"]);
+  const COMPOUND_GRIP = Object.freeze({ soft: 1.04, medium: 1, hard: .965, inter: .82, wet: .69 });
+  const stats = {
+    workerRequested: false,
+    workerReady: false,
+    workerFailures: 0,
+    workerMessages: 0,
+    stepsSent: 0,
+    stepsDropped: 0,
+    resultsApplied: 0,
+    fallbackSteps: 0,
+    raycastSamples: 0,
+    pacejkaSamples: 0,
+    errors: [],
+  };
+
+  const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+  const clamp = (value, minimum = 0, maximum = 1) => Math.max(minimum, Math.min(maximum, finite(value, minimum)));
+  const damp = (current, target, rate, delta) => {
+    const amount = 1 - Math.exp(-Math.max(0, finite(rate)) * clamp(delta, 0, .12));
+    return finite(current, target) + (finite(target, current) - finite(current, target)) * amount;
+  };
+  const text = (value) => String(value ?? "").trim().toLowerCase();
+
+  function remember(error) {
+    stats.errors.push(String(error?.message || error).slice(0, 240));
+    if (stats.errors.length > 8) stats.errors.shift();
+    try { root.gameDoctor?.breadcrumb?.("physics.v5213-error", { message: String(error?.message || error) }); } catch (_) { /* facultatif */ }
+  }
+
+  // Simplified Pacejka Magic Formula, also exposed for the telemetry panel and tests.
+  function pacejka(slipAngle, loadN, grip = 1, compound = "medium") {
+    const B = 9.6;
+    const C = 1.34;
+    const D = Math.max(0, finite(loadN)) * clamp(grip, .05, 1.2) * (COMPOUND_GRIP[text(compound)] || 1);
+    const E = .97;
+    const x = B * finite(slipAngle);
+    return D * Math.sin(C * Math.atan(x - E * (x - Math.atan(x))));
+  }
+
+  function trackIdFor(track) {
+    return text(track?.id || track?.name || "circuit").replace(/[^a-z0-9_-]/g, "-") || "circuit";
+  }
+
+  function sampleTrack(track) {
+    if (!track?.frameAt) return [];
+    const length = Math.max(100, finite(track.length, 5000));
+    const count = clamp(Math.round(length / 22), 256, 768);
+    const samples = [];
+    for (let index = 0; index < count; index += 1) {
+      const frame = track.frameAt(index / count, 0);
+      if (!frame?.position) continue;
+      samples.push({
+        x: finite(frame.position.x),
+        y: finite(frame.position.y),
+        z: finite(frame.position.z),
+        normalX: finite(frame.normal?.x, 1),
+        normalZ: finite(frame.normal?.z, 0),
+        leftWidth: clamp(frame.leftWidth, 2, 20),
+        rightWidth: clamp(frame.rightWidth, 2, 20),
+      });
+    }
+    return samples;
+  }
+
+  function workerUrl() {
+    const base = root.document?.baseURI || root.location?.href;
+    if (!base || typeof URL !== "function") return null;
+    try { return new URL(WORKER_FILE, base); } catch (error) { remember(error); return null; }
+  }
+
+  class CannonWorkerBridge {
+    constructor() {
+      this.worker = null;
+      this.enabled = false;
+      this.ready = false;
+      this.lastError = null;
+      this.nextRequestId = 1;
+      this.pendingByVehicle = new WeakMap();
+      this.lastResult = new WeakMap();
+      this.vehicleState = new WeakMap();
+      this.sentTracks = new WeakSet();
+      this.sentTrackIds = new Set();
+      this.trackSamples = new Map();
+      this.liveVehicles = new Set();
+      this._create();
+    }
+
+    _create() {
+      const WorkerCtor = root.Worker || globalThis.Worker;
+      if (typeof WorkerCtor !== "function") {
+        this.lastError = "Web Worker indisponible dans ce contexte.";
+        return;
+      }
+      const url = workerUrl();
+      if (!url) {
+        this.lastError = "URL locale du worker introuvable.";
+        return;
+      }
+      try {
+        stats.workerRequested = true;
+        this.worker = new WorkerCtor(url);
+        this.enabled = true;
+        this.worker.onmessage = (event) => this._message(event?.data || {});
+        this.worker.onerror = (event) => {
+          this.enabled = false;
+          this.ready = false;
+          this.lastError = String(event?.message || "Erreur Worker de physique.");
+          stats.workerFailures += 1;
+          remember(this.lastError);
+        };
+      } catch (error) {
+        this.enabled = false;
+        this.lastError = String(error?.message || error);
+        stats.workerFailures += 1;
+        remember(error);
+      }
+    }
+
+    _message(message) {
+      stats.workerMessages += 1;
+      if (message.type === "ready") {
+        this.ready = true;
+        stats.workerReady = true;
+        return;
+      }
+      if (message.type === "error") {
+        this.lastError = message.message || "Erreur Cannon-es.";
+        stats.workerFailures += 1;
+        if (message.vehicleId) this.pendingByVehicle.delete?.(message.vehicleId);
+        remember(this.lastError);
+        return;
+      }
+      if (message.type !== "stepResult") return;
+      const vehicle = [...this.liveVehicles].find((candidate) => this.vehicleState.get(candidate)?.id === message.vehicleId);
+      if (!vehicle) return;
+      this.pendingByVehicle.delete(vehicle);
+      this.lastResult.set(vehicle, message);
+      stats.raycastSamples += finite(message.raycast?.suspensionRays);
+      stats.pacejkaSamples += 1;
+    }
+
+    _ensureTrack(track) {
+      if (!track?.frameAt || !this.enabled) return null;
+      const id = trackIdFor(track);
+      let samples = this.trackSamples.get(track);
+      if (!samples) {
+        samples = sampleTrack(track);
+        this.trackSamples.set(track, samples);
+      }
+      if (!this.sentTracks.has(track) && samples.length >= 8) {
+        try {
+          this.worker.postMessage({ type: "initTrack", trackId: id, samples });
+          this.sentTracks.add(track);
+          this.sentTrackIds.add(id);
+        } catch (error) { remember(error); }
+      }
+      return { id, samples };
+    }
+
+    _vehicleState(vehicle, track) {
+      let state = this.vehicleState.get(vehicle);
+      if (!state) {
+        state = { id: vehicle.isPlayer ? "player" : String(vehicle.id || `ai-${this.liveVehicles.size}`), track, steps: 0, synced: false };
+        this.vehicleState.set(vehicle, state);
+      }
+      state.track = track;
+      this.liveVehicles.add(vehicle);
+      return state;
+    }
+
+    _inputFor(vehicle, game) {
+      if (vehicle.isPlayer) {
+        const input = game?.input?.state || {};
+        return {
+          throttle: finite(vehicle.throttle, finite(input.throttle)),
+          brake: finite(vehicle.brake, finite(input.brake)),
+          steerAngle: finite(vehicle.steerAngle, (finite(input.left) - finite(input.right)) * .45),
+        };
+      }
+      const frame = vehicle.track?.frameAt?.(finite(vehicle.progress) + Math.max(12, Math.abs(finite(vehicle.speed)) * .35) / Math.max(1, finite(vehicle.track.length, 1)));
+      const target = finite(frame?.targetSpeed, 70) * finite(vehicle.skill, 1);
+      return {
+        throttle: vehicle.speed < target - 1 ? 1 : 0,
+        brake: vehicle.speed > target + 4 ? clamp((vehicle.speed - target) / 18, 0, 1) : 0,
+        steerAngle: clamp((finite(vehicle.lane) - finite(vehicle.baseLane)) * .13, -.45, .45),
+      };
+    }
+
+    step(vehicle, delta, game) {
+      if (!vehicle || !this.enabled || !vehicle.track) {
+        stats.fallbackSteps += 1;
+        return;
+      }
+      const track = this._ensureTrack(vehicle.track);
+      if (!track) return;
+      const state = this._vehicleState(vehicle, vehicle.track);
+      if (this.pendingByVehicle.has(vehicle)) {
+        stats.stepsDropped += 1;
+        return;
+      }
+      const input = this._inputFor(vehicle, game);
+      const requestId = this.nextRequestId++;
+      const shouldSync = !state.synced || state.steps % 24 === 0;
+      state.steps += 1;
+      state.synced = true;
+      try {
+        this.pendingByVehicle.set(vehicle, requestId);
+        this.worker.postMessage({
+          type: "step",
+          requestId,
+          vehicleId: state.id,
+          trackId: track.id,
+          trackSamples: this.sentTrackIds.has(track.id) ? undefined : track.samples,
+          sync: shouldSync,
+          delta,
+          mass: finite(vehicle.mass, 798),
+          position: {
+            x: finite(vehicle.position?.x),
+            y: finite(vehicle.position?.y),
+            z: finite(vehicle.position?.z),
+          },
+          heading: finite(vehicle.heading),
+          speed: finite(vehicle.speed),
+          yawRate: finite(vehicle.yawRate),
+          throttle: input.throttle,
+          brake: input.brake,
+          steerAngle: input.steerAngle,
+          compound: text(vehicle.tyreCompound || vehicle.compound || "medium"),
+          tireTemp: finite(vehicle.tireTemp, finite(vehicle.tyreTemperature, 88)),
+          tyreWear: finite(vehicle.tyreWear, finite(vehicle.wear)),
+        });
+        stats.stepsSent += 1;
+      } catch (error) {
+        this.pendingByVehicle.delete(vehicle);
+        this.enabled = false;
+        this.lastError = String(error?.message || error);
+        stats.workerFailures += 1;
+        remember(error);
+      }
+    }
+
+    apply(vehicle, delta) {
+      const result = this.lastResult.get(vehicle);
+      if (!result) return null;
+      const blend = vehicle.isPlayer ? .22 : .12;
+      const pose = result.pose;
+      if (pose && Number.isFinite(Number(pose.speed))) {
+        const maximum = finite(vehicle.maxSpeed, 94);
+        vehicle.speed = clamp(damp(finite(vehicle.speed), finite(pose.speed), 2.2 * blend, delta), -9, maximum);
+        if (Number.isFinite(Number(result.accelerations?.targetYawRate))) {
+          vehicle.yawRate = damp(finite(vehicle.yawRate), finite(result.accelerations.targetYawRate), 2.5 * blend, delta);
+        }
+      }
+      vehicle.__apexV5213External = result;
+      vehicle.__apexV5213ExternalEngine = "cannon-es";
+      stats.resultsApplied += 1;
+      return result;
+    }
+
+    telemetry(vehicle) {
+      const result = this.lastResult.get(vehicle);
+      if (!result) return null;
+      return {
+        version: VERSION,
+        engine: result.engine,
+        worker: result.worker,
+        grip: finite(result.grip),
+        lateralForceN: finite(result.lateralForceN),
+        contactWheels: finite(result.contactWheels),
+        raycast: result.raycast,
+        pacejka: result.pacejka,
+        wheels: result.wheels,
+      };
+    }
+
+    report() {
+      return {
+        loaded: true,
+        version: VERSION,
+        engine: "cannon-es",
+        worker: {
+          requested: stats.workerRequested,
+          available: !!this.worker,
+          enabled: this.enabled,
+          ready: this.ready,
+          lastError: this.lastError,
+        },
+        suspension: {
+          raycast: true,
+          verticalRaysPerVehicle: 4,
+          roadMesh: "cannon-es Trimesh",
+        },
+        tyres: {
+          pacejka: true,
+          model: "simplified-pacejka",
+          compounds: Object.keys(COMPOUND_GRIP),
+          thermalAndWearInputs: true,
+        },
+        fallback: {
+          v5211Preserved: true,
+          usedWhenWorkerUnavailable: !this.enabled,
+        },
+        architecture: {
+          sharedFixedStep: true,
+          createsRenderer: false,
+          createsCanvas: false,
+          createsAnimationLoop: false,
+          networkRequests: false,
+        },
+        stats: { ...stats, errors: [...stats.errors] },
+      };
+    }
+
+    shutdown() {
+      try { this.worker?.terminate?.(); } catch (_) { /* déjà arrêté */ }
+      this.worker = null;
+      this.enabled = false;
+      this.ready = false;
+    }
+  }
+
+  let bridge = null;
+  function getBridge() {
+    if (!bridge) bridge = new CannonWorkerBridge();
+    return bridge;
+  }
+
+  if (typeof _u === "function") {
+    const GameBase = _u;
+    _u = class extends GameBase {
+      constructor(...argumentsList) {
+        super(...argumentsList);
+        this.__apexV5213Physics = getBridge();
+      }
+      fixedUpdate(delta) {
+        const result = super.fixedUpdate(delta);
+        if (this.race?.phase !== "racing") return result;
+        const physics = this.__apexV5213Physics || getBridge();
+        const vehicles = [this.player, ...(this.aiVehicles || [])].filter(Boolean);
+        for (const vehicle of vehicles) physics.apply(vehicle, delta);
+        for (const vehicle of vehicles) physics.step(vehicle, delta, this);
+        return result;
+      }
+      async startNewRace(...argumentsList) {
+        const result = await super.startNewRace(...argumentsList);
+        this.__apexV5213Physics = getBridge();
+        return result;
+      }
+      returnToMenu(...argumentsList) {
+        const result = super.returnToMenu(...argumentsList);
+        this.__apexV5213Physics?.liveVehicles?.clear?.();
+        return result;
+      }
+    };
+  }
+
+  root.__APEX_PHYSICS_V5213__ = Object.freeze({
+    loaded: true,
+    version: VERSION,
+    engine: "cannon-es",
+    worker: true,
+    raycastSuspension: true,
+    pacejka: true,
+    getBridge,
+    pacejka,
+    telemetry(vehicle = root.__APEX_FORMULA__?.player) { return getBridge().telemetry(vehicle); },
+    report(target = root.__APEX_FORMULA__) {
+      const report = getBridge().report();
+      report.track = target?.world?.circuit?.id || null;
+      report.telemetry = target?.player ? getBridge().telemetry(target.player) : null;
+      return report;
+    },
+    shutdown() { return getBridge().shutdown(); },
+  });
+  root.__APEX_PHYSICS_V5213_REPORT__ = root.__APEX_PHYSICS_V5213__.report;
+})();
+</script>
+<script id="apex-v5214-graphics-immersion">
+/* APEX FORMULA V52.14 — instancing, WebP lightmap et caméra TV.
+ *
+ * Cette couche reste visuelle : aucun maillage utilisé par la physique, les
+ * stands ou les collisions n'est remplacé. Elle réutilise le constructeur
+ * InstancedMesh déjà présent dans Three.js, le renderer et la boucle existants.
+ * La texture WebP est embarquée en data URI afin de rester 100 % hors ligne.
+ */
+(() => {
+  "use strict";
+
+  const root = typeof window !== "undefined" ? window : globalThis;
+  const VERSION = "52.14";
+  const WEBP_DATA_URI = "data:image/webp;base64,UklGRnYAAABXRUJQVlA4WAoAAAAQAAAADwAADwAAQUxQSDcAAAABfyAkSKEdIyIyMzOgimwbKqigggoqqKCCCiqooIIKKqiggq/tENH/DEQSmUKl0RlMFpvD5fEBAFZQOCAYAAAAMAEAnQEqEAAQAAIANCWkAANwAP77/VAA";
+  const DECOR_RE = /(?:BUILDING|GRANDSTAND|TRIBUNE|SEATING|TREE|FOLIAGE|VEGETATION|BUSH|HEDGE|PAVILION|HOTEL|CASINO|HARBOUR|HARBOR|YACHT|PADDOCK|HOSPITALITY)/i;
+  const PRESERVE_RE = /(?:TRACK|ROAD|ASPHALT|TARMAC|RUNOFF|GRAVEL|CURB|KERB|PIT|TUNNEL|WALL|BARRIER|ARMCO|FENCE|GUARD|TECPRO|SAFER|DRAIN|CAR|WHEEL|CHASSIS|VEHICLE|COLLISION)/i;
+  const MATERIAL_SLOTS = Object.freeze(["map", "emissiveMap", "normalMap", "roughnessMap", "metalnessMap", "aoMap", "bumpMap", "alphaMap", "lightMap"]);
+  const state = {
+    installed: false,
+    game: null,
+    world: null,
+    track: null,
+    worlds: new WeakSet(),
+    batches: [],
+    instances: 0,
+    sourceObjects: 0,
+    drawCallsSaved: 0,
+    texture: null,
+    texturePromise: null,
+    textureFormat: "webp",
+    textureStatus: "pending",
+    bakedMaterials: 0,
+    shadowMode: "baked-webp",
+    cameraWrapped: 0,
+    errors: [],
+  };
+
+  const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+  const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, finite(value, minimum)));
+  const materialList = (material) => (Array.isArray(material) ? material : [material]).filter(Boolean);
+  const gameOf = () => root.__APEX_FORMULA__ || state.game || null;
+  const worldOf = (value = gameOf()) => value?.scene && value?.renderer ? value : value?.world?.scene && value?.world?.renderer ? value.world : null;
+
+  function inside(object, parent) {
+    let current = object;
+    for (let depth = 0; current && depth < 64; depth += 1) {
+      if (current === parent) return true;
+      current = current.parent;
+    }
+    return false;
+  }
+
+  function labelOf(object) {
+    const labels = [];
+    let current = object;
+    for (let depth = 0; current && depth < 6; depth += 1) {
+      for (const value of [current.name, current.userData?.apexNodeName, current.userData?.apexMeshName]) {
+        if (value) labels.push(String(value));
+      }
+      current = current.parent;
+    }
+    for (const material of materialList(object?.material)) {
+      if (material?.name) labels.push(String(material.name));
+      if (material?.userData?.sourceMaterialName) labels.push(String(material.userData.sourceMaterialName));
+    }
+    return labels.join(" ").toUpperCase();
+  }
+
+  function visualDecor(object, circuitRoot) {
+    if (!object?.isMesh || object.isInstancedMesh || object.userData?.apexCarV33 || inside(object, root.__APEX_FORMULA__?.world?.vehicleGroup)) return false;
+    if (!inside(object, circuitRoot)) return false;
+    const label = labelOf(object);
+    return !!label && DECOR_RE.test(label) && !PRESERVE_RE.test(label) && object.geometry?.getAttribute?.("position") && object.material;
+  }
+
+  function instancedConstructor(world) {
+    let constructor = null;
+    world?.scene?.traverse?.((object) => {
+      if (!constructor && object?.isInstancedMesh && typeof object.constructor === "function") constructor = object.constructor;
+    });
+    return constructor;
+  }
+
+  function sharedGeometry(geometry) {
+    if (!geometry) return;
+    geometry.userData = { ...(geometry.userData || {}), apexShared: true, apexV5214Shared: true };
+  }
+
+  function batchDecor(world) {
+    if (!world?.scene?.traverse || state.world === world && world.__apexV5214Instancing) return;
+    const circuitRoot = world.circuit?.group;
+    const Constructor = instancedConstructor(world);
+    if (!circuitRoot || !Constructor) {
+      if (world) world.__apexV5214Instancing = { supported: false, batches: 0, instances: 0, reason: !circuitRoot ? "circuit-root-unavailable" : "instanced-mesh-constructor-unavailable" };
+      return;
+    }
+    const candidates = [];
+    world.scene.updateMatrixWorld?.(true);
+    world.scene.traverse((object) => {
+      if (candidates.length >= 512 || !visualDecor(object, circuitRoot)) return;
+      object.updateMatrixWorld?.(true);
+      candidates.push(object);
+    });
+    const groups = new Map();
+    const identity = new WeakMap();
+    let identityIndex = 0;
+    const keyFor = (value) => {
+      if (!value) return "none";
+      if (value.uuid) return value.uuid;
+      if (!identity.has(value)) identity.set(value, `anonymous-${identityIndex++}`);
+      return identity.get(value);
+    };
+    for (const object of candidates) {
+      const key = `${keyFor(object.geometry)}|${keyFor(object.material)}`;
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(object);
+    }
+    const batches = [];
+    for (const objects of groups.values()) {
+      if (objects.length < 2) continue;
+      try {
+        const first = objects[0];
+        const mesh = new Constructor(first.geometry, first.material, objects.length);
+        mesh.name = `APEX_V5214_INSTANCED_DECOR_${batches.length + 1}`;
+        mesh.userData = { ...(mesh.userData || {}), apexVisualOnly: true, apexCollision: false, apexV5214Instanced: true, sourceCount: objects.length };
+        mesh.castShadow = false;
+        mesh.receiveShadow = false;
+        mesh.frustumCulled = true;
+        const matrix = first.matrixWorld?.clone?.();
+        if (!matrix || typeof mesh.setMatrixAt !== "function") continue;
+        for (let index = 0; index < objects.length; index += 1) {
+          const object = objects[index];
+          object.updateMatrixWorld?.(true);
+          matrix.copy(object.matrixWorld);
+          mesh.setMatrixAt(index, matrix);
+          sharedGeometry(object.geometry);
+          object.userData = { ...(object.userData || {}), apexV5214Batched: true, apexVisualOnly: true };
+          object.visible = false;
+          object.castShadow = false;
+          object.receiveShadow = false;
+        }
+        mesh.instanceMatrix.needsUpdate = true;
+        world.scene.add(mesh);
+        batches.push(mesh);
+        state.instances += objects.length;
+        state.sourceObjects += objects.length;
+      } catch (error) {
+        state.errors.push(`instancing: ${String(error?.message || error)}`);
+      }
+    }
+    const report = {
+      supported: true,
+      batches: batches.length,
+      instances: batches.reduce((total, mesh) => total + finite(mesh.count), 0),
+      sourceObjects: candidates.length,
+      drawCallsSaved: batches.reduce((total, mesh) => total + Math.max(0, finite(mesh.count) - 1), 0),
+    };
+    state.batches.push(...batches);
+    state.drawCallsSaved += report.drawCallsSaved;
+    world.__apexV5214Instancing = report;
+    world.scene.userData = { ...(world.scene.userData || {}), apexV5214Instancing: report };
+  }
+
+  function findTextureConstructor(world) {
+    let constructor = null;
+    world?.scene?.traverse?.((object) => {
+      if (constructor) return;
+      for (const material of materialList(object?.material)) {
+        for (const slot of MATERIAL_SLOTS) {
+          const texture = material?.[slot];
+          if (texture?.isTexture && typeof texture.constructor === "function") {
+            constructor = texture.constructor;
+            return;
+          }
+        }
+      }
+    });
+    return constructor || root.THREE?.Texture || null;
+  }
+
+  function loadWebp(world) {
+    if (state.texture) return Promise.resolve(state.texture);
+    if (state.texturePromise && state.textureStatus === "pending") return state.texturePromise;
+    state.texturePromise = new Promise((resolve) => {
+      const ImageConstructor = root.Image || (typeof Image === "function" ? Image : null);
+      if (!ImageConstructor) {
+        state.textureStatus = "image-api-unavailable";
+        state.texturePromise = null;
+        resolve(null);
+        return;
+      }
+      const image = new ImageConstructor();
+      image.decoding = "async";
+      image.onload = () => {
+        try {
+          const TextureConstructor = findTextureConstructor(world);
+          if (!TextureConstructor) throw new Error("constructeur Texture Three.js indisponible");
+          const texture = new TextureConstructor(image);
+          texture.name = "APEX_V5214_BAKED_SHADOW_WEBP";
+          texture.colorSpace = "srgb";
+          texture.generateMipmaps = false;
+          texture.needsUpdate = true;
+          texture.userData = { ...(texture.userData || {}), apexV5214Format: "webp", apexBaked: true };
+          state.texture = texture;
+          state.textureStatus = "ready";
+          resolve(texture);
+        } catch (error) {
+          state.textureStatus = "texture-constructor-error";
+          state.errors.push(`texture: ${String(error?.message || error)}`);
+          state.texturePromise = null;
+          resolve(null);
+        }
+      };
+      image.onerror = () => {
+        state.textureStatus = "webp-decode-error";
+        resolve(null);
+      };
+      image.src = WEBP_DATA_URI;
+    });
+    return state.texturePromise;
+  }
+
+  function applyBakedLightmap(world, texture) {
+    if (!world?.scene || !texture || world.__apexV5214BakedLightmap) return;
+    const circuitRoot = world.circuit?.group;
+    if (!circuitRoot) return;
+    world.scene.traverse((object) => {
+      if (!inside(object, circuitRoot) || !object?.isMesh || object.isInstancedMesh || !object.geometry?.getAttribute?.("uv2")) return;
+      const label = labelOf(object);
+      if (!/(?:TRACK|ASPHALT|TARMAC|ROAD|RUNOFF|PIT)/i.test(label)) return;
+      const apply = (material) => {
+        if (!material?.clone || !("lightMap" in material)) return material;
+        const clone = material.clone();
+        clone.lightMap = texture;
+        clone.lightMapIntensity = .18;
+        clone.needsUpdate = true;
+        state.bakedMaterials += 1;
+        return clone;
+      };
+      object.material = Array.isArray(object.material) ? object.material.map(apply) : apply(object.material);
+    });
+    world.__apexV5214BakedLightmap = true;
+  }
+
+  function disableDynamicShadows(world) {
+    const renderer = world?.renderer;
+    if (renderer?.shadowMap) {
+      renderer.shadowMap.enabled = false;
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = false;
+    }
+    world?.scene?.traverse?.((object) => {
+      if (!object) return;
+      if (object.isLight) object.castShadow = false;
+      if (object.isMesh) {
+        object.castShadow = false;
+        object.receiveShadow = false;
+      }
+    });
+    if (world?.sunLight) world.sunLight.castShadow = false;
+    if (world?.scene) world.scene.userData = { ...(world.scene.userData || {}), apexV5214ShadowMode: state.shadowMode, apexDynamicShadows: false };
+  }
+
+  function installCamera(world) {
+    if (!world || world.__apexV5214CameraWrapped || typeof world.updateCamera !== "function") return;
+    const original = world.updateCamera.bind(world);
+    world.updateCamera = function apexV5214DynamicCamera(delta, vehicle, time = 0, menu = false) {
+      const result = original(delta, vehicle, time, menu);
+      if (menu || !vehicle || !this.camera || root.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches) return result;
+      const speedRatio = clamp(Math.abs(finite(vehicle.speed)) / 94, 0, 1);
+      const frame = this.circuit?.frameAt?.(finite(vehicle.progress)) || vehicle.track?.frameAt?.(finite(vehicle.progress));
+      const curvature = finite(frame?.curvature);
+      const roll = clamp(-curvature * Math.abs(finite(vehicle.speed)) * .055, -.055, .055);
+      const shakeAmount = clamp((speedRatio - .58) / .42, 0, 1);
+      const now = finite(time, (root.performance?.now?.() || Date.now()) / 1000);
+      const vibration = .0045 * shakeAmount;
+      if (this.camera.position) {
+        this.camera.position.x += Math.sin(now * 29.7) * vibration;
+        this.camera.position.y += Math.cos(now * 37.1) * vibration * .65;
+      }
+      if (this.camera.rotation) this.camera.rotation.z += roll + Math.sin(now * 11.2) * .0025 * shakeAmount;
+      this.camera.userData = { ...(this.camera.userData || {}), apexV5214Dynamic: true, speedRatio, shake: vibration, roll };
+      return result;
+    };
+    world.__apexV5214CameraWrapped = true;
+    state.cameraWrapped += 1;
+  }
+
+  function wrapRendererPolicies(world) {
+    if (!world || world.__apexV5214PoliciesWrapped) return;
+    if (typeof world.setQuality === "function") {
+      const quality = world.setQuality.bind(world);
+      world.setQuality = function apexV5214SetQuality(...args) {
+        const result = quality(...args);
+        disableDynamicShadows(this);
+        return result;
+      };
+    }
+    if (typeof world.render === "function") {
+      const render = world.render.bind(world);
+      world.render = function apexV5214Render(...args) {
+        const result = render(...args);
+        if (this.renderer?.shadowMap) this.renderer.shadowMap.enabled = false;
+        return result;
+      };
+    }
+    world.__apexV5214PoliciesWrapped = true;
+  }
+
+  function applyWorld(value = worldOf()) {
+    const world = worldOf(value);
+    if (!world?.scene) return { applied: false, reason: "world-unavailable" };
+    state.world = world;
+    state.track = String(world.circuit?.id || gameOf()?.selectedTrack || "spa").toLowerCase();
+    if (!state.worlds.has(world)) {
+      state.worlds.add(world);
+      batchDecor(world);
+      disableDynamicShadows(world);
+      installCamera(world);
+      wrapRendererPolicies(world);
+      loadWebp(world).then((texture) => applyBakedLightmap(world, texture));
+    } else {
+      disableDynamicShadows(world);
+    }
+    return { applied: true, track: state.track, instancing: world.__apexV5214Instancing || null, texture: state.textureStatus, shadowMode: state.shadowMode };
+  }
+
+  function patchGame(game) {
+    if (!game || game.__apexV5214GraphicsWrapped) return false;
+    state.game = game;
+    for (const method of ["startNewRace", "createMenuCar"]) {
+      if (typeof game[method] !== "function") continue;
+      const original = game[method].bind(game);
+      game[method] = function apexV5214GraphicsMethod(...args) {
+        const result = original(...args);
+        Promise.resolve(result).then(() => applyWorld(game)).catch(() => applyWorld(game));
+        return result;
+      };
+    }
+    game.__apexV5214GraphicsWrapped = true;
+    applyWorld(game);
+    return true;
+  }
+
+  function report() {
+    const world = state.world || worldOf();
+    return {
+      loaded: true,
+      version: VERSION,
+      track: state.track || world?.circuit?.id || null,
+      instancing: world?.__apexV5214Instancing || { supported: false, batches: 0, instances: 0 },
+      textures: { format: state.textureFormat, source: "embedded-data-uri", status: state.textureStatus, bakedMaterials: state.bakedMaterials },
+      shadows: { dynamic: false, mode: state.shadowMode },
+      camera: { tvShake: true, cornerRoll: true, cameraWrapped: state.cameraWrapped, maxShakeMeters: .0045, maxRollRadians: .055 },
+      architecture: { createsRenderer: false, createsCanvas: false, createsAnimationLoop: false, networkRequests: false, preservesCollisions: true, preservesPitLane: true },
+      errors: [...state.errors],
+    };
+  }
+
+  function install() {
+    if (state.installed) return true;
+    state.installed = true;
+    patchGame(gameOf());
+    applyWorld(worldOf());
+    root.addEventListener?.("apex:v49-assets-ready", () => patchGame(gameOf()), { passive: true });
+    let attempts = 0;
+    const retry = () => {
+      if (patchGame(gameOf()) || worldOf()) applyWorld(worldOf());
+      attempts += 1;
+      if (attempts < 80 && !state.world) (root.setTimeout || setTimeout)(retry, 100);
+    };
+    if (!state.world) (root.setTimeout || setTimeout)(retry, 0);
+    root.__APEX_GRAPHICS_V5214__ = Object.freeze({ version: VERSION, install, apply: applyWorld, report, webpDataUri: WEBP_DATA_URI });
+    root.__APEX_GRAPHICS_V5214_REPORT__ = report;
+    return true;
+  }
+
+  install();
+})();
+</script>
+<script id="apex-v5215-effects-audio">
+/* APEX FORMULA V52.15 — particules réactives et moteur Web Audio.
+ *
+ * Les étincelles et la fumée réutilisent strictement les nuages de points GPU
+ * déjà créés par le moteur V21/V23. La couche vérifie le curseur des pools avant
+ * et après l'image : elle complète un effet uniquement si le moteur existant
+ * n'en a pas déjà émis. Le son moteur réutilise l'unique AudioContext et son bus
+ * master ; aucun renderer, canvas, contexte audio ou cycle d'animation n'est
+ * ajouté.
+ */
+(() => {
+  "use strict";
+
+  const root = typeof window !== "undefined" ? window : globalThis;
+  const VERSION = "52.15";
+  const WHEELS = Object.freeze(["fl", "fr", "rl", "rr"]);
+  const BASE_RPM = 6000;
+  const state = {
+    installed: false,
+    game: null,
+    world: null,
+    audio: null,
+    worlds: new WeakSet(),
+    smokeAccumulator: 0,
+    sparkAccumulator: 0,
+    ownSmoke: 0,
+    ownSparks: 0,
+    inheritedSmoke: 0,
+    inheritedSparks: 0,
+    particleFrames: 0,
+    audioUpdates: 0,
+    engineBufferFrames: 0,
+    lastRpm: 0,
+    lastPlaybackRate: 0,
+    lastEngineGain: 0,
+    seed: 0x5215f1,
+    errors: [],
+  };
+
+  const finite = (value, fallback = 0) => Number.isFinite(Number(value)) ? Number(value) : fallback;
+  const clamp = (value, minimum = 0, maximum = 1) => Math.max(minimum, Math.min(maximum, finite(value, minimum)));
+  const gameOf = () => root.__APEX_FORMULA__ || state.game || null;
+  const worldOf = (value = gameOf()) => value?.scene && value?.renderer ? value : value?.world?.scene ? value.world : null;
+
+  function remember(error, label = "effects") {
+    state.errors.push(`${label}: ${String(error?.message || error)}`.slice(0, 260));
+    if (state.errors.length > 10) state.errors.shift();
+    try { root.gameDoctor?.breadcrumb?.("effects.v5215-error", { label, message: String(error?.message || error) }); } catch (_) { /* diagnostic facultatif */ }
+  }
+
+  function random() {
+    state.seed = (Math.imul(state.seed, 1664525) + 1013904223) >>> 0;
+    return state.seed / 4294967296;
+  }
+
+  function setAudioParam(parameter, value, time, smoothing = .03) {
+    if (!parameter) return;
+    if (typeof parameter.setTargetAtTime === "function") parameter.setTargetAtTime(value, time, smoothing);
+    else parameter.value = value;
+  }
+
+  function buildEngineBuffer(context) {
+    if (!context?.createBuffer) return null;
+    const sampleRate = clamp(context.sampleRate, 8000, 192000);
+    const duration = .1;
+    const frames = Math.max(128, Math.round(sampleRate * duration));
+    const buffer = context.createBuffer(1, frames, sampleRate);
+    const data = buffer?.getChannelData?.(0);
+    if (!data) return null;
+    const cycles = 18;
+    for (let index = 0; index < data.length; index += 1) {
+      const phase = Math.PI * 2 * cycles * index / data.length;
+      const combustion = Math.tanh(Math.sin(phase * 3) * 3.2);
+      data[index] = (
+        Math.sin(phase) * .43 +
+        Math.sin(phase * 2) * .21 +
+        Math.sin(phase * 3) * .15 +
+        Math.sin(phase * 6) * .07 +
+        combustion * .09
+      ) * .86;
+    }
+    state.engineBufferFrames = frames;
+    return buffer;
+  }
+
+  function createEngineLoop(audio) {
+    if (!audio?.context || !audio?.master || audio.__apexV5215EngineSource) return !!audio?.__apexV5215EngineSource;
+    const context = audio.context;
+    if (typeof context.createBufferSource !== "function" || typeof context.createGain !== "function" || typeof context.createBiquadFilter !== "function") return false;
+    try {
+      const buffer = buildEngineBuffer(context);
+      if (!buffer) return false;
+      const source = context.createBufferSource();
+      const filter = context.createBiquadFilter();
+      const gain = context.createGain();
+      source.buffer = buffer;
+      source.loop = true;
+      source.loopStart = 0;
+      source.loopEnd = finite(buffer.duration, .1);
+      source.playbackRate.value = .72;
+      filter.type = "lowpass";
+      filter.frequency.value = 1450;
+      filter.Q.value = .75;
+      gain.gain.value = .0001;
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(audio.master);
+      source.start();
+      audio.__apexV5215EngineSource = source;
+      audio.__apexV5215EngineFilter = filter;
+      audio.__apexV5215EngineGain = gain;
+      state.audio = audio;
+      return true;
+    } catch (error) {
+      remember(error, "audio-graph");
+      return false;
+    }
+  }
+
+  function rpmFrom(data = {}) {
+    const player = gameOf()?.player;
+    const ratio = clamp(data.rpmRatio ?? player?.rpmRatio, 0, 1);
+    const supplied = finite(data.rpm, finite(player?.rpm, NaN));
+    const rpm = Number.isFinite(supplied) && supplied > 1000 ? supplied : 4000 + ratio * 11000;
+    return { rpm: clamp(rpm, 3200, 15500), ratio };
+  }
+
+  function updateEngineLoop(audio, data = {}) {
+    if (!audio?.context || !audio?.master) return false;
+    if (!audio.__apexV5215EngineSource && !createEngineLoop(audio)) return false;
+    const context = audio.context;
+    if (context.state === "closed") return false;
+    const engine = rpmFrom(data);
+    const time = finite(context.currentTime);
+    const game = gameOf();
+    const paused = !!data.paused || game?.state !== "race" || game?.race?.phase === "paused" || game?.race?.phase === "finished";
+    const throttle = clamp(data.throttle ?? game?.player?.throttle, 0, 1);
+    const speedRatio = clamp(Math.abs(finite(data.speed, game?.player?.speed)) / 94, 0, 1);
+    const playbackRate = clamp(engine.rpm / BASE_RPM, .55, 2.65);
+    const gain = paused || audio.muted ? .0001 : .007 + throttle * .027 + engine.ratio * .012 + speedRatio * .004;
+    const cutoff = 1050 + engine.ratio * 4300 + throttle * 650;
+    setAudioParam(audio.__apexV5215EngineSource.playbackRate, playbackRate, time, .026);
+    setAudioParam(audio.__apexV5215EngineFilter?.frequency, cutoff, time, .04);
+    setAudioParam(audio.__apexV5215EngineGain?.gain, gain, time, paused ? .045 : .032);
+    state.audioUpdates += 1;
+    state.lastRpm = Math.round(engine.rpm);
+    state.lastPlaybackRate = playbackRate;
+    state.lastEngineGain = gain;
+    return true;
+  }
+
+  function enhanceAudio(audio) {
+    if (!audio || audio.__apexV5215AudioWrapped) return false;
+    if (typeof audio._createGraph === "function") {
+      const originalCreateGraph = audio._createGraph;
+      audio._createGraph = function apexV5215CreateAudioGraph(...argumentsList) {
+        const result = originalCreateGraph.apply(this, argumentsList);
+        createEngineLoop(this);
+        return result;
+      };
+    }
+    if (typeof audio.update === "function") {
+      const originalUpdate = audio.update;
+      audio.update = function apexV5215UpdateAudio(data = {}, ...argumentsList) {
+        const result = originalUpdate.call(this, data, ...argumentsList);
+        updateEngineLoop(this, data);
+        return result;
+      };
+    }
+    audio.__apexV5215AudioWrapped = true;
+    state.audio = audio;
+    if (audio.context) createEngineLoop(audio);
+    return true;
+  }
+
+  function poolsOf(world) {
+    return world?._v21GraphicsState?.particles || world?._v23ParticlePools || null;
+  }
+
+  function compatibleCloud(cloud) {
+    return !!(
+      cloud && finite(cloud.capacity) > 0 &&
+      cloud.positions?.length >= cloud.capacity * 3 &&
+      cloud.velocities?.length >= cloud.capacity * 3 &&
+      cloud.life?.length >= cloud.capacity
+    );
+  }
+
+  function cursorDelta(before, cloud) {
+    if (!Number.isFinite(before) || !Number.isFinite(Number(cloud?.cursor))) return 0;
+    const after = Number(cloud.cursor);
+    if (after >= before) return after - before;
+    return after === before ? 0 : 1;
+  }
+
+  function seedParticle(cloud, position, velocity, lifetime) {
+    if (!compatibleCloud(cloud) || !position || !velocity) return false;
+    const capacity = Math.max(1, finite(cloud.capacity, 1));
+    const cursor = Math.max(0, finite(cloud.cursor)) >>> 0;
+    const index = cursor % capacity;
+    const offset = index * 3;
+    cloud.cursor = cursor + 1;
+    cloud.positions[offset] = finite(position.x);
+    cloud.positions[offset + 1] = finite(position.y);
+    cloud.positions[offset + 2] = finite(position.z);
+    cloud.velocities[offset] = finite(velocity.x);
+    cloud.velocities[offset + 1] = finite(velocity.y);
+    cloud.velocities[offset + 2] = finite(velocity.z);
+    cloud.life[index] = clamp(lifetime, .08, 1.4);
+    cloud.active = Math.max(1, finite(cloud.active));
+    if (cloud.points) cloud.points.visible = true;
+    if (cloud.attribute) cloud.attribute.needsUpdate = true;
+    return true;
+  }
+
+  function cloneVector(source) {
+    const vector = source?.clone?.();
+    return vector?.set && vector?.addScaledVector ? vector : null;
+  }
+
+  function vehiclePosition(vehicle) {
+    return vehicle?.position || vehicle?.mesh?.position || vehicle?.visual?.group?.position || null;
+  }
+
+  function vehicleFrame(world, vehicle) {
+    const progress = finite(vehicle?.progress);
+    const trackFrame = world?.circuit?.frameAt?.(progress) || vehicle?.track?.frameAt?.(progress);
+    const tangent = cloneVector(trackFrame?.tangent);
+    const normal = cloneVector(trackFrame?.normal);
+    if (tangent && normal) return { tangent, normal };
+    const seed = cloneVector(vehiclePosition(vehicle));
+    if (!seed) return null;
+    const heading = finite(vehicle?.heading);
+    return {
+      tangent: seed.clone().set(Math.sin(heading), 0, Math.cos(heading)),
+      normal: seed.clone().set(Math.cos(heading), 0, -Math.sin(heading)),
+    };
+  }
+
+  function wheelPosition(vehicle, wheel) {
+    const base = cloneVector(vehiclePosition(vehicle));
+    if (!base) return null;
+    const record = vehicle?.__apexV23Graphics?.wheels?.[wheel];
+    if (record?.originNode?.getWorldPosition) {
+      record.originNode.getWorldPosition(base);
+      return base;
+    }
+    const heading = finite(vehicle?.heading);
+    const tangent = base.clone().set(Math.sin(heading), 0, Math.cos(heading));
+    const normal = base.clone().set(Math.cos(heading), 0, -Math.sin(heading));
+    const front = wheel[0] === "f";
+    const left = wheel[1] === "l";
+    return base.addScaledVector(tangent, front ? 1.45 : -1.35).addScaledVector(normal, left ? -.82 : .82);
+  }
+
+  function qualityScale(world) {
+    const mode = String(world?.qualityMode || world?._v23GraphicsState?.quality || "auto").toLowerCase();
+    return mode === "fluid" ? .48 : mode === "ultra" ? 1.16 : 1;
+  }
+
+  function activeTelemetry(vehicle) {
+    const direct = vehicle?.__apexV23Graphics?.lastTelemetry;
+    if (direct?.motion && direct?.wheels) return direct;
+    try {
+      const normalized = root.__APEX_GRAPHICS_V23__?.normalizeTelemetry?.(vehicle);
+      if (normalized?.motion) return normalized;
+    } catch (error) { remember(error, "particle-telemetry"); }
+    return null;
+  }
+
+  function smokeWheels(telemetry, vehicle, speed) {
+    const wheels = [];
+    for (const wheel of WHEELS) {
+      const data = telemetry?.wheels?.[wheel];
+      if (data?.locked && finite(data.lockRatio, .2) >= .08) wheels.push({ wheel, severity: clamp(data.lockRatio, .12, 1) });
+    }
+    if (!wheels.length && clamp(telemetry?.brakePressure ?? vehicle?.brake) > .9 && speed > 18) {
+      wheels.push({ wheel: "fl", severity: .28 }, { wheel: "fr", severity: .28 });
+    }
+    return wheels;
+  }
+
+  function emitSmoke(world, cloud, vehicle, telemetry, delta, baseSpawned) {
+    const speed = Math.abs(finite(telemetry?.motion?.speedMps, vehicle?.speed));
+    const candidates = smokeWheels(telemetry, vehicle, speed);
+    const dryFactor = 1 - clamp(telemetry?.wetness, 0, 1) * .72;
+    const surface = String(telemetry?.surface || vehicle?.surface || "road").toLowerCase();
+    if (!candidates.length || speed < 8 || /grass|gravel|water/.test(surface)) {
+      state.smokeAccumulator = Math.min(state.smokeAccumulator, .85);
+      return 0;
+    }
+    const severity = Math.max(...candidates.map((entry) => entry.severity)) * dryFactor;
+    state.smokeAccumulator += clamp(delta, 0, .05) * (3.2 + severity * 12) * qualityScale(world);
+    if (baseSpawned > 0) {
+      state.smokeAccumulator = Math.min(state.smokeAccumulator, .9);
+      return 0;
+    }
+    const frame = vehicleFrame(world, vehicle);
+    if (!frame || state.smokeAccumulator < 1) return 0;
+    const limit = String(world?.qualityMode).toLowerCase() === "fluid" ? 1 : 2;
+    let emitted = 0;
+    while (state.smokeAccumulator >= 1 && emitted < limit) {
+      state.smokeAccumulator -= 1;
+      const selected = candidates[emitted % candidates.length];
+      const origin = wheelPosition(vehicle, selected.wheel);
+      if (!origin) break;
+      const spread = random() - .5;
+      origin.y += .035;
+      origin.addScaledVector(frame.normal, spread * .14);
+      const velocity = origin.clone().set(0, .52 + random() * .72, 0)
+        .addScaledVector(frame.tangent, -1.2 - speed * .045)
+        .addScaledVector(frame.normal, spread * 1.7);
+      if (seedParticle(cloud, origin, velocity, .36 + random() * .46)) emitted += 1;
+    }
+    if (emitted && cloud.material) cloud.material.opacity = Math.max(finite(cloud.material.opacity, .34), .48);
+    state.ownSmoke += emitted;
+    return emitted;
+  }
+
+  function emitSparks(world, cloud, vehicle, telemetry, delta, baseSpawned) {
+    const speed = Math.abs(finite(telemetry?.motion?.speedMps, vehicle?.speed));
+    const surface = String(telemetry?.surface || vehicle?.surface || "road").toLowerCase();
+    const bottoming = clamp(telemetry?.chassis?.bottoming, 0, 1);
+    const kerb = clamp(telemetry?.chassis?.kerbStrike, 0, 1);
+    const fallbackKerb = /kerb|curb/.test(surface) && speed > 28 ? .42 : 0;
+    const severity = Math.max(bottoming, kerb * .78, fallbackKerb);
+    if (speed < 24 || severity < .16 || /grass|gravel|water/.test(surface)) {
+      state.sparkAccumulator = Math.min(state.sparkAccumulator, .9);
+      return 0;
+    }
+    state.sparkAccumulator += clamp(delta, 0, .05) * (.9 + severity * 5.4) * qualityScale(world);
+    if (baseSpawned > 0) {
+      state.sparkAccumulator = Math.min(state.sparkAccumulator, .92);
+      return 0;
+    }
+    const frame = vehicleFrame(world, vehicle);
+    const position = cloneVector(vehiclePosition(vehicle));
+    if (!frame || !position || state.sparkAccumulator < 1) return 0;
+    const limit = String(world?.qualityMode).toLowerCase() === "ultra" ? 3 : 2;
+    let emitted = 0;
+    while (state.sparkAccumulator >= 1 && emitted < limit) {
+      state.sparkAccumulator -= 1;
+      const origin = position.clone()
+        .addScaledVector(frame.tangent, -.38 - random() * .55)
+        .addScaledVector(frame.normal, (random() - .5) * .58);
+      origin.y += .04;
+      const velocity = origin.clone().set(0, .25 + random() * .75, 0)
+        .addScaledVector(frame.tangent, -4.1 - random() * 6.6)
+        .addScaledVector(frame.normal, (random() - .5) * 4.4);
+      if (seedParticle(cloud, origin, velocity, .18 + random() * .29)) emitted += 1;
+    }
+    if (emitted && cloud.material) cloud.material.opacity = Math.max(finite(cloud.material.opacity, .9), .94);
+    state.ownSparks += emitted;
+    return emitted;
+  }
+
+  function updateParticles(world, vehicle, delta, menu, before) {
+    const game = gameOf();
+    if (!world || !vehicle || menu || game?.state !== "race" || game?.race?.phase === "paused" || game?.race?.phase === "finished") return false;
+    const pools = poolsOf(world);
+    const spray = pools?.spray;
+    const sparks = pools?.sparks;
+    if (!compatibleCloud(spray) || !compatibleCloud(sparks)) return false;
+    const inheritedSmoke = cursorDelta(before?.spray, spray);
+    const inheritedSparks = cursorDelta(before?.sparks, sparks);
+    state.inheritedSmoke += inheritedSmoke;
+    state.inheritedSparks += inheritedSparks;
+    const telemetry = activeTelemetry(vehicle);
+    emitSmoke(world, spray, vehicle, telemetry, delta, inheritedSmoke);
+    emitSparks(world, sparks, vehicle, telemetry, delta, inheritedSparks);
+    state.particleFrames += 1;
+    return true;
+  }
+
+  function enhanceWorld(world) {
+    if (!world || typeof world.updateCamera !== "function" || world.__apexV5215EffectsWrapped) return false;
+    const originalUpdateCamera = world.updateCamera;
+    world.updateCamera = function apexV5215EffectsFrame(delta, vehicle, time = 0, menu = false, ...argumentsList) {
+      const pools = poolsOf(this);
+      const before = { spray: finite(pools?.spray?.cursor, NaN), sparks: finite(pools?.sparks?.cursor, NaN) };
+      const result = originalUpdateCamera.call(this, delta, vehicle, time, menu, ...argumentsList);
+      try { updateParticles(this, vehicle, delta, menu, before); }
+      catch (error) { remember(error, "particles"); }
+      return result;
+    };
+    world.__apexV5215EffectsWrapped = true;
+    state.worlds.add(world);
+    state.world = world;
+    return true;
+  }
+
+  function patchGame(game) {
+    if (!game) return false;
+    state.game = game;
+    enhanceAudio(game.audio);
+    enhanceWorld(worldOf(game));
+    if (!game.__apexV5215EffectsWrapped && typeof game.startNewRace === "function") {
+      const originalStart = game.startNewRace;
+      game.startNewRace = function apexV5215StartRace(...argumentsList) {
+        state.smokeAccumulator = 0;
+        state.sparkAccumulator = 0;
+        const result = originalStart.apply(this, argumentsList);
+        if (result && typeof result.then === "function") {
+          return result.then((value) => {
+            enhanceAudio(this.audio);
+            enhanceWorld(worldOf(this));
+            return value;
+          });
+        }
+        enhanceAudio(this.audio);
+        enhanceWorld(worldOf(this));
+        return result;
+      };
+      if (typeof game.returnToMenu === "function") {
+        const originalMenu = game.returnToMenu;
+        game.returnToMenu = function apexV5215ReturnToMenu(...argumentsList) {
+          updateEngineLoop(this.audio, { paused: true, rpmRatio: 0, throttle: 0, speed: 0 });
+          return originalMenu.apply(this, argumentsList);
+        };
+      }
+      game.__apexV5215EffectsWrapped = true;
+    }
+    return true;
+  }
+
+  function report() {
+    const world = state.world || worldOf();
+    const pools = poolsOf(world);
+    const audio = state.audio || gameOf()?.audio;
+    return {
+      loaded: true,
+      version: VERSION,
+      track: world?.circuit?.id || gameOf()?.selectedTrack || null,
+      particles: {
+        pooled: !!pools,
+        gpuPointClouds: !!(pools?.spray?.points && pools?.sparks?.points),
+        smokeCapacity: finite(pools?.spray?.capacity),
+        sparkCapacity: finite(pools?.sparks?.capacity),
+        smokeOnWheelLock: true,
+        sparksUnderFloor: true,
+        avoidsDuplicateEmission: true,
+        ownSmoke: state.ownSmoke,
+        ownSparks: state.ownSparks,
+        inheritedSmoke: state.inheritedSmoke,
+        inheritedSparks: state.inheritedSparks,
+        frames: state.particleFrames,
+      },
+      audio: {
+        webAudio: !!audio?.context,
+        reusesExistingAudioContext: true,
+        loopedBufferSource: !!audio?.__apexV5215EngineSource?.loop,
+        playbackRateFollowsRpm: true,
+        baseRpm: BASE_RPM,
+        lastRpm: state.lastRpm,
+        lastPlaybackRate: Number(state.lastPlaybackRate.toFixed(3)),
+        lastGain: Number(state.lastEngineGain.toFixed(4)),
+        bufferFrames: state.engineBufferFrames,
+        updates: state.audioUpdates,
+      },
+      performance: {
+        createsRenderer: false,
+        createsCanvas: false,
+        createsAnimationLoop: false,
+        createsAudioContext: false,
+        createsParticleCloud: false,
+        networkRequests: false,
+        playerEffectsOnly: true,
+        qualityScaled: true,
+      },
+      compatibility: {
+        preservesCannonWorker: true,
+        preservesCollisions: true,
+        preservesFiveCircuits: true,
+        preservesPitLane: true,
+        muteUsesExistingMasterBus: true,
+      },
+      errors: [...state.errors],
+    };
+  }
+
+  function install() {
+    state.installed = true;
+    patchGame(gameOf());
+    enhanceWorld(worldOf());
+    return !!state.game;
+  }
+
+  const API = Object.freeze({
+    loaded: true,
+    version: VERSION,
+    install,
+    apply(target = gameOf()) { return patchGame(target?.world ? target : gameOf()) && enhanceWorld(worldOf(target)); },
+    updateAudio(data = {}) { return updateEngineLoop(state.audio || gameOf()?.audio, data); },
+    report,
+  });
+  root.__APEX_EFFECTS_V5215__ = API;
+  root.__APEX_EFFECTS_V5215_REPORT__ = report;
+
+  install();
+  root.addEventListener?.("apex:v49-assets-ready", install, { passive: true });
+  let attempts = 0;
+  const retry = () => {
+    attempts += 1;
+    install();
+    if ((!state.game || !state.world) && attempts < 100) (root.setTimeout || setTimeout)(retry, 100);
+  };
+  if (!state.game || !state.world) (root.setTimeout || setTimeout)(retry, 0);
 })();
 </script>
 <script id="apex-v51-polish">

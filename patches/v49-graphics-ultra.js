@@ -326,6 +326,12 @@
   }
 
   function scan(target = resolveWorld(), reason = "manual") {
+    /* V52.10 owns the low-FPS path and performs no synchronous full-scene
+       rescan. Keeping this guard here also cancels delayed V49 callbacks that
+       were scheduled before the performance governor was installed. */
+    if (window.__APEX_V5210_SKIP_DEEP_SCANS__) {
+      return { applied: false, reason: "deferred-by-v5210" };
+    }
     const world = resolveWorld(target);
     if (!world) return { applied: false, reason: "world-unavailable" };
     runtime.world = world;
@@ -352,6 +358,7 @@
   }
 
   function scheduleScans(world, reason) {
+    if (window.__APEX_V5210_SKIP_DEEP_SCANS__) return;
     scan(world, reason);
     for (const delay of [250, 900, 2400, 6000]) {
       setTimeout(() => scan(resolveWorld() || world, `${reason}-${delay}`), delay);

@@ -4,8 +4,9 @@
  * vibreurs, runoff, pit-lane, murs et barrières. Les éléments de décor qui
  * consomment le plus de mémoire graphique (relief, bâtiments, tribunes,
  * végétation, parkings et foule) sont masqués puis remplacés par un panorama
- * SVG très léger, généré localement. Il n'y a ni téléchargement, ni second
- * renderer, ni nouvelle boucle de rendu.
+ * SVG très léger, généré localement. Le parcours du graphe est découpé en
+ * petits lots afin que le démarrage ne monopolise jamais le thread principal.
+ * Il n'y a ni téléchargement, ni second renderer, ni nouvelle boucle de rendu.
  */
 (() => {
   "use strict";
@@ -72,6 +73,9 @@
     disposedTextures: 0,
     applied: 0,
     errors: [],
+    scanToken: 0,
+    scanPending: false,
+    disposalPending: 0,
     originals: {},
   };
 
@@ -171,48 +175,81 @@
     return { geometries, materials, textures };
   }
 
-  function disposeHidden(world) {
-    const visible = visibleResources(world);
-    const geometryDone = new Set();
-    const materialDone = new Set();
-    const textureDone = new Set();
-    for (const object of runtime.hidden) {
-      if (object.geometry && !visible.geometries.has(object.geometry) && !geometryDone.has(object.geometry)) {
-        geometryDone.add(object.geometry);
-        try { object.geometry.dispose?.(); runtime.disposedGeometries += 1; } catch (error) { runtime.errors.push(String(error?.message || error)); }
-      }
-      for (const material of materialList(object.material)) {
-        if (!visible.materials.has(material) && !materialDone.has(material)) {
-          materialDone.add(material);
-          try { material.dispose?.(); runtime.disposedMaterials += 1; } catch (error) { runtime.errors.push(String(error?.message || error)); }
-        }
-        for (const slot of TEXTURE_SLOTS) {
-          const texture = material?.[slot];
-          if (texture && !visible.textures.has(texture) && !textureDone.has(texture)) {
-            textureDone.add(texture);
-            try { texture.dispose?.(); runtime.disposedTextures += 1; } catch (error) { runtime.errors.push(String(error?.message || error)); }
-          }
-        }
-      }
+  const defer = (callback) => {
+    const idle = root.requestIdleCallback;
+    if (typeof idle === "function") {
+      idle(() => callback(), { timeout: 80 });
+      return;
     }
+    const timer = root.setTimeout || (typeof setTimeout === "function" ? setTimeout : null);
+    if (timer) timer(callback, 0);
+    else callback();
+  };
+
+  /* Materials and textures can be shared with the track. Only unshared
+     geometry is released, eight resources per idle slice, so memory cleanup
+     cannot create another multi-second main-thread pause. */
+  function disposeHidden(world, snapshot = runtime.hidden.slice()) {
+    void world;
+    const geometryDone = new Set();
+    let index = 0;
+    runtime.disposalPending += snapshot.length;
+    const step = () => {
+      const start = index;
+      const end = Math.min(snapshot.length, index + 8);
+      for (; index < end; index += 1) {
+        const geometry = snapshot[index]?.geometry;
+        if (!geometry || geometryDone.has(geometry) || geometry.userData?.apexShared === true) continue;
+        geometryDone.add(geometry);
+        try { geometry.dispose?.(); runtime.disposedGeometries += 1; } catch (error) { runtime.errors.push(String(error?.message || error)); }
+      }
+      runtime.disposalPending = Math.max(0, runtime.disposalPending - (end - start));
+      if (index < snapshot.length) defer(step);
+      else runtime.disposalPending = 0;
+    };
+    if (snapshot.length) defer(step);
   }
 
   function scanDecor(world) {
-    if (!world?.circuit?.group?.traverse) return 0;
+    const group = world?.circuit?.group;
+    if (!group) return 0;
     for (const object of runtime.hidden) object.visible = false;
-    runtime.hidden.length = 0;
-    world.circuit.group.traverse((object) => {
-      if (!shouldHide(object)) return;
-      object.visible = false;
-      object.castShadow = false;
-      object.receiveShadow = false;
-      object.userData = { ...(object.userData || {}), apexV529BackdropHidden: true };
-      runtime.hidden.push(object);
-    });
-    runtime.hiddenMeshes = runtime.hidden.length;
-    disposeHidden(world);
-    runtime.scans += 1;
-    return runtime.hidden.length;
+    const token = ++runtime.scanToken;
+    runtime.scanPending = true;
+    const nodes = [];
+    const stack = [group];
+    while (stack.length) {
+      const object = stack.pop();
+      if (!object) continue;
+      nodes.push(object);
+      for (const child of object.children || []) stack.push(child);
+    }
+    const nextHidden = [];
+    let index = 0;
+    const step = () => {
+      if (token !== runtime.scanToken) return;
+      const end = Math.min(nodes.length, index + 64);
+      for (; index < end; index += 1) {
+        const object = nodes[index];
+        if (!shouldHide(object)) continue;
+        object.visible = false;
+        object.castShadow = false;
+        object.receiveShadow = false;
+        object.userData = { ...(object.userData || {}), apexV529BackdropHidden: true };
+        nextHidden.push(object);
+      }
+      if (index < nodes.length) {
+        defer(step);
+        return;
+      }
+      runtime.hidden = nextHidden;
+      runtime.hiddenMeshes = nextHidden.length;
+      runtime.scanPending = false;
+      runtime.scans += 1;
+      disposeHidden(world, nextHidden);
+    };
+    defer(step);
+    return runtime.hiddenMeshes;
   }
 
   function wrapWorld(world) {
@@ -303,6 +340,8 @@
       hiddenMeshes: runtime.hiddenMeshes,
       applied: runtime.applied,
       scans: runtime.scans,
+      scanPending: runtime.scanPending,
+      disposalPending: runtime.disposalPending,
       disposedGeometries: runtime.disposedGeometries,
       disposedMaterials: runtime.disposedMaterials,
       disposedTextures: runtime.disposedTextures,

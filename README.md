@@ -1,6 +1,6 @@
 # APEX FORMULA 2026 V52 — application Windows
 
-Révision actuelle : **0.52.9**. Cette V52 améliore profondément le menu et le
+Révision actuelle : **0.52.16**. Cette V52 améliore profondément le menu et le
 garage sans alourdir le moteur de course. La V51 reste conservée séparément et
 peut toujours être réinstallée.
 
@@ -56,6 +56,58 @@ l’application installée sans désinstallation et sans effacer la progression.
   le renderer partagé déjà validés ;
 - inventaires internes corrigés : cinq circuits uniques et compteur toujours
   affiché à 5.
+
+## V52.14 : graphismes Three.js et immersion TV
+
+- bâtiments, tribunes et végétation répétitifs regroupés dans des
+  `InstancedMesh` Three.js ; les objets de piste et de collision restent
+  inchangés ;
+- texture WebP d’ombre pré-calculée, embarquée directement dans l’application
+  et utilisée comme lightmap lorsque les UV2 du circuit sont disponibles ;
+- ombres dynamiques désactivées et politiques de qualité protégées pour éviter
+  les chutes de FPS et les reconstructions coûteuses de shadow maps ;
+- caméra TV enrichie : inclinaison progressive dans les virages et vibration
+  discrète à haute vitesse, plafonnée et compatible avec la réduction des
+  mouvements ;
+- rapport local `window.__APEX_GRAPHICS_V5214__.report()` pour contrôler les
+  instances, les draw calls économisés, le WebP et le mode d’ombre.
+
+## V52.15 : effets spéciaux et moteur Web Audio
+
+- étincelles sous le fond plat lorsque la monoplace talonne ou frappe un
+  vibreur à haute vitesse ;
+- fumée localisée aux roues réellement bloquées, avec intensité liée au taux
+  de blocage, à la vitesse, à la météo et au profil graphique ;
+- réutilisation des pools de particules Three.js existants : aucune nouvelle
+  géométrie, texture, scène, boucle ou contexte WebGL ;
+- anti-duplication par image : V52.15 complète l’effet uniquement si la couche
+  graphique historique n’a émis aucune particule ;
+- boucle moteur synthétisée localement avec la Web Audio API, connectée au bus
+  principal du jeu et dont le `playbackRate` suit le régime de 3 200 à
+  15 500 tr/min ;
+- volume et filtre moteur liés à l’accélérateur et au RPM, avec pause, sourdine
+  et déverrouillage audio existants intégralement préservés ;
+- rapport local `window.__APEX_EFFECTS_V5215__.report()` pour contrôler les
+  émissions, le régime, le `playbackRate` et le budget de performance.
+
+## V52.16 : provenance Windows vérifiée
+
+- signature Authenticode obligatoire pour l’application et son installateur :
+  aucune Release n’est publiée si le certificat manque ou si la signature est
+  invalide ;
+- nom d’éditeur comparé exactement au titulaire du certificat, empreinte
+  SHA-256 et horodatage RFC3161 contrôlés après la construction ;
+- niveau d’exécution `asInvoker` afin de ne pas demander inutilement les droits
+  administrateur ;
+- vérification de la signature des futures mises à jour activée ;
+- manifeste de provenance lié au dépôt, au commit et au lancement GitHub
+  intégré dans l’application ;
+- attestation GitHub de l’installateur et rapports `SIGNATURES.txt`,
+  `SHA256SUMS.txt` et `BUILD-PROVENANCE.json` joints à chaque Release.
+
+Cette protection nécessite un vrai certificat de signature de code approuvé
+par Windows. Les trois paramètres protégés sont détaillés dans
+[MISE_A_JOUR_V52_16_SIGNATURE_GITKRAKEN.md](MISE_A_JOUR_V52_16_SIGNATURE_GITKRAKEN.md).
 
 ## Gameplay V52.2 : pilotage et duels améliorés
 
@@ -196,13 +248,93 @@ La V51 conserve Spa, Monaco, Monza et Silverstone avec toutes leurs fonctions.
 - bâtiments, tribunes, arbres, reliefs, parkings, panneaux et foule sont
   masqués pendant la course puis remplacés par un panorama vectoriel local,
   adapté à Spa, Monaco, Monza, Silverstone et Zandvoort ;
-- les géométries, matériaux et textures devenus inutiles sont libérés seulement
-  lorsqu’ils ne sont partagés par aucun élément visible ;
+- les géométries devenues inutiles sont libérées progressivement par petits
+  lots ; les matériaux et textures partagés restent en cache pour éviter une
+  nouvelle compilation shader ou un blocage du thread principal ;
 - le renderer canonique devient transparent pour composer correctement la
   piste avec l’image d’arrière-plan, sans second canvas, moteur physique,
   boucle de rendu, appel réseau ou nouvel asset ;
 - `window.__APEX_SCENERY_V529__` expose le circuit, le nombre de maillages
   masqués et les ressources GPU libérées pour Charlie Game Doctor.
+
+## V52.10 : récupération FPS et démarrage sans blocage
+
+- le rescan complet des matériaux V34 n’est plus exécuté à chaque départ de
+  course : la scène préparée au chargement est réutilisée, ce qui supprime la
+  pause de plusieurs secondes signalée par le docteur ;
+- le mode Fluide de secours agit directement sur le renderer lorsque le
+  changement de qualité automatique est bloqué par le circuit breaker ; la
+  résolution, les ombres, le post-traitement et les effets secondaires sont
+  réduits sans retirer la piste, les voitures, la physique ou l’IA ;
+- les décors optionnels sont parcourus par lots de 64 objets et quatre
+  millisecondes maximum, puis les géométries inutiles sont libérées par lots
+  de huit : aucune nouvelle boucle de rendu, aucun worker et aucun réseau ;
+- le module observe les tâches longues et mesure le temps réel d’une frame via
+  `window.__APEX_PERFORMANCE_V5210__`, afin que Charlie puisse confirmer la
+  correction au lieu de relancer une action en boucle.
+
+## V52.11 : adhérence, pneus et collisions réalistes
+
+- vitesse de passage en virage calculée à partir de la courbure réelle du
+  circuit, de la charge aérodynamique, de l'humidité et de l'adhérence utile ;
+- ralentissement progressif lorsque la vitesse d'entrée dépasse la capacité
+  latérale, avec glisse et perte de gaz mesurées au lieu d'un arrêt brutal ;
+- usure persistante selon la distance, le patinage, le freinage, les vibreurs et
+  la surchauffe, réinitialisée proprement pendant un service au stand ;
+- température des pneus liée à la charge et aux commandes, avec perte de grip
+  distincte à froid et en surchauffe, et différence conservée entre soft,
+  medium, hard, inter et wet ;
+- synchronisation des valeurs avec le HUD, l'antipatinage, les dégâts et la
+  stratégie existants, sans créer une seconde simulation ;
+- contacts avec les barrières visibles résolus par séparation, restitution et
+  amortissement, avec anti-pénétration et garde-fou de déplacement ;
+- anti-répétition des chocs voiture-voiture et récupération des positions
+  invalides, sans remettre de murs invisibles ;
+- rapport `window.__APEX_PHYSICS_V5211__` disponible pour Charlie Game Doctor.
+
+## V52.12 : trajectoires idéales et IA de course
+
+- chaque circuit construit une trajectoire légère de points de passage à partir
+  de sa courbure réelle et de sa vitesse cible ; l'IA vise une ligne lissée
+  avec entrée large, corde intérieure et sortie large, au lieu de suivre le
+  centre de la piste partout ;
+- l'anticipation varie entre 18 et 42 mètres selon la vitesse, tandis que la
+  largeur disponible est relue à chaque virage pour éviter de guider une
+  voiture hors de l'asphalte ou dans la pit-lane ;
+- avant une tentative de dépassement, l'IA cherche le rival devant elle,
+  choisit le côté le plus ouvert et vérifie les voitures devant et derrière ;
+  elle renonce dans une zone de freinage serrée, suit la voiture si les deux
+  côtés sont occupés et termine la manœuvre progressivement, sans téléportation
+  ni collision forcée ;
+- le rythme des adversaires tient compte du niveau choisi, de la vitesse réelle
+  du joueur et de ses derniers tours ; l'ajustement est progressif et plafonné à
+  ±8 %, sans accélération instantanée ni « rubber banding » ;
+- le rapport `window.__APEX_AI_V5212__` expose la trajectoire, le waypoint
+  courant, la manœuvre et le facteur de rythme pour Charlie Game Doctor ;
+- la couche réutilise le fixed-step, les collisions et le renderer existants :
+  aucun second renderer, appel réseau ou boucle d'image n'est ajouté ; les
+  calculs physiques externes sont isolés dans le Worker Cannon-es dédié.
+
+## V52.13 : physique externe, suspensions et pneus Pacejka
+
+- Cannon-es devient le moteur externe des charges, du châssis et des contacts
+  de suspension ; son monde est construit dans `game/apex-physics-v5213-worker.js`
+  et reste entièrement local à l'application Windows ;
+- un Web Worker reçoit uniquement les snapshots du fixed-step et renvoie des
+  résultats finis : le thread d'affichage ne construit pas de monde physique et
+  ne bloque plus pendant les calculs ; si le Worker est indisponible, la
+  physique V52.11 est conservée comme secours automatique ;
+- chaque voiture possède quatre raycasts verticaux Cannon-es vers une bande
+  `Trimesh` du circuit. Les longueurs de suspension, compressions, charges et
+  normales de contact sont remontées dans la télémétrie ;
+- les forces latérales utilisent une formule de Pacejka simplifiée avec les
+  paramètres B/C/D/E, la charge par roue, la gomme, la température et l'usure ;
+  soft, medium, hard, inter et wet gardent leurs différences ;
+- le pont applique progressivement les résultats au fixed-step existant pour
+  préserver les dégâts, les barrières visibles, les stands et les collisions
+  déjà validés, sans téléportation ni seconde boucle de rendu ;
+- `window.__APEX_PHYSICS_V5213__` expose l'état du Worker, les raycasts, la
+  télémétrie Pacejka et le mode de secours pour Charlie Game Doctor.
 
 ## V50 exceptionnelle : une course plus claire, cohérente et fiable
 
@@ -367,6 +499,10 @@ Les références officielles et les adaptations réalisées sont détaillées da
 
 Pour passer à la V52, commence par
 [MISE_A_JOUR_V52_GITKRAKEN.md](MISE_A_JOUR_V52_GITKRAKEN.md).
+Pour appliquer la couche graphique actuelle, utilise ensuite
+[MISE_A_JOUR_V52_15_GITKRAKEN.md](MISE_A_JOUR_V52_15_GITKRAKEN.md).
+Pour publier un installateur dont Windows peut vérifier l’éditeur, termine par
+[MISE_A_JOUR_V52_16_SIGNATURE_GITKRAKEN.md](MISE_A_JOUR_V52_16_SIGNATURE_GITKRAKEN.md).
 
 ## Architecture du dépôt
 
@@ -407,6 +543,8 @@ Node.js n’est pas nécessaire pour publier avec GitKraken et GitHub Actions. I
 sert uniquement aux tests locaux et à la construction manuelle.
 
 Pour que les mises à jour intégrées fonctionnent sans identifiant secret, le
-dépôt GitHub et ses Releases doivent rester publics. L’installateur n’étant pas
-encore signé par certificat, Windows SmartScreen peut aussi afficher « Éditeur
-inconnu » ; les détails sont expliqués dans le guide V50.
+dépôt GitHub et ses Releases doivent rester publics. Depuis la V52.16, le
+workflow refuse volontairement de publier tant que le certificat Authenticode,
+son mot de passe et le nom exact de l’éditeur ne sont pas configurés. Une fois
+la signature valide, Windows affiche ce nom d’éditeur au lieu de « Éditeur
+inconnu ».
