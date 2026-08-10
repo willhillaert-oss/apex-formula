@@ -90,23 +90,26 @@ l’application installée sans désinstallation et sans effacer la progression.
 - rapport local `window.__APEX_EFFECTS_V5215__.report()` pour contrôler les
   émissions, le régime, le `playbackRate` et le budget de performance.
 
-## V52.16 : provenance Windows vérifiée
+## V52.16 : construction Windows automatique et provenance vérifiée
 
-- signature Authenticode obligatoire pour l’application et son installateur :
-  aucune Release n’est publiée si le certificat manque ou si la signature est
-  invalide ;
-- nom d’éditeur comparé exactement au titulaire du certificat, empreinte
-  SHA-256 et horodatage RFC3161 contrôlés après la construction ;
+- régression de construction corrigée : l’absence de certificat PFX/P12 ne
+  bloque plus GitHub Actions et restaure le comportement des anciennes versions ;
+- mode automatique : construction non signée quand les deux secrets sont
+  absents, signature stricte quand ils sont tous les deux disponibles ;
+- en mode signé, nom d’éditeur comparé exactement au titulaire du certificat,
+  empreinte SHA-256 et horodatage RFC3161 contrôlés après la construction ;
 - niveau d’exécution `asInvoker` afin de ne pas demander inutilement les droits
   administrateur ;
-- vérification de la signature des futures mises à jour activée ;
+- vérification de la signature des mises à jour activée uniquement en mode signé ;
 - manifeste de provenance lié au dépôt, au commit et au lancement GitHub
   intégré dans l’application ;
-- attestation GitHub de l’installateur et rapports `SIGNATURES.txt`,
-  `SHA256SUMS.txt` et `BUILD-PROVENANCE.json` joints à chaque Release.
+- attestation GitHub de l’installateur et rapports `BUILD-STATUS.txt`,
+  `SHA256SUMS.txt` et `BUILD-PROVENANCE.json` joints à chaque Release ;
+- `SIGNATURES.txt` est ajouté uniquement lorsqu’un certificat réel a été validé.
 
-Cette protection nécessite un vrai certificat de signature de code approuvé
-par Windows. Les trois paramètres protégés sont détaillés dans
+Une identité d’éditeur reconnue par Windows nécessite toujours un vrai
+certificat de signature de code. Elle n’est cependant plus nécessaire pour
+construire et tester le jeu. Les deux modes sont détaillés dans
 [MISE_A_JOUR_V52_16_SIGNATURE_GITKRAKEN.md](MISE_A_JOUR_V52_16_SIGNATURE_GITKRAKEN.md).
 
 ## Gameplay V52.2 : pilotage et duels améliorés

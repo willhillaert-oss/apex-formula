@@ -7,6 +7,11 @@ const root = path.resolve(__dirname, "..");
 const packagePath = path.join(root, "package.json");
 const provenancePath = path.join(root, "assets", "build-provenance.json");
 const TIMESTAMP_SERVER = "http://timestamp.digicert.com";
+const DEFAULT_AUTHOR = "William";
+
+function hasValue(value) {
+  return Boolean(String(value || "").trim());
+}
 
 function cleanPublisher(value) {
   const publisher = String(value || "").trim();
@@ -17,6 +22,17 @@ function cleanPublisher(value) {
     throw new Error("WINDOWS_PUBLISHER_NAME contient une valeur non fiable.");
   }
   return publisher;
+}
+
+function detectSigningMode(environment = process.env) {
+  const hasCertificate = hasValue(environment.WIN_CSC_LINK);
+  const hasPassword = hasValue(environment.WIN_CSC_KEY_PASSWORD);
+  if (hasCertificate !== hasPassword) {
+    throw new Error(
+      "Configuration de signature incomplète : WIN_CSC_LINK et WIN_CSC_KEY_PASSWORD doivent être fournis ensemble, ou tous les deux absents."
+    );
+  }
+  return hasCertificate ? "signed" : "unsigned";
 }
 
 function configurePackage(packageJson, publisher) {
@@ -39,7 +55,28 @@ function configurePackage(packageJson, publisher) {
   return configured;
 }
 
-function buildProvenance(packageJson, publisher, environment = process.env) {
+function configureUnsignedPackage(packageJson) {
+  const configured = JSON.parse(JSON.stringify(packageJson));
+  const currentAuthor = typeof configured.author === "string"
+    ? configured.author.trim()
+    : String(configured.author?.name || "").trim();
+  const author = !currentAuthor || currentAuthor === "CONFIGURE_PAR_GITHUB_ACTIONS"
+    ? DEFAULT_AUTHOR
+    : currentAuthor;
+  configured.author = { name: author };
+  configured.build = configured.build || {};
+  configured.build.forceCodeSigning = false;
+  configured.build.copyright = `Copyright © 2026 ${author}`;
+  configured.build.win = configured.build.win || {};
+  configured.build.win.executableName = "APEX FORMULA 2026";
+  configured.build.win.requestedExecutionLevel = "asInvoker";
+  configured.build.win.verifyUpdateCodeSignature = false;
+  configured.build.win.legalTrademarks = "APEX FORMULA";
+  delete configured.build.win.signtoolOptions;
+  return configured;
+}
+
+function buildProvenance(packageJson, publisher, environment = process.env, signed = true) {
   return {
     schemaVersion: 1,
     product: packageJson.build?.productName || "APEX FORMULA 2026",
@@ -52,49 +89,64 @@ function buildProvenance(packageJson, publisher, environment = process.env) {
     buildPlatform: "windows-x64",
     distribution: "github-release",
     authenticode: {
-      required: true,
-      digest: "SHA256",
-      timestamp: "RFC3161",
-      expectedPublisher: publisher,
+      required: signed,
+      status: signed ? "signed" : "unsigned",
+      digest: signed ? "SHA256" : null,
+      timestamp: signed ? "RFC3161" : null,
+      expectedPublisher: signed ? publisher : null,
     },
   };
 }
 
 function requireSigningEnvironment(environment = process.env) {
-  const publisher = cleanPublisher(environment.WINDOWS_PUBLISHER_NAME);
-  if (!String(environment.WIN_CSC_LINK || "").trim()) {
-    throw new Error("Secret GitHub WIN_CSC_LINK absent : aucun exécutable non signé ne sera publié.");
+  if (detectSigningMode(environment) !== "signed") {
+    throw new Error("Aucun certificat Windows n’est configuré.");
   }
-  if (!String(environment.WIN_CSC_KEY_PASSWORD || "").trim()) {
-    throw new Error("Secret GitHub WIN_CSC_KEY_PASSWORD absent : impossible d’ouvrir le certificat.");
-  }
-  return publisher;
+  return cleanPublisher(environment.WINDOWS_PUBLISHER_NAME);
 }
 
 function run(environment = process.env) {
-  const publisher = requireSigningEnvironment(environment);
+  const mode = detectSigningMode(environment);
   const packageJson = JSON.parse(fs.readFileSync(packagePath, "utf8"));
-  const configured = configurePackage(packageJson, publisher);
-  const provenance = buildProvenance(configured, publisher, environment);
+  let configured;
+  let publisher;
+
+  if (mode === "signed") {
+    publisher = requireSigningEnvironment(environment);
+    configured = configurePackage(packageJson, publisher);
+  } else {
+    configured = configureUnsignedPackage(packageJson);
+    publisher = `${configured.author.name} (métadonnée non vérifiée)`;
+  }
+
+  const provenance = buildProvenance(configured, publisher, environment, mode === "signed");
   fs.writeFileSync(packagePath, `${JSON.stringify(configured, null, 2)}\n`, "utf8");
   fs.writeFileSync(provenancePath, `${JSON.stringify(provenance, null, 2)}\n`, "utf8");
-  console.log(`Signature Windows obligatoire configurée pour l’éditeur « ${publisher} ».`);
+
+  if (mode === "signed") {
+    console.log(`Mode SIGNÉ : certificat configuré pour l’éditeur « ${publisher} ».`);
+  } else {
+    console.log("Mode COMPATIBLE : aucun certificat fourni, construction non signée autorisée comme dans les anciennes versions.");
+  }
   console.log(`Provenance liée au commit ${provenance.commit}.`);
-  return { packageJson: configured, provenance };
+  return { mode, packageJson: configured, provenance };
 }
 
 if (require.main === module) {
   try { run(); }
   catch (error) {
-    console.error(`ERREUR SIGNATURE : ${error.message}`);
+    console.error(`ERREUR CONFIGURATION WINDOWS : ${error.message}`);
     process.exit(1);
   }
 }
 
 module.exports = {
   TIMESTAMP_SERVER,
+  DEFAULT_AUTHOR,
   cleanPublisher,
+  detectSigningMode,
   configurePackage,
+  configureUnsignedPackage,
   buildProvenance,
   requireSigningEnvironment,
   run,

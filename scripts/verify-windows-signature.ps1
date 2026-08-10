@@ -76,8 +76,15 @@ foreach ($target in @($installer, $application)) {
 $signatureReport = Join-Path $DistDirectory "SIGNATURES.txt"
 $hashReport = Join-Path $DistDirectory "SHA256SUMS.txt"
 $provenanceReport = Join-Path $DistDirectory "BUILD-PROVENANCE.json"
+$buildStatusReport = Join-Path $DistDirectory "BUILD-STATUS.txt"
 $lines | Set-Content -Path $signatureReport -Encoding utf8
 $hashLines | Set-Content -Path $hashReport -Encoding ascii
 Copy-Item -Path $provenanceSource -Destination $provenanceReport -Force
+@(
+  "APEX FORMULA 2026 - CONSTRUCTION WINDOWS"
+  "Mode : SIGNE"
+  "Editeur vérifié : $ExpectedPublisher"
+  "Provenance GitHub : $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+) | Set-Content -Path $buildStatusReport -Encoding utf8
 Write-Host "Signature Authenticode valide : installateur et application signés par « $ExpectedPublisher »."
-Write-Host "Rapports créés : $signatureReport, $hashReport et $provenanceReport"
+Write-Host "Rapports créés : $signatureReport, $hashReport, $provenanceReport et $buildStatusReport"

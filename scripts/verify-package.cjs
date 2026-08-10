@@ -140,19 +140,24 @@ for (const key of ["installerIcon", "uninstallerIcon", "installerHeaderIcon"]) {
 if (!packageJson.build?.files?.includes("assets/icon.ico")) {
   errors.push("L’icône d’exécution n’est pas incluse dans l’application.");
 }
-if (packageJson.build?.forceCodeSigning !== true) {
-  errors.push("La construction doit refuser les exécutables Windows non signés.");
+const signingRequired = packageJson.build?.forceCodeSigning === true;
+if (typeof packageJson.build?.forceCodeSigning !== "boolean") {
+  errors.push("Le mode de signature Windows doit être explicitement configuré.");
 }
 if (packageJson.build?.win?.executableName !== "APEX FORMULA 2026" ||
     packageJson.build?.win?.requestedExecutionLevel !== "asInvoker") {
   errors.push("Les métadonnées stables de l’exécutable Windows sont incomplètes.");
 }
-if (packageJson.build?.win?.verifyUpdateCodeSignature !== true) {
-  errors.push("La signature des mises à jour Windows doit être vérifiée.");
-}
-if (packageJson.build?.win?.signtoolOptions?.signingHashAlgorithms?.join(",") !== "sha256" ||
-    packageJson.build?.win?.signtoolOptions?.rfc3161TimeStampServer !== "http://timestamp.digicert.com") {
-  errors.push("La signature SHA-256 avec horodatage RFC3161 n’est pas configurée.");
+if (signingRequired) {
+  if (packageJson.build?.win?.verifyUpdateCodeSignature !== true) {
+    errors.push("La signature des mises à jour Windows doit être vérifiée en mode signé.");
+  }
+  if (packageJson.build?.win?.signtoolOptions?.signingHashAlgorithms?.join(",") !== "sha256" ||
+      packageJson.build?.win?.signtoolOptions?.rfc3161TimeStampServer !== "http://timestamp.digicert.com") {
+    errors.push("La signature SHA-256 avec horodatage RFC3161 n’est pas configurée.");
+  }
+} else if (packageJson.build?.win?.verifyUpdateCodeSignature !== false) {
+  errors.push("Une construction sans certificat ne doit pas annoncer une vérification de signature impossible.");
 }
 if (!packageJson.build?.extraResources?.some((entry) =>
   entry?.from === "assets/build-provenance.json" && entry?.to === "build-provenance.json")) {
@@ -177,11 +182,17 @@ if (manifest.applicationVersion !== packageJson.version) {
 
 if (fs.existsSync(provenancePath)) {
   const provenance = JSON.parse(fs.readFileSync(provenancePath, "utf8"));
-  if (provenance.version !== packageJson.version || provenance.authenticode?.required !== true) {
+  if (provenance.version !== packageJson.version || provenance.authenticode?.required !== signingRequired) {
     errors.push("Le manifeste de provenance Windows est désynchronisé.");
   }
-  if (provenance.authenticode?.digest !== "SHA256" || provenance.authenticode?.timestamp !== "RFC3161") {
-    errors.push("Le manifeste de provenance n’impose pas SHA-256 et RFC3161.");
+  if (signingRequired &&
+      (provenance.authenticode?.status !== "signed" ||
+       provenance.authenticode?.digest !== "SHA256" ||
+       provenance.authenticode?.timestamp !== "RFC3161")) {
+    errors.push("Le manifeste signé n’impose pas SHA-256 et RFC3161.");
+  }
+  if (!signingRequired && provenance.authenticode?.status !== "unsigned") {
+    errors.push("Le manifeste doit signaler honnêtement la construction non signée.");
   }
 }
 
@@ -194,9 +205,12 @@ if (fs.existsSync(windowsWorkflowPath)) {
     "scripts/resolve-windows-publisher.ps1",
     "scripts/configure-windows-signing.cjs",
     "scripts/verify-windows-signature.ps1",
+    "APEX_SIGNING_MODE == 'signed'",
+    "APEX_SIGNING_MODE == 'unsigned'",
+    "dist/BUILD-STATUS.txt",
     "actions/attest@v4",
   ]) {
-    if (!workflow.includes(marker)) errors.push(`Chaîne de publication signée incomplète : ${marker}.`);
+    if (!workflow.includes(marker)) errors.push(`Chaîne de publication Windows incomplète : ${marker}.`);
   }
   const verifyIndex = workflow.indexOf("Vérifier la signature, l’éditeur et l’horodatage");
   const releaseIndex = workflow.indexOf("Créer la version téléchargeable");

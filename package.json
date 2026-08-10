@@ -1,10 +1,10 @@
 {
   "name": "apex-formula",
   "version": "0.52.16",
-  "description": "APEX FORMULA 2026 V52 — publication Windows signée, horodatée et attestée",
+  "description": "APEX FORMULA 2026 V52 — construction Windows automatique, avec signature facultative",
   "main": "main.cjs",
   "author": {
-    "name": "CONFIGURE_PAR_GITHUB_ACTIONS"
+    "name": "William"
   },
   "license": "UNLICENSED",
   "private": true,
@@ -63,7 +63,7 @@
     "appId": "com.apexformula.game",
     "productName": "APEX FORMULA 2026",
     "asar": true,
-    "forceCodeSigning": true,
+    "forceCodeSigning": false,
     "compression": "maximum",
     "directories": {
       "output": "dist",
@@ -90,14 +90,8 @@
       "icon": "assets/icon.ico",
       "executableName": "APEX FORMULA 2026",
       "requestedExecutionLevel": "asInvoker",
-      "verifyUpdateCodeSignature": true,
+      "verifyUpdateCodeSignature": false,
       "legalTrademarks": "APEX FORMULA",
-      "signtoolOptions": {
-        "signingHashAlgorithms": [
-          "sha256"
-        ],
-        "rfc3161TimeStampServer": "http://timestamp.digicert.com"
-      },
       "target": [
         {
           "target": "nsis",
@@ -121,6 +115,7 @@
       "runAfterFinish": true,
       "deleteAppDataOnUninstall": false,
       "differentialPackage": true
-    }
+    },
+    "copyright": "Copyright © 2026 William"
   }
 }

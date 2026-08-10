@@ -9080,7 +9080,7 @@ function apexV19ConcreteTexture(){
   context.putImageData(image,0,0);const texture=new Pi(canvas);texture.name=`APEX_V19_AGED_CONCRETE`,texture.needsUpdate=true;return texture
 }
 function apexV19BannerTexture(trackId){
-  const label={spa:`SPA • ARDENNES`,monaco:`MONACO • GRAND PRIX`,monza:`MONZA • PARCO REALE`,silverstone:`SILVERSTONE • GREAT BRITAIN`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`}[trackId]||`APEX FORMULA`;
+  const label={spa:`SPA • ARDENNES`,monaco:`MONACO • GRAND PRIX`,monza:`MONZA • PARCO REALE`,silverstone:`SILVERSTONE • GREAT BRITAIN`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`,zandvoort:`ZANDVOORT • PAYS-BAS`}[trackId]||`APEX FORMULA`;
   const canvas=document.createElement(`canvas`);canvas.width=512,canvas.height=128;const context=canvas.getContext(`2d`);
   context.fillStyle=`#ecebe5`,context.fillRect(0,0,512,128),context.fillStyle=`#c7222f`,context.fillRect(0,0,512,17),context.fillRect(0,111,512,17),context.fillStyle=`#111820`,context.font=`900 38px system-ui,sans-serif`,context.textAlign=`center`,context.textBaseline=`middle`,context.fillText(label,256,55),context.font=`700 18px system-ui,sans-serif`,context.fillStyle=`#39434a`,context.fillText(`APEX RACING • 2026`,256,91);
   const texture=new Pi(canvas);texture.name=`APEX_V19_${trackId.toUpperCase()}_BANNER`,texture.needsUpdate=true;return texture
@@ -28353,6 +28353,18 @@ if(typeof window!==`undefined`){
       length:`4,259 KM`,
       turns:`14 VIRAGES`,
       color:`#ff9a38`
+    }),
+    zandvoort:Object.freeze({
+      id:`zandvoort`,
+      name:`ZANDVOORT`,
+      short:`ZAN`,
+      country:`PAYS-BAS`,
+      countryCode:`NL`,
+      latitude:52.3888,
+      longitude:4.5409,
+      length:`4,259 KM`,
+      turns:`14 VIRAGES`,
+      color:`#ff9a38`
     })
   });
 
@@ -28382,6 +28394,7 @@ if(typeof window!==`undefined`){
       monaco:Object.freeze({"x":973,"y":398.5}),
       monza:Object.freeze({"x":994.7,"y":367.5}),
       silverstone:Object.freeze({"x":874.3,"y":252.5}),
+      zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
       zandvoort:Object.freeze({"x":939.2,"y":246.7}),
@@ -28780,7 +28793,7 @@ if(typeof window!==`undefined`){
                   <div class="v30-season-stat"><strong>05</strong><span>DESTINATIONS<br>EUROPÉENNES</span></div>
                   <div class="v30-track-mini-list" aria-hidden="true">
                     <i style="--mini:#35dfff"></i><i style="--mini:#ff596b"></i>
-                    <i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i>
+                    <i style="--mini:#4ce89b"></i><i style="--mini:#a397ff"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i><i style="--mini:#ff9a38"></i>
                   </div>
                 </section>
               </aside>
@@ -35753,6 +35766,8 @@ Vl.prototype.build=function(scene){
   root.__APEX_LAUNCH_RECOVERY_REPORT_V35__=report()
 })(typeof window!==`undefined`?window:globalThis);
 /* APEX V35 LAUNCH RECOVERY END */
+
+
 
 
 

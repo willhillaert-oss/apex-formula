@@ -6,11 +6,25 @@ $ErrorActionPreference = "Stop"
 $certificateValue = [string]$env:WIN_CSC_LINK
 $certificatePassword = [string]$env:WIN_CSC_KEY_PASSWORD
 
-if ([string]::IsNullOrWhiteSpace($certificateValue)) {
-  throw "CERTIFICAT WINDOWS ABSENT : ajoute le secret GitHub WIN_CSC_LINK contenant le certificat .pfx encodé en Base64."
+function Set-WorkflowVariable([string]$Name, [string]$Value) {
+  Set-Item -Path "Env:$Name" -Value $Value
+  if (-not [string]::IsNullOrWhiteSpace($env:GITHUB_ENV)) {
+    "$Name=$Value" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+  }
 }
-if ([string]::IsNullOrWhiteSpace($certificatePassword)) {
-  throw "MOT DE PASSE ABSENT : ajoute le secret GitHub WIN_CSC_KEY_PASSWORD du certificat .pfx."
+
+$hasCertificate = -not [string]::IsNullOrWhiteSpace($certificateValue)
+$hasPassword = -not [string]::IsNullOrWhiteSpace($certificatePassword)
+
+if (-not $hasCertificate -and -not $hasPassword) {
+  Set-WorkflowVariable -Name "APEX_SIGNING_MODE" -Value "unsigned"
+  Write-Host "Aucun certificat Windows configuré : construction non signée autorisée, comme dans les anciennes versions."
+  Write-Host "::notice title=Construction compatible::L'installateur sera construit sans certificat. Windows pourra afficher Editeur inconnu."
+  exit 0
+}
+
+if ($hasCertificate -ne $hasPassword) {
+  throw "CONFIGURATION INCOMPLÈTE : WIN_CSC_LINK et WIN_CSC_KEY_PASSWORD doivent être ajoutés ensemble, ou tous les deux supprimés."
 }
 
 $encoded = $certificateValue.Trim()
@@ -65,10 +79,7 @@ if (-not [string]::IsNullOrWhiteSpace($override) -and $override.Trim() -cne $pub
   throw "WINDOWS_PUBLISHER_NAME ne correspond pas au certificat : supprime cette variable GitHub ou remplace-la par le CN exact."
 }
 
-if ([string]::IsNullOrWhiteSpace($env:GITHUB_ENV)) {
-  $env:WINDOWS_PUBLISHER_NAME = $publisher
-} else {
-  "WINDOWS_PUBLISHER_NAME=$publisher" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
-}
+Set-WorkflowVariable -Name "WINDOWS_PUBLISHER_NAME" -Value $publisher
+Set-WorkflowVariable -Name "APEX_SIGNING_MODE" -Value "signed"
 
 Write-Host "Éditeur Windows détecté automatiquement depuis le certificat : « $publisher »."

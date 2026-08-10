@@ -1,92 +1,64 @@
-# APEX FORMULA V52.16 — signature Windows et GitKraken
+# APEX FORMULA V52.16 — construction GitHub corrigée
 
-Cette version empêche GitHub de publier un `.exe` anonyme. L’application et
-l’installateur doivent être signés avec le même certificat Authenticode,
-horodatés et validés avant la création de la Release.
+La V52.16 utilise désormais un **mode automatique**. Elle reproduit le
+comportement des anciennes versions lorsqu’aucun certificat n’est disponible,
+sans supprimer la possibilité d’ajouter une vraie signature plus tard.
 
-## 1. Obtenir le certificat approprié
+## Cas actuel : aucun fichier PFX/P12
 
-Il faut un **certificat public de signature de code Windows** au nom de ton
-éditeur. Un certificat auto-signé ne transforme pas l’éditeur en éditeur
-reconnu. Demande à ton fournisseur un format compatible avec une construction
-automatisée (`.pfx`/PKCS#12 et son mot de passe). Si le fournisseur impose une
-clé matérielle ou un service cloud non exportable, n’essaie pas de copier la
-clé : utilise son intégration de signature distante ou Microsoft Artifact
-Signing à la place.
+Tu n’as rien à créer dans **Settings > Secrets and variables > Actions**.
+Supprime seulement les secrets incomplets s’ils existent :
 
-Ne dépose jamais le certificat ni son mot de passe dans Git, GitKraken, une
-Issue ou un message.
+- `WIN_CSC_LINK` ;
+- `WIN_CSC_KEY_PASSWORD`.
 
-## 2. Ajouter les paramètres protégés sur GitHub
+Ils doivent être soit tous les deux absents, soit tous les deux correctement
+configurés. Une seule valeur présente est volontairement refusée, car elle
+signalerait une configuration endommagée.
 
-Sur la page du dépôt :
+Sans ces deux secrets, GitHub :
 
-1. ouvre **Settings** ;
-2. ouvre **Secrets and variables**, puis **Actions** ;
-3. dans l’onglet **Secrets**, crée `WIN_CSC_LINK` ;
-4. dans **Secrets**, crée `WIN_CSC_KEY_PASSWORD`.
+1. sélectionne le mode `unsigned` ;
+2. construit normalement l’installateur, comme avant la V52.16 ;
+3. calcule son empreinte SHA-256 ;
+4. ajoute une attestation de provenance GitHub ;
+5. crée la Release et le canal de mise à jour.
 
-Valeurs attendues :
+L’installateur fonctionne, mais Windows peut afficher **Éditeur inconnu**. Une
+attestation GitHub ou un nom placé dans les métadonnées ne remplace pas une
+signature Authenticode reconnue.
 
-- `WIN_CSC_LINK` : contenu Base64 complet du certificat `.pfx` ;
-- `WIN_CSC_KEY_PASSWORD` : mot de passe du `.pfx` ;
+## Envoyer la correction avec GitKraken
 
-Le nom d’éditeur est maintenant détecté automatiquement depuis le certificat.
-La variable `WINDOWS_PUBLISHER_NAME` est facultative. Si tu l’avais déjà créée
-avec une valeur inventée, supprime-la. Si tu la conserves, elle doit être
-strictement identique au CN du certificat.
+1. ferme GitKraken si un ancien transfert est encore en cours ;
+2. copie tout le contenu du dossier corrigé dans le dossier local du dépôt ;
+3. remplace les fichiers lorsqu’une confirmation apparaît ;
+4. rouvre le dépôt dans GitKraken ;
+5. ouvre **View changes** puis clique sur **Stage all changes** ;
+6. utilise le message `Correction build automatique V52.16 sans certificat` ;
+7. clique sur **Commit changes**, puis **Push** ;
+8. sur GitHub, ouvre **Actions** > **Construire et publier APEX FORMULA** ;
+9. lance le workflow avec `0.52.16`.
 
-Pour copier un `.pfx` en Base64 depuis PowerShell :
+L’étape **Préparer la signature Windows en mode automatique** doit afficher que
+la construction non signée est autorisée. L’étape de vérification Authenticode
+sera ignorée, puis la construction, l’attestation et la Release continueront.
 
-```powershell
-[Convert]::ToBase64String(
-  [IO.File]::ReadAllBytes("C:\Certificats\apex-formula.pfx")
-) | Set-Clipboard
-```
+## Ajouter une signature reconnue plus tard
 
-Colle ensuite le résultat dans `WIN_CSC_LINK`. Ne sauvegarde pas ce texte dans
-un fichier du projet.
+Quand un vrai certificat de signature de code sera disponible, ajoute ensemble :
 
-## 3. Envoyer la V52.16 avec GitKraken
+- `WIN_CSC_LINK` : certificat PFX encodé en Base64 ;
+- `WIN_CSC_KEY_PASSWORD` : mot de passe du certificat.
 
-1. copie **tout le contenu** du dossier V52.16 dans le dossier local du dépôt ;
-2. dans GitKraken, ouvre **View changes** ;
-3. clique sur **Stage all changes** ;
-4. utilise le message `APEX FORMULA V52.16 provenance Windows` ;
-5. clique sur **Commit changes**, puis **Push** ;
-6. sur GitHub, ouvre **Actions** puis lance **Construire et publier APEX
-   FORMULA** avec la version `0.52.16`.
+Le workflow passera automatiquement en mode `signed`, détectera le nom exact du
+certificat, imposera la signature SHA-256 et l’horodatage, puis vérifiera les
+deux exécutables avant la Release. La variable `WINDOWS_PUBLISHER_NAME` reste
+facultative et ne doit jamais contenir un nom inventé.
 
-Le workflow devient rouge si un secret manque, si le mot de passe est faux, si
-le certificat n’autorise pas la signature de code, s’il est expiré, si
-l’horodatage est absent ou si un des deux exécutables n’est pas signé. C’est
-volontaire : aucun installateur non vérifié ne doit être publié.
+## Fichiers de contrôle de la Release
 
-## 4. Contrôler le fichier téléchargé
-
-Télécharge seulement `APEX-FORMULA-Setup-0.52.16.exe` depuis la **Release
-GitHub** verte. Sous Windows :
-
-1. clic droit sur le fichier, puis **Propriétés** ;
-2. ouvre l’onglet **Signatures numériques** ;
-3. vérifie le nom de l’éditeur et le message indiquant que la signature est
-   valide.
-
-Contrôle PowerShell facultatif :
-
-```powershell
-Get-AuthenticodeSignature ".\APEX-FORMULA-Setup-0.52.16.exe" |
-  Format-List Status, StatusMessage, SignerCertificate, TimeStamperCertificate
-```
-
-La Release fournit aussi `SHA256SUMS.txt`, `SIGNATURES.txt` et
-`BUILD-PROVENANCE.json` pour relier le téléchargement à sa construction.
-
-## Limite importante de SmartScreen
-
-Une signature valide permet à Windows d’identifier l’éditeur et empêche
-« Éditeur inconnu ». Elle ne garantit pas qu’un binaire entièrement nouveau ne
-déclenchera jamais SmartScreen : la réputation dépend aussi du certificat et du
-fichier. Utilise toujours la même identité de signature et distribue uniquement
-les Releases officielles. Pour une distribution sans avertissement de
-réputation, la voie prévue par Microsoft est le Microsoft Store.
+- `SHA256SUMS.txt` : empreinte du téléchargement ;
+- `BUILD-PROVENANCE.json` : dépôt, commit et exécution GitHub ;
+- `BUILD-STATUS.txt` : indique clairement `SIGNE` ou `NON SIGNE` ;
+- `SIGNATURES.txt` : présent uniquement lorsqu’un vrai certificat a été validé.

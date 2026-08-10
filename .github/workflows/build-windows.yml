@@ -54,24 +54,45 @@ jobs:
           }
           node scripts/configure-github-publish.cjs
 
-      - name: Détecter l’éditeur depuis le certificat Windows
+      - name: Préparer la signature Windows en mode automatique
         shell: pwsh
         run: ./scripts/resolve-windows-publisher.ps1
 
-      - name: Configurer l’éditeur Windows vérifié
+      - name: Configurer la construction Windows
         run: node scripts/configure-windows-signing.cjs
 
-      - name: Construire l’installateur Windows signé
+      - name: Construire l’installateur Windows
         run: npm run dist:win -- --publish never
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Vérifier la signature, l’éditeur et l’horodatage
+        if: env.APEX_SIGNING_MODE == 'signed'
         shell: pwsh
         run: |
           pwsh -File scripts/verify-windows-signature.ps1 `
             -ExpectedPublisher "$env:WINDOWS_PUBLISHER_NAME" `
             -DistDirectory "dist"
+
+      - name: Créer les contrôles d’intégrité de la version non signée
+        if: env.APEX_SIGNING_MODE == 'unsigned'
+        shell: pwsh
+        run: |
+          $installer = Get-ChildItem -Path dist -File -Filter "APEX-FORMULA-Setup-*.exe" |
+            Sort-Object LastWriteTimeUtc -Descending |
+            Select-Object -First 1
+          if (-not $installer) { throw "Installateur Windows introuvable dans dist." }
+          $hash = Get-FileHash -Algorithm SHA256 -Path $installer.FullName
+          "$($hash.Hash.ToLowerInvariant())  $($installer.Name)" |
+            Set-Content -Path "dist/SHA256SUMS.txt" -Encoding ascii
+          Copy-Item "assets/build-provenance.json" "dist/BUILD-PROVENANCE.json" -Force
+          @(
+            "APEX FORMULA 2026 - CONSTRUCTION WINDOWS"
+            "Mode : NON SIGNE"
+            "Cause : aucun certificat WIN_CSC_LINK / WIN_CSC_KEY_PASSWORD configuré"
+            "Provenance GitHub : $env:GITHUB_SERVER_URL/$env:GITHUB_REPOSITORY/actions/runs/$env:GITHUB_RUN_ID"
+            "SHA256 : $($hash.Hash)"
+          ) | Set-Content -Path "dist/BUILD-STATUS.txt" -Encoding utf8
 
       - name: Attester la provenance GitHub de l’installateur
         uses: actions/attest@v4
@@ -89,6 +110,7 @@ jobs:
             dist/SIGNATURES.txt
             dist/SHA256SUMS.txt
             dist/BUILD-PROVENANCE.json
+            dist/BUILD-STATUS.txt
           if-no-files-found: error
           retention-days: 30
 
@@ -110,10 +132,16 @@ jobs:
               $_.Name.EndsWith(".blockmap") -or
               $_.Name -eq "SIGNATURES.txt" -or
               $_.Name -eq "SHA256SUMS.txt" -or
-              $_.Name -eq "BUILD-PROVENANCE.json"
+              $_.Name -eq "BUILD-PROVENANCE.json" -or
+              $_.Name -eq "BUILD-STATUS.txt"
             } |
             ForEach-Object { $_.FullName }
           if (-not $files) { throw "Aucun installateur n’a été généré." }
+          $releaseNote = if ($env:APEX_SIGNING_MODE -eq "signed") {
+            "Installateur Windows APEX FORMULA $version signé, horodaté et attesté par GitHub. Vérifie l’éditeur avant l’installation."
+          } else {
+            "Installateur Windows APEX FORMULA $version construit et attesté par GitHub sans certificat Authenticode. Windows peut afficher Éditeur inconnu."
+          }
           gh release create $tag @files `
             --title "APEX FORMULA $version" `
-            --notes "Installateur Windows APEX FORMULA $version signé, horodaté et attesté par GitHub. Vérifie l’éditeur avant l’installation."
+            --notes "$releaseNote"

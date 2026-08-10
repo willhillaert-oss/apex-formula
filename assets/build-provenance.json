@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "product": "APEX FORMULA 2026",
   "version": "0.52.16",
-  "publisher": "CONFIGURE_PAR_GITHUB_ACTIONS",
+  "publisher": "William (métadonnée non vérifiée)",
   "repository": "CONFIGURE_PAR_GITHUB_ACTIONS",
   "commit": "CONFIGURE_PAR_GITHUB_ACTIONS",
   "workflowRunId": "CONFIGURE_PAR_GITHUB_ACTIONS",
@@ -10,9 +10,10 @@
   "buildPlatform": "windows-x64",
   "distribution": "github-release",
   "authenticode": {
-    "required": true,
-    "digest": "SHA256",
-    "timestamp": "RFC3161",
-    "expectedPublisher": "CONFIGURE_PAR_GITHUB_ACTIONS"
+    "required": false,
+    "status": "unsigned",
+    "digest": null,
+    "timestamp": null,
+    "expectedPublisher": null
   }
 }
